@@ -4,9 +4,23 @@ import socket
 import unittest
 from uuid import uuid4
 
-from overlay.node import exchange, listening
-from overlay.protocol import (HEADER, MAX_FRAME_PAYLOAD, Flag, Frame, FrameReader, Kind,
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from config.settings import Settings
+from overlay.node import running
+from transport.tcp import exchange
+from transport.framing import (HEADER, MAX_FRAME_PAYLOAD, Flag, Frame, FrameReader, Kind,
                               decode_text, encode_text)
+
+
+@contextmanager
+def listening(host, port, timeout, limit=MAX_FRAME_PAYLOAD):
+    with TemporaryDirectory() as tmp:
+        cfg = Settings(host=host, port=port, timeout=timeout, idle_timeout=timeout,
+                       max_payload=limit, state_dir=Path(tmp), refresh_interval=0)
+        with running(cfg) as node:
+            yield node.me.address
 
 
 def echo(text):
@@ -47,7 +61,7 @@ class NodeTests(unittest.TestCase):
     def test_recoverable_errors_then_valid_frame(self):
         conn = self.connect()
         reader = FrameReader(conn, 2)
-        for kind, body, code in [(0x99, b"", "UNSUPPORTED_TYPE"), (Kind.PING, b"{}", "UNSUPPORTED_TYPE"),
+        for kind, body, code in [(0x99, b"", "UNSUPPORTED_TYPE"), (Kind.STORE_REQUEST, b"{}", "UNSUPPORTED_TYPE"),
                                  (Kind.TEST_ECHO, b"{}", "BAD_PAYLOAD")]:
             req = Frame(kind, 0, uuid4(), body)
             conn.sendall(req.encode())

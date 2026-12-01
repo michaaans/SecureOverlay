@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 from uuid import UUID
 
-from overlay.protocol import (HEADER, MAX_FRAME_PAYLOAD, Flag, Frame, FrameReader, Kind,
+from transport.framing import (HEADER, MAX_FRAME_PAYLOAD, Flag, Frame, FrameReader, Kind,
                               ProtocolError, decode_text, encode_text)
 
 RID = UUID("00112233-4455-6677-8899-aabbccddeeff")
@@ -81,7 +81,7 @@ class FramingTests(unittest.TestCase):
     def test_deadline_covers_header_and_body_together(self):
         wire = sample().encode()
         sock = Chunks(wire[:24], wire[24:])
-        with patch("overlay.protocol.time.monotonic", side_effect=[10, 10.4, 11.1]):
+        with patch("transport.framing.time.monotonic", side_effect=[10, 10.4, 11.1]):
             with self.assertRaises(TimeoutError):
                 FrameReader(sock, 1).read()
         self.assertEqual(sock.reads, 1)

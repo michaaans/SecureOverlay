@@ -1,8 +1,10 @@
+import json
 import os
 from pathlib import Path
 import queue
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import threading
 import unittest
 
@@ -10,9 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CliTests(unittest.TestCase):
-    def start_node(self):
+    def start_node(self, seed_port=None):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        profile = Path(directory.name) / "node.toml"
+        seed = f'["127.0.0.1:{seed_port}"]' if seed_port else "[]"
+        profile.write_text(f'port=0\nstate_dir="state"\nbootstrap={seed}\nrefresh_interval=0\n', encoding="utf-8")
         proc = subprocess.Popen(
-            [sys.executable, "-u", "-X", "utf8", "-m", "overlay", "--port", "0"],
+            [sys.executable, "-u", "-X", "utf8", "-m", "overlay", "--config", str(profile)],
             cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"},
         )
@@ -63,3 +70,34 @@ class CliTests(unittest.TestCase):
         self.enter(b, "quit")
         self.assertEqual(a.wait(timeout=5), 0)
         self.assertEqual(b.wait(timeout=5), 0)
+
+    def test_three_processes_discover_unknown_target(self):
+        b, b_out, b_port = self.start_node()
+        a, a_out, _ = self.start_node(b_port)
+        c, c_out, c_port = self.start_node(b_port)
+
+        def run(proc, lines, command):
+            self.enter(proc, command)
+            return lines.get(timeout=10).strip()
+
+        ids = [run(proc, lines, "id") for proc, lines in ((a, a_out), (b, b_out), (c, c_out))]
+        a_id, b_id, c_id = ids
+        self.assertEqual(len(set(ids)), 3)
+        initial = json.loads(run(a, a_out, "table"))
+        self.assertEqual([x["node_id"] for group in initial.values() for x in group], [b_id])
+        report = json.loads(run(a, a_out, "find " + c_id))
+        self.assertFalse(report["known_before"])
+        self.assertEqual((report["outcome"], report["iterations"], report["rpc_count"]), ("found", 2, 2))
+        self.assertIn(c_id, report["rounds"][0][0]["returned"])
+        self.assertEqual([r[0]["peer"] for r in report["rounds"]], [b_id, c_id])
+        self.assertEqual(report["result"]["port"], c_port)
+        for proc, lines, own in ((a, a_out, a_id), (b, b_out, b_id), (c, c_out, c_id)):
+            for target in set(ids) - {own}:
+                self.assertEqual(json.loads(run(proc, lines, "find " + target))["result"]["node_id"], target)
+        self.enter(b, "quit")
+        self.assertEqual(b.wait(timeout=5), 0)
+        self.assertEqual(json.loads(run(a, a_out, "find " + c_id))["outcome"], "found")
+        self.enter(a, "quit")
+        self.enter(c, "quit")
+        self.assertEqual(a.wait(timeout=5), 0)
+        self.assertEqual(c.wait(timeout=5), 0)

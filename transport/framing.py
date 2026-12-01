@@ -85,7 +85,13 @@ class FrameReader:
         del self.buffer[:size]
         return result
 
-    def read(self) -> Frame:
+    def read(self, idle_timeout: float | None = None) -> Frame:
+        if idle_timeout is not None and not self.buffer:
+            self.sock.settimeout(idle_timeout)
+            first = self.sock.recv(RECV_CHUNK)
+            if not first:
+                raise EOFError("соединение закрыто между кадрами")
+            self.buffer.extend(first)
         deadline = time.monotonic() + self.timeout
         header = self._take(HEADER.size, deadline, between_frames=True)
         version, kind, flags, raw_id, length = HEADER.unpack(header)
@@ -102,7 +108,7 @@ def encode_text(text: str) -> bytes:
     return json.dumps({"text": text}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
-def _unique_object(pairs: list) -> dict:
+def unique_object(pairs: list) -> dict:
     result = dict(pairs)
     if len(result) != len(pairs):
         raise ValueError("повтор ключа в JSON")
@@ -111,7 +117,7 @@ def _unique_object(pairs: list) -> dict:
 
 def decode_text(payload: bytes) -> str:
     try:
-        obj = json.loads(payload.decode("utf-8"), object_pairs_hook=_unique_object)
+        obj = json.loads(payload.decode("utf-8"), object_pairs_hook=unique_object)
         if not isinstance(obj, dict) or obj.keys() != {"text"} or not isinstance(obj["text"], str):
             raise ValueError("ожидается объект с одной строкой text")
         obj["text"].encode("utf-8")  # Отклоняем одиночные суррогаты из JSON-escape.

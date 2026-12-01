@@ -1,0 +1,12 @@
+host = "127.0.0.1"
+port = 9003
+state_dir = "../state/node3"
+bootstrap = ["127.0.0.1:9002"]
+k = 3
+alpha = 3
+timeout = 3.0
+idle_timeout = 60.0
+max_connections = 32
+max_payload = 65536
+# Ноль фиксирует исходную таблицу для ручной демонстрации.
+refresh_interval = 0
