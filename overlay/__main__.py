@@ -3,10 +3,12 @@ from dataclasses import asdict
 import json
 import logging
 from pathlib import Path
+import re
 import sys
 
 from config.settings import endpoint, load
 from overlay.node import running
+from transport.framing import encode_text
 from transport.tcp import exchange
 
 HELP = """id | table | ping IPv4 PORT | join IPv4 PORT | find NODE_ID
@@ -21,26 +23,22 @@ def port_number(value: str) -> int:
 
 
 def echo_command(line: str, timeout: float, limit: int) -> None:
-    parts = line.split(maxsplit=3)
-    if not parts:
-        return
-    if parts == ["help"]:
-        print(HELP)
-        return
-    if len(parts) < 3 or parts[0] not in ("send", "batch"):
+    match = re.fullmatch(r"\s*(send|batch)\s+(\S+)\s+(\S+)(?:\s(.*))?", line, re.DOTALL)
+    if match is None:
         raise ValueError("неизвестная команда или пропущен аргумент. Введите help")
-    address = (parts[1], port_number(parts[2]))
-    if parts[0] == "send":
-        text = parts[3] if len(parts) == 4 else ""
-        for response in exchange(address, [text], timeout, limit):
+    operation, host, port, argument = match.groups()
+    address = (host, port_number(port))
+    if operation == "send":
+        for response in exchange(address, [argument or ""], timeout, limit):
             print(f"OK {response.request_id} | {len(response.payload)} байт")
         return
-    if len(parts) != 4:
+    if argument is None:
         raise ValueError("укажите число кадров от 1 до 1000")
-    count = int(parts[3])
+    count = int(argument)
     if not 1 <= count <= 1000:
         raise ValueError("число кадров должно быть от 1 до 1000")
-    messages = ("я" * i for i in range(count))
+    max_letters = (limit - len(encode_text(""))) // len("я".encode("utf-8"))
+    messages = ("я" * (i % (max_letters + 1)) for i in range(count))
     confirmed = sum(1 for _ in exchange(address, messages, timeout, limit))
     print(f"OK {confirmed}/{count} кадров")
 
@@ -49,7 +47,9 @@ def command(node, line):
     words = line.split()
     if not words:
         return
-    if words == ["id"]:
+    if words == ["help"]:
+        print(HELP)
+    elif words == ["id"]:
         print(node.me.node_id)
     elif words == ["table"]:
         buckets = {i: [asdict(c) for c in items] for i, items in node.table.snapshot().items()}
@@ -71,6 +71,8 @@ def command(node, line):
 
 
 def main():
+    if not sys.stdout.isatty() and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Учебный узел Kademlia-lite")
     parser.add_argument("--config", type=Path, help="профиль TOML")
     parser.add_argument("--host")
@@ -92,6 +94,9 @@ def main():
             for message in errors:
                 print("Bootstrap:", message)
             print(f"Узел слушает {node.me.host}:{node.me.port}. NodeID {node.me.node_id}", flush=True)
+            if not node.discovery_enabled:
+                print(f"Режим проверки транспорта: send и batch. Для discovery нужен "
+                      f"max_payload от {node.discovery_min} байт.", flush=True)
             while True:
                 try:
                     line = input("> " if sys.stdin.isatty() else "")

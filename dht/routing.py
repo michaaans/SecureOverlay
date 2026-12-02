@@ -10,6 +10,10 @@ def distance(a, b):
     return int(a, 16) ^ int(b, 16)
 
 
+def bucket_index(local_id, peer_id):
+    return distance(local_id, peer_id).bit_length() - 1
+
+
 @dataclass(frozen=True)
 class Probe:
     bucket: int
@@ -28,7 +32,7 @@ class RoutingTable:
         self._lock = Lock()
 
     def observe(self, contact: Contact) -> Probe | None:
-        index = distance(self.local_id, contact.node_id).bit_length() - 1
+        index = bucket_index(self.local_id, contact.node_id)
         if index < 0:
             return None
         with self._lock:

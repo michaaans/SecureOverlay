@@ -14,8 +14,10 @@ def lookup(local, table, alpha, target, ask, journal, purpose="user", stopping=N
     initial = [c for contacts in buckets.values() for c in contacts]
     report = journal.begin(local.node_id, target, purpose, initial)
     report["initial_buckets"] = {str(i): len(contacts) for i, contacts in buckets.items()}
-    candidates = {c.node_id: c for c in initial}
-    queried, failed = set(), set()
+    # У одной долговременной identity может смениться адрес между двумя ответами.
+    pending = {c.node_id: {c.address: c} for c in initial}
+    attempted = set()
+    answered = set()
     if target == local.node_id:
         return journal.finish(report, asdict(local), "found", start)
 
@@ -26,36 +28,42 @@ def lookup(local, table, alpha, target, ask, journal, purpose="user", stopping=N
             if stopping is not None and stopping.is_set():
                 outcome = "stopped"
                 break
-            ids = sorted(candidates.keys() - failed, key=lambda key: distance(key, target))
+            ids = sorted(answered | pending.keys(), key=lambda key: distance(key, target))
             shortlist = ids[:table.k]
-            batch = [i for i in shortlist if i not in queried][:alpha]
+            batch = [key for key in shortlist if key in pending][:alpha]
             if not batch:
                 break
-            budget = MAX_LOOKUP_RPC - len(queried)
+            budget = MAX_LOOKUP_RPC - len(attempted)
             if not budget:
                 outcome = "rpc_limit"
                 break
-            batch = batch[:budget]
-            queried.update(batch)
-            calls = [(key, pool.submit(ask, candidates[key], target)) for key in batch]
+            calls = []
+            for key in batch[:budget]:
+                address, candidate = pending[key].popitem()
+                if not pending[key]:
+                    del pending[key]
+                attempted.add((key, address))
+                calls.append((candidate, pool.submit(ask, candidate, target)))
             events = []
             report["rounds"].append(events)
-            for key, future in calls:
-                event = {"peer": key, "address": list(candidates[key].address)}
+            for candidate, future in calls:
+                event = {"peer": candidate.node_id, "address": list(candidate.address)}
                 events.append(event)
                 try:
                     sender, hints = future.result()
                 except (OSError, ValueError, EOFError, RecursionError) as exc:
                     event.update(status="timeout" if isinstance(exc, TimeoutError) else "error",
                                  error=f"{type(exc).__name__}: {exc}")
-                    failed.add(key)
                     continue
+                answered.add(sender.node_id)
+                pending.pop(sender.node_id, None)
                 event.update(status="ok", returned=[c.node_id for c in hints])
                 if sender.node_id == target:
                     result, outcome = asdict(sender), "found"
                 for contact in hints:
-                    if contact.node_id != local.node_id:
-                        candidates.setdefault(contact.node_id, contact)
+                    key = contact.node_id
+                    if key != local.node_id and key not in answered and (key, contact.address) not in attempted:
+                        pending.setdefault(key, {})[contact.address] = contact
             if result is not None:
                 break
     return journal.finish(report, result, outcome, start)

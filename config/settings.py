@@ -1,5 +1,6 @@
 """Настройки процесса. Относительные пути в TOML отсчитываются от файла."""
 from dataclasses import dataclass, fields
+from hashlib import sha256
 from ipaddress import IPv4Address
 from pathlib import Path
 import math
@@ -7,6 +8,9 @@ try:
     import tomllib
 except ModuleNotFoundError:  # Python 3.10
     import tomli as tomllib
+
+
+NODE_ID_BITS = sha256().digest_size * 8
 
 
 def ipv4(value: str) -> str:
@@ -40,9 +44,14 @@ class Settings:
     max_connections: int = 32
     max_payload: int = 65_536
     refresh_interval: float = 120.0
+    node_id_bits: int = NODE_ID_BITS
 
     def validate(self):
         ipv4(self.host)
+        if type(self.node_id_bits) is not int or self.node_id_bits != NODE_ID_BITS:
+            raise ValueError(f"протокол v1 использует полный SHA-256: node_id_bits = {NODE_ID_BITS}")
+        if self.port == 0 and self.state_dir is None:
+            raise ValueError("при port = 0 укажите постоянный state_dir в TOML или --state-dir в команде")
         for value, lo, hi in ((self.port, 0, 65535), (self.k, 1, 32), (self.alpha, 1, 16),
                               (self.max_payload, 64, 65536), (self.max_connections, 1, 256)):
             if type(value) is not int or not lo <= value <= hi:

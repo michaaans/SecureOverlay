@@ -10,8 +10,8 @@ import threading
 from uuid import uuid4
 
 from dht.discovery import lookup
-from dht.routing import RoutingTable
-from identity.keys import Contact, Identity, node_id, verify
+from dht.routing import RoutingTable, bucket_index
+from identity.keys import Contact, Identity, discovery_payload_size, node_id, verify
 from metrics.lookups import LookupLog
 from transport.framing import Flag, Frame, Kind, ProtocolError, decode_text
 from transport.tcp import Server, rpc, serving
@@ -22,6 +22,9 @@ LOG = logging.getLogger("overlay")
 class Node:
     def __init__(self, cfg, address):
         self.cfg = cfg
+        self.discovery_min = discovery_payload_size(cfg.k)
+        if cfg.bootstrap:
+            self.require_discovery()
         directory = cfg.state_dir or Path("state") / f"node-{address[1]}"
         self.identity = Identity(directory, *address)
         self.me = self.identity.contact
@@ -30,10 +33,22 @@ class Node:
         self.stopping = threading.Event()
         self.probes = Queue()
         self.workers = []
-        self.handlers = {Kind.TEST_ECHO: self.echo, Kind.PING: self.inbound,
-                         Kind.FIND_NODE_REQUEST: self.inbound}
+        self.handlers = {Kind.TEST_ECHO: self.echo}
+        if self.discovery_enabled:
+            self.handlers.update({Kind.PING: self.inbound, Kind.FIND_NODE_REQUEST: self.inbound})
+
+    @property
+    def discovery_enabled(self):
+        return self.cfg.max_payload >= self.discovery_min
+
+    def require_discovery(self):
+        if not self.discovery_enabled:
+            raise ValueError(f"для discovery при k={self.cfg.k} нужен max_payload не меньше "
+                             f"{self.discovery_min} байт, задано {self.cfg.max_payload}")
 
     def start(self):
+        if not self.discovery_enabled:
+            return
         targets = [self._probe_loop]
         if self.cfg.refresh_interval:
             targets.append(self._refresh_loop)
@@ -71,7 +86,7 @@ class Node:
                 if self.stopping.is_set():
                     return
                 delta = (1 << index) | secrets.randbits(index)
-                target = f"{int(self.me.node_id, 16) ^ delta:064x}"
+                target = f"{int(self.me.node_id, 16) ^ delta:0{self.cfg.node_id_bits // 4}x}"
                 self.find(target, "refresh")
 
     def dispatch(self, request, peer_ip):
@@ -124,6 +139,7 @@ class Node:
         return peer, data
 
     def ping(self, address, expected_id=None, *, remember=True):
+        self.require_discovery()
         peer, data = self._call(address, expected_id, Kind.PING, {}, Kind.PONG)
         if data:
             raise ValueError("неверная схема PONG")
@@ -131,11 +147,30 @@ class Node:
             self.observe(peer)
         return peer
 
+    def _join_seed(self, address):
+        seed = self.ping(address)
+        _, neighbors = self._ask(seed, self.me.node_id)
+        index = bucket_index(seed.node_id, self.me.node_id)
+        same_bucket = [c for c in neighbors if bucket_index(seed.node_id, c.node_id) == index]
+        # FIND_NODE исключает инициатора. Если в этом bucket остались k других
+        # контактов, seed может сохранить их все и не иметь пути обратно к нам.
+        if len(same_bucket) == self.cfg.k:
+            reached = False
+            for contact in same_bucket:
+                try:
+                    self.ping(contact.address, contact.node_id)
+                    reached = True
+                except (OSError, ValueError, EOFError, RecursionError) as exc:
+                    LOG.info("Bootstrap: сосед %s недоступен: %s", contact.address, exc)
+            if not reached:
+                raise ProtocolError("bucket bootstrap-узла полон, ни один из его соседей не ответил")
+        return seed
+
     def join(self, seeds):
         joined, errors = [], []
         for address in seeds:
             try:
-                joined.append(self.ping(address))
+                joined.append(self._join_seed(address))
             except (OSError, ValueError, EOFError, RecursionError) as exc:
                 errors.append(f"{address[0]}:{address[1]}: {exc}")
         return joined, errors
@@ -151,6 +186,7 @@ class Node:
         return peer, hints
 
     def find(self, target, purpose="user"):
+        self.require_discovery()
         return lookup(self.me, self.table, self.cfg.alpha, node_id(target), self._ask,
                       self.journal, purpose, self.stopping)
 

@@ -2,6 +2,7 @@ host = "127.0.0.1"
 port = 9003
 state_dir = "../state/node3"
 bootstrap = ["127.0.0.1:9002"]
+node_id_bits = 256
 k = 3
 alpha = 3
 timeout = 3.0

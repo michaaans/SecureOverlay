@@ -9,13 +9,14 @@ from tempfile import NamedTemporaryFile
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
-from config.settings import ipv4
+from config.settings import NODE_ID_BITS, ipv4
 from transport.framing import Frame, VERSION, unique_object
 
 
 def node_id(value):
-    if not isinstance(value, str) or not re.fullmatch("[0-9a-f]{64}", value):
-        raise ValueError("NodeID должен содержать 64 строчных hex-цифры")
+    digits = NODE_ID_BITS // 4
+    if not isinstance(value, str) or not re.fullmatch(rf"[0-9a-f]{{{digits}}}", value):
+        raise ValueError(f"NodeID должен содержать {digits} строчных hex-цифр")
     return value
 
 
@@ -69,6 +70,12 @@ def load_key(directory: Path):
 
 def canonical(obj) -> bytes:
     return json.dumps(obj, ensure_ascii=True, separators=(",", ":"), sort_keys=True, allow_nan=False).encode("ascii")
+
+
+def discovery_payload_size(k: int) -> int:
+    """Место для подписанного ответа с k контактами максимальной длины."""
+    contact = asdict(Contact("0" * (NODE_ID_BITS // 4), "0" * 64, "255.255.255.254", 65535))
+    return len(canonical({"sender": contact, "data": {"contacts": [contact] * k}, "sig": "0" * 128}))
 
 
 def transcript(kind, flags, request_id, content):

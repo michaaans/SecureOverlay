@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from enum import IntEnum, IntFlag
 import json
+import select
 import socket
 import struct
 import time
@@ -63,19 +64,30 @@ class Frame:
 class FrameReader:
     """Один экземпляр на сокет. Прочитанный хвост сохраняется до следующего кадра."""
 
-    def __init__(self, sock: socket.socket, timeout: float, limit: int = MAX_FRAME_PAYLOAD):
+    def __init__(self, sock: socket.socket, timeout: float, limit: int = MAX_FRAME_PAYLOAD,
+                 *, stop_socket: socket.socket | None = None):
         self.sock = sock
         self.timeout = timeout
         self.limit = min(limit, MAX_FRAME_PAYLOAD)
         self.buffer = bytearray()
+        self.stop_socket = stop_socket
+
+    def _recv(self, timeout: float) -> bytes:
+        if self.stop_socket is not None:
+            ready, _, _ = select.select([self.sock, self.stop_socket], [], [], timeout)
+            if self.stop_socket in ready:
+                raise EOFError("узел завершает работу")
+            if not ready:
+                raise TimeoutError("истёк срок чтения кадра")
+        self.sock.settimeout(timeout)
+        return self.sock.recv(RECV_CHUNK)
 
     def _take(self, size: int, deadline: float, *, between_frames: bool = False) -> bytes:
         while len(self.buffer) < size:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise TimeoutError("истёк срок чтения кадра")
-            self.sock.settimeout(remaining)
-            chunk = self.sock.recv(RECV_CHUNK)
+            chunk = self._recv(remaining)
             if not chunk:
                 if between_frames and not self.buffer:
                     raise EOFError("соединение закрыто между кадрами")
@@ -87,8 +99,7 @@ class FrameReader:
 
     def read(self, idle_timeout: float | None = None) -> Frame:
         if idle_timeout is not None and not self.buffer:
-            self.sock.settimeout(idle_timeout)
-            first = self.sock.recv(RECV_CHUNK)
+            first = self._recv(idle_timeout)
             if not first:
                 raise EOFError("соединение закрыто между кадрами")
             self.buffer.extend(first)

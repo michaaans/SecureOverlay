@@ -15,7 +15,7 @@ class Handler(socketserver.BaseRequestHandler):
     def handle(self):
         server = self.server
         cfg = server.settings
-        reader = FrameReader(self.request, cfg.timeout, cfg.max_payload)
+        reader = FrameReader(self.request, cfg.timeout, cfg.max_payload, stop_socket=server.stop_reader)
         try:
             while True:
                 req = reader.read(cfg.idle_timeout)
@@ -34,7 +34,14 @@ class Server(socketserver.ThreadingTCPServer):
         self._active = set()
         self._lock = threading.Lock()
         self._slots = threading.BoundedSemaphore(settings.max_connections)
-        super().__init__((settings.host, settings.port), Handler)
+        # EOF на общей паре будит все ожидающие чтения, в том числе в Winsock.
+        self.stop_reader, self._stop_writer = socket.socketpair()
+        try:
+            super().__init__((settings.host, settings.port), Handler)
+        except BaseException:
+            self._stop_writer.close()
+            self.stop_reader.close()
+            raise
 
     def verify_request(self, request, client_address):
         if not self._slots.acquire(blocking=False):
@@ -53,13 +60,17 @@ class Server(socketserver.ThreadingTCPServer):
                     self._slots.release()
 
     def server_close(self):
+        self._stop_writer.close()
         with self._lock:
             for conn in self._active:
                 try:
                     conn.shutdown(socket.SHUT_RDWR)
                 except OSError:
                     pass
-        super().server_close()
+        try:
+            super().server_close()
+        finally:
+            self.stop_reader.close()
 
 
 @contextmanager
