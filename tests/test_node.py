@@ -61,7 +61,8 @@ class NodeTests(unittest.TestCase):
     def test_recoverable_errors_then_valid_frame(self):
         conn = self.connect()
         reader = FrameReader(conn, 2)
-        for kind, body, code in [(0x99, b"", "UNSUPPORTED_TYPE"), (Kind.STORE_REQUEST, b"{}", "UNSUPPORTED_TYPE"),
+        for kind, body, code in [(0x99, b"", "UNSUPPORTED_TYPE"), (Kind.TUNNEL_BUILD, b"{}", "UNSUPPORTED_TYPE"),
+                                 (Kind.STORE_REQUEST, b"{}", "BAD_PAYLOAD"),
                                  (Kind.TEST_ECHO, b"{}", "BAD_PAYLOAD")]:
             req = Frame(kind, 0, uuid4(), body)
             conn.sendall(req.encode())

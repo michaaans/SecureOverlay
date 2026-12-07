@@ -6,10 +6,13 @@ import logging
 from pathlib import Path
 from queue import Queue
 import secrets
+import sqlite3
 import threading
 from uuid import uuid4
 
 from dht.discovery import lookup
+from dht.records import RecordError
+from dht.replication import Values
 from dht.routing import RoutingTable, bucket_index
 from identity.keys import Contact, Identity, discovery_payload_size, node_id, verify
 from metrics.lookups import LookupLog
@@ -34,8 +37,10 @@ class Node:
         self.probes = Queue()
         self.workers = []
         self.handlers = {Kind.TEST_ECHO: self.echo}
+        self.values = Values(self, directory) if self.discovery_enabled else None
         if self.discovery_enabled:
-            self.handlers.update({Kind.PING: self.inbound, Kind.FIND_NODE_REQUEST: self.inbound})
+            for kind in (Kind.PING, Kind.FIND_NODE_REQUEST, Kind.STORE_REQUEST, Kind.FIND_VALUE_REQUEST):
+                self.handlers[kind] = self.inbound
 
     @property
     def discovery_enabled(self):
@@ -49,7 +54,7 @@ class Node:
     def start(self):
         if not self.discovery_enabled:
             return
-        targets = [self._probe_loop]
+        targets = [self._probe_loop, self.values.maintain]
         if self.cfg.refresh_interval:
             targets.append(self._refresh_loop)
         for task in targets:
@@ -60,13 +65,19 @@ class Node:
     def close(self):
         self.stopping.set()
         self.probes.put(None)
+        if self.values:
+            self.values.wake.set()
         for thread in self.workers:
             thread.join()
+        if self.values:
+            self.values.store.close()
 
     def observe(self, contact):
         probe = self.table.observe(contact)
         if probe is not None:
             self.probes.put(probe)
+        if self.values:
+            self.values.peer_available()
 
     def _probe_loop(self):
         while not self.stopping.is_set():
@@ -100,6 +111,11 @@ class Node:
                 if len(response.payload) <= self.cfg.max_payload:
                     return response
                 code = "RESPONSE_TOO_LARGE"
+            except RecordError as exc:
+                code = str(exc)
+            except sqlite3.Error:
+                LOG.exception("Ошибка локального DHT-хранилища")
+                code = "STORAGE_ERROR"
             except (ValueError, RecursionError):
                 code = "BAD_PAYLOAD"
         return Frame(Kind.ERROR, Flag.RESPONSE | Flag.ERROR, request.request_id,
@@ -117,16 +133,22 @@ class Node:
         if peer.host != peer_ip or peer.node_id == self.me.node_id:
             raise ValueError("неверный отправитель")
         if request.kind == Kind.PING:
+            if data.keys() == {"standby"} and data["standby"] is True:
+                self.table.remember_standby(peer)
+                self.values.peer_available()
+                return self.identity.frame(Kind.PONG, Flag.RESPONSE, request.request_id, {})
             if data:
-                raise ValueError("PING требует пустой data")
+                raise ValueError("неверная схема PING")
             kind, response = Kind.PONG, {}
-        else:
+        elif request.kind == Kind.FIND_NODE_REQUEST:
             if data.keys() != {"target"}:
                 raise ValueError("ожидается target")
             target = node_id(data["target"])
             closest = self.table.nearest(target, self.cfg.k, exclude=(peer.node_id,))
             kind = Kind.FIND_NODE_RESPONSE
             response = {"contacts": [asdict(c) for c in closest]}
+        else:
+            kind, response = self.values.handle(request.kind, peer, data)
         self.observe(peer)
         return self.identity.frame(kind, Flag.RESPONSE, request.request_id, response)
 
@@ -138,9 +160,16 @@ class Node:
             raise ValueError("адрес или идентичность ответа не совпадает с адресатом")
         return peer, data
 
-    def ping(self, address, expected_id=None, *, remember=True):
+    def ping(self, address, expected_id=None, *, remember=True, standby=False):
         self.require_discovery()
-        peer, data = self._call(address, expected_id, Kind.PING, {}, Kind.PONG)
+        payload = {"standby": True} if standby else {}
+        try:
+            peer, data = self._call(address, expected_id, Kind.PING, payload, Kind.PONG)
+        except ProtocolError:
+            if not standby:
+                raise
+            # Узлы прежней версии принимают только обычный PING.
+            peer, data = self._call(address, expected_id, Kind.PING, {}, Kind.PONG)
         if data:
             raise ValueError("неверная схема PONG")
         if remember:
@@ -151,19 +180,21 @@ class Node:
         seed = self.ping(address)
         _, neighbors = self._ask(seed, self.me.node_id)
         index = bucket_index(seed.node_id, self.me.node_id)
-        same_bucket = [c for c in neighbors if bucket_index(seed.node_id, c.node_id) == index]
-        # FIND_NODE исключает инициатора. Если в этом bucket остались k других
-        # контактов, seed может сохранить их все и не иметь пути обратно к нам.
-        if len(same_bucket) == self.cfg.k:
-            reached = False
-            for contact in same_bucket:
-                try:
-                    self.ping(contact.address, contact.node_id)
-                    reached = True
-                except (OSError, ValueError, EOFError, RecursionError) as exc:
-                    LOG.info("Bootstrap: сосед %s недоступен: %s", contact.address, exc)
-            if not reached:
-                raise ProtocolError("bucket bootstrap-узла полон, ни один из его соседей не ответил")
+        full = len(neighbors) == self.cfg.k and all(
+            bucket_index(seed.node_id, c.node_id) == index for c in neighbors)
+        reached = False
+        for contact in neighbors:
+            if contact.node_id in (self.me.node_id, seed.node_id):
+                continue
+            self.table.remember_standby(contact)
+            try:
+                # При полном bucket seed нужен обычный двусторонний контакт.
+                self.ping(contact.address, contact.node_id, standby=not full)
+                reached = True
+            except (OSError, ValueError, EOFError, RecursionError) as exc:
+                LOG.info("Bootstrap: сосед %s недоступен: %s", contact.address, exc)
+        if full and not reached:
+            raise ProtocolError("bucket bootstrap-узла полон, ни один из его соседей не ответил")
         return seed
 
     def join(self, seeds):
@@ -175,13 +206,17 @@ class Node:
                 errors.append(f"{address[0]}:{address[1]}: {exc}")
         return joined, errors
 
+    def parse_contacts(self, items):
+        if not isinstance(items, list) or len(items) > self.cfg.k:
+            raise ValueError("неверный список контактов")
+        return [Contact.parse(obj) for obj in items]
+
     def _ask(self, candidate, target):
         peer, data = self._call(candidate.address, candidate.node_id, Kind.FIND_NODE_REQUEST,
                                 {"target": target}, Kind.FIND_NODE_RESPONSE)
-        if (data.keys() != {"contacts"} or not isinstance(data["contacts"], list)
-                or len(data["contacts"]) > self.cfg.k):
+        if data.keys() != {"contacts"}:
             raise ValueError("неверный список контактов")
-        hints = [Contact.parse(obj) for obj in data["contacts"]]
+        hints = self.parse_contacts(data["contacts"])
         self.observe(peer)
         return peer, hints
 

@@ -45,6 +45,9 @@ class Settings:
     max_payload: int = 65_536
     refresh_interval: float = 120.0
     node_id_bits: int = NODE_ID_BITS
+    replication_factor: int = 3
+    record_ttl: int = 240
+    republish_interval: float = 120.0
 
     def validate(self):
         ipv4(self.host)
@@ -52,13 +55,17 @@ class Settings:
             raise ValueError(f"протокол v1 использует полный SHA-256: node_id_bits = {NODE_ID_BITS}")
         if self.port == 0 and self.state_dir is None:
             raise ValueError("при port = 0 укажите постоянный state_dir в TOML или --state-dir в команде")
-        for value, lo, hi in ((self.port, 0, 65535), (self.k, 1, 32), (self.alpha, 1, 16),
+        for value, lo, hi in ((self.record_ttl, 120, 300), (self.replication_factor, 1, 32),
+                              (self.port, 0, 65535), (self.k, 1, 32), (self.alpha, 1, 16),
                               (self.max_payload, 64, 65536), (self.max_connections, 1, 256)):
             if type(value) is not int or not lo <= value <= hi:
                 raise ValueError(f"значение {value!r} вне диапазона {lo}..{hi}")
         for value, lo in ((self.timeout, 0.001), (self.idle_timeout, 0.001), (self.refresh_interval, 0)):
             if type(value) not in (int, float) or not math.isfinite(value) or not lo <= value <= 86400:
                 raise ValueError(f"неверный интервал: {value!r}")
+        interval = self.republish_interval
+        if type(interval) not in (int, float) or not math.isfinite(interval) or not 0 < interval <= self.record_ttl / 2:
+            raise ValueError("republish_interval должен быть положителен и не больше половины record_ttl")
         return self
 
 

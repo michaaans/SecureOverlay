@@ -27,6 +27,7 @@ class RoutingTable:
         self.local_id = local_id
         self.k = k
         self._buckets = {}
+        self._standby = OrderedDict()
         self._pending = set()
         self._revision = 0
         self._lock = Lock()
@@ -41,11 +42,30 @@ class RoutingTable:
                 self._revision += 1
                 bucket[contact.node_id] = (contact, self._revision)
                 bucket.move_to_end(contact.node_id)
+                if self._standby.get(contact.node_id) == contact:
+                    del self._standby[contact.node_id]
             elif index not in self._pending:
                 self._pending.add(index)
                 old, revision = next(iter(bucket.values()))
                 return Probe(index, old, revision, contact)
         return None
+
+    def remember_standby(self, contact):
+        index = bucket_index(self.local_id, contact.node_id)
+        if index < 0:
+            return
+        with self._lock:
+            active = self._buckets.get(index, {}).get(contact.node_id)
+            if active and active[0] == contact:
+                return
+            self._standby[contact.node_id] = contact
+            self._standby.move_to_end(contact.node_id)
+            if len(self._standby) > self.k:
+                self._standby.popitem(last=False)
+
+    def standby(self):
+        with self._lock:
+            return tuple(self._standby.values())
 
     def finish_probe(self, probe: Probe, alive: bool):
         with self._lock:
@@ -60,6 +80,8 @@ class RoutingTable:
                 del bucket[probe.incumbent.node_id]
                 self._revision += 1
                 bucket[probe.newcomer.node_id] = (probe.newcomer, self._revision)
+                if self._standby.get(probe.newcomer.node_id) == probe.newcomer:
+                    del self._standby[probe.newcomer.node_id]
 
     def snapshot(self):
         with self._lock:

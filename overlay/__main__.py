@@ -5,13 +5,16 @@ import logging
 from pathlib import Path
 import re
 import sys
+import sqlite3
 
 from config.settings import endpoint, load
 from overlay.node import running
+from dht.records import record_key
 from transport.framing import encode_text
 from transport.tcp import exchange
 
 HELP = """id | table | ping IPv4 PORT | join IPv4 PORT | find NODE_ID
+publish | get OWNER_NODE_ID | local OWNER_NODE_ID
 send HOST PORT [ТЕКСТ] | batch HOST PORT COUNT | help | quit"""
 
 
@@ -64,6 +67,17 @@ def command(node, line):
                 print("Ошибка:", errors[0])
             else:
                 print("JOIN", joined[0].node_id)
+    elif words == ["publish"]:
+        node.require_discovery()
+        print(json.dumps(node.values.publish(), indent=2 if sys.stdin.isatty() else None))
+    elif len(words) == 2 and words[0] in {"local", "get"}:
+        node.require_discovery()
+        if words[0] == "get":
+            result = node.values.get(words[1])
+        else:
+            record = node.values.store.local(record_key(words[1]))
+            result = record.wire() if record is not None else None
+        print(json.dumps(result, indent=2 if sys.stdin.isatty() else None))
     elif len(words) == 2 and words[0] == "find":
         print(json.dumps(node.find(words[1]), ensure_ascii=False, indent=2 if sys.stdin.isatty() else None))
     else:
@@ -106,12 +120,12 @@ def main():
                     break
                 try:
                     command(node, line)
-                except (OSError, ValueError, EOFError, RecursionError) as exc:
+                except (OSError, ValueError, EOFError, RecursionError, sqlite3.Error) as exc:
                     print(f"Ошибка: {exc}")
                 sys.stdout.flush()
     except KeyboardInterrupt:
         return 0
-    except (OSError, ValueError, TypeError) as exc:
+    except (OSError, ValueError, TypeError, sqlite3.Error) as exc:
         print(f"Ошибка запуска: {exc}", file=sys.stderr)
         return 1
     return 0
