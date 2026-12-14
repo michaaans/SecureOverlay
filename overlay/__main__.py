@@ -5,17 +5,19 @@ import logging
 from pathlib import Path
 import re
 import sys
+import socket
 import sqlite3
 
 from config.settings import endpoint, load
 from overlay.node import running
 from dht.records import record_key
+from identity.keys import node_id
 from transport.framing import encode_text
 from transport.tcp import exchange
 
-HELP = """id | table | ping IPv4 PORT | join IPv4 PORT | find NODE_ID
+HELP = """id | table | tls IPv4 PORT [NODE_ID] | ping IPv4 PORT [NODE_ID] | join IPv4 PORT | find NODE_ID
 publish | get OWNER_NODE_ID | local OWNER_NODE_ID
-send HOST PORT [ТЕКСТ] | batch HOST PORT COUNT | help | quit"""
+send [--id NODE_ID] HOST PORT [ТЕКСТ] | batch [--id NODE_ID] HOST PORT COUNT | help | quit"""
 
 
 def port_number(value: str) -> int:
@@ -25,14 +27,17 @@ def port_number(value: str) -> int:
     return port
 
 
-def echo_command(line: str, timeout: float, limit: int) -> None:
-    match = re.fullmatch(r"\s*(send|batch)\s+(\S+)\s+(\S+)(?:\s(.*))?", line, re.DOTALL)
-    if match is None:
+def echo_command(node, line: str) -> None:
+    limit = node.cfg.max_payload
+    match = re.fullmatch(r"\s*(send|batch)\s+(?:--id\s+(\S+)\s+)?(?P<host>\S+)\s+(\S+)(?:\s(.*))?",
+                         line, re.DOTALL)
+    if match is None or match["host"] == "--id":
         raise ValueError("неизвестная команда или пропущен аргумент. Введите help")
-    operation, host, port, argument = match.groups()
-    address = (host, port_number(port))
+    operation, uid, host, port, argument = match.groups()
+    expected = node_id(uid) if uid is not None else None
+    address = endpoint(f"{socket.gethostbyname(host)}:{port_number(port)}")
     if operation == "send":
-        for response in exchange(address, [argument or ""], timeout, limit):
+        for response in exchange(node, address, [argument or ""], expected):
             print(f"OK {response.request_id} | {len(response.payload)} байт")
         return
     if argument is None:
@@ -42,7 +47,7 @@ def echo_command(line: str, timeout: float, limit: int) -> None:
         raise ValueError("число кадров должно быть от 1 до 1000")
     max_letters = (limit - len(encode_text(""))) // len("я".encode("utf-8"))
     messages = ("я" * (i % (max_letters + 1)) for i in range(count))
-    confirmed = sum(1 for _ in exchange(address, messages, timeout, limit))
+    confirmed = sum(1 for _ in exchange(node, address, messages, expected))
     print(f"OK {confirmed}/{count} кадров")
 
 
@@ -57,16 +62,23 @@ def command(node, line):
     elif words == ["table"]:
         buckets = {i: [asdict(c) for c in items] for i, items in node.table.snapshot().items()}
         print(json.dumps(buckets, sort_keys=True, indent=2 if sys.stdin.isatty() else None))
-    elif len(words) == 3 and words[0] in {"ping", "join"}:
+    elif len(words) in (3, 4) and words[0] in {"ping", "tls"}:
         address = endpoint(f"{words[1]}:{words[2]}")
+        expected = node_id(words[3]) if len(words) == 4 else None
         if words[0] == "ping":
-            print("PONG", node.ping(address).node_id)
+            print("PONG", node.ping(address, expected).node_id)
         else:
-            joined, errors = node.join([address])
-            if errors:
-                print("Ошибка:", errors[0])
-            else:
-                print("JOIN", joined[0].node_id)
+            with node.connect(address, expected) as channel:
+                print(json.dumps({"protocol": channel.sock.version(), "cipher": channel.sock.cipher()[0],
+                                  "peer_id": channel.peer_id, "session_id": channel.session_id.hex(),
+                                  "resumed": channel.sock.session_reused}))
+    elif len(words) == 3 and words[0] == "join":
+        address = endpoint(f"{words[1]}:{words[2]}")
+        joined, errors = node.join([address])
+        if errors:
+            print("Ошибка:", errors[0])
+        else:
+            print("JOIN", joined[0].node_id)
     elif words == ["publish"]:
         node.require_discovery()
         print(json.dumps(node.values.publish(), indent=2 if sys.stdin.isatty() else None))
@@ -81,7 +93,7 @@ def command(node, line):
     elif len(words) == 2 and words[0] == "find":
         print(json.dumps(node.find(words[1]), ensure_ascii=False, indent=2 if sys.stdin.isatty() else None))
     else:
-        echo_command(line, node.cfg.timeout, node.cfg.max_payload)
+        echo_command(node, line)
 
 
 def main():

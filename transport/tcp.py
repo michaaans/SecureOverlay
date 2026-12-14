@@ -3,10 +3,13 @@ from contextlib import contextmanager
 import logging
 import socket
 import socketserver
+import sqlite3
+import sys
 import threading
 from uuid import uuid4
 
-from transport.framing import Frame, FrameReader, Flag, Kind, ProtocolError, encode_text
+from identity.channel import finish_tls
+from transport.framing import Frame, Flag, Kind, ProtocolError, encode_text
 
 LOG = logging.getLogger("overlay")
 
@@ -15,20 +18,25 @@ class Handler(socketserver.BaseRequestHandler):
     def handle(self):
         server = self.server
         cfg = server.settings
-        reader = FrameReader(self.request, cfg.timeout, cfg.max_payload, stop_socket=server.stop_reader)
         try:
+            channel = server.security.accept(self.request, self.client_address[0], server.stop_reader)
             while True:
-                req = reader.read(cfg.idle_timeout)
-                reply = server.dispatch(req, self.client_address[0])
-                self.request.settimeout(cfg.timeout)
-                self.request.sendall(reply.encode(cfg.max_payload))
+                req = channel.read(cfg.idle_timeout)
+                reply = server.dispatch(req, channel)
+                channel.send(reply)
         except EOFError:
             pass
-        except (OSError, ProtocolError) as exc:
+        except (OSError, ValueError, sqlite3.Error) as exc:
             LOG.info("Закрыто соединение %s: %s", self.client_address, exc)
+        finally:
+            finish_tls(self.request)
 
 
 class Server(socketserver.ThreadingTCPServer):
+    # На POSIX разрешаем быстрый повторный запуск после TIME_WAIT.
+    # На Windows SO_REUSEADDR разрешил бы второму процессу занять тот же адрес.
+    allow_reuse_address = sys.platform != "win32"
+
     def __init__(self, settings):
         self.settings = settings
         self._active = set()
@@ -41,6 +49,17 @@ class Server(socketserver.ThreadingTCPServer):
         except BaseException:
             self._stop_writer.close()
             self.stop_reader.close()
+            raise
+
+    def get_request(self):
+        raw, address = super().get_request()
+        try:
+            raw.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            # Реальное согласование выполняет ограниченный работник, не поток accept.
+            sock = self.security.server.wrap_socket(raw, server_side=True, do_handshake_on_connect=False)
+            return sock, address
+        except BaseException:
+            raw.close()
             raise
 
     def verify_request(self, request, client_address):
@@ -64,7 +83,7 @@ class Server(socketserver.ThreadingTCPServer):
         with self._lock:
             for conn in self._active:
                 try:
-                    conn.shutdown(socket.SHUT_RDWR)
+                    socket.socket.shutdown(conn, socket.SHUT_RDWR)
                 except OSError:
                     pass
         try:
@@ -74,7 +93,8 @@ class Server(socketserver.ThreadingTCPServer):
 
 
 @contextmanager
-def serving(server, dispatch):
+def serving(server, dispatch, security):
+    server.security = security
     server.dispatch = dispatch
     thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05})
     thread.start()
@@ -85,10 +105,9 @@ def serving(server, dispatch):
         thread.join()
 
 
-def transact(sock, reader, req, expected_kind, timeout, limit):
-    sock.settimeout(timeout)
-    sock.sendall(req.encode(limit))
-    reply = reader.read()
+def transact(channel, req, expected_kind):
+    channel.send(req)
+    reply = channel.read()
     if reply.request_id != req.request_id:
         raise ProtocolError("чужой request_id")
     if reply.kind == Kind.ERROR and reply.flags == (Flag.RESPONSE | Flag.ERROR):
@@ -98,18 +117,17 @@ def transact(sock, reader, req, expected_kind, timeout, limit):
     return reply
 
 
-def rpc(address, request, expected_kind, cfg):
-    with socket.create_connection(address, cfg.timeout, source_address=(cfg.host, 0)) as conn:
-        reader = FrameReader(conn, cfg.timeout, cfg.max_payload)
-        return transact(conn, reader, request, expected_kind, cfg.timeout, cfg.max_payload)
+def rpc(security, address, expected_id, request, expected_kind):
+    with security.connect(address, expected_id) as channel:
+        return transact(channel, request, expected_kind), channel.peer_id
 
 
-def exchange(address, messages, timeout, limit):
-    with socket.create_connection(address, timeout) as conn:
-        reader = FrameReader(conn, timeout, limit)
+def exchange(security, address, messages, expected_id=None):
+    """Диагностический обмен через узел или непосредственно через его TLS-транспорт."""
+    with security.connect(address, expected_id, require_id=True) as channel:
         for text in messages:
             request = Frame(Kind.TEST_ECHO, 0, uuid4(), encode_text(text))
-            reply = transact(conn, reader, request, Kind.TEST_ECHO_REPLY, timeout, limit)
+            reply = transact(channel, request, Kind.TEST_ECHO_REPLY)
             if reply.payload != request.payload:
                 raise ProtocolError("эхо-ответ отличается от отправленного payload")
             yield reply

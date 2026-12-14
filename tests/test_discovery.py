@@ -15,8 +15,8 @@ from dht.discovery import lookup
 from dht.routing import RoutingTable, distance
 from identity.keys import Contact, Identity, canonical, load_key, verify
 from metrics.lookups import LookupLog
-from overlay.node import running
-from transport.framing import FrameReader, Kind
+from tests.lab import Lab
+from transport.framing import Kind
 from transport.tcp import exchange
 
 
@@ -70,13 +70,14 @@ class TableTests(unittest.TestCase):
 
 class DiscoveryTests(unittest.TestCase):
     def setUp(self):
+        self.lab = Lab()
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
         self.root = Path(self.stack.enter_context(TemporaryDirectory()))
 
     def new(self, name, **options):
         cfg = Settings(state_dir=self.root / name, **options)
-        return self.stack.enter_context(running(cfg))
+        return self.stack.enter_context(self.lab.running(cfg))
 
     def test_key_persistence_concurrent_creation_and_tampering(self):
         sub = self.root / "keys"
@@ -107,9 +108,9 @@ class DiscoveryTests(unittest.TestCase):
         frame = a.identity.frame(Kind.PING, 0, uuid4(), {})
         obj = json.loads(frame.payload)
         obj["sig"] = "00" * 64
-        with socket.create_connection(b.me.address, 2) as conn:
-            conn.sendall(replace(frame, payload=canonical(obj)).encode())
-            response = FrameReader(conn, 2).read()
+        with a.security.connect(b.me.address, b.me.node_id) as channel:
+            channel.send(replace(frame, payload=canonical(obj)))
+            response = channel.read()
         self.assertEqual((response.kind, response.request_id), (Kind.ERROR, frame.request_id))
         self.assertEqual(b.table.snapshot(), {})
 
@@ -120,7 +121,7 @@ class DiscoveryTests(unittest.TestCase):
         for i in range(40):
             ctx = ExitStack()
             self.stack.callback(ctx.close)
-            b = ctx.enter_context(running(Settings(state_dir=self.root / str(i))))
+            b = ctx.enter_context(self.lab.running(Settings(state_dir=self.root / str(i))))
             idx = distance(a.me.node_id, b.me.node_id).bit_length() - 1
             if idx in peers:
                 old, old_ctx = peers[idx]
@@ -147,7 +148,9 @@ class DiscoveryTests(unittest.TestCase):
 
     def test_idle_timeout_and_connection_cap(self):
         a = self.new("cap", timeout=0.12, idle_timeout=2, max_connections=1)
-        with socket.create_connection(a.me.address, 2) as first:
+        client = self.new("client", timeout=2)
+        with client.security.connect(a.me.address, a.me.node_id) as session:
+            first = session.sock
             time.sleep(0.25)  # Один idle-сокет остаётся открытым дольше срока кадра.
             with socket.create_connection(a.me.address, 2) as overflow:
                 self.assertEqual(overflow.recv(1), b"")
@@ -156,7 +159,7 @@ class DiscoveryTests(unittest.TestCase):
         deadline = time.monotonic() + 2
         while True:
             try:
-                self.assertEqual(len(list(exchange(a.me.address, ["ok"], 1, 65536))), 1)
+                self.assertEqual(len(list(exchange(client.security, a.me.address, ["ok"], a.me.node_id))), 1)
                 break
             except (OSError, EOFError):
                 if time.monotonic() >= deadline:
@@ -182,7 +185,7 @@ class DiscoveryTests(unittest.TestCase):
 
     def test_dead_target_and_self_lookup(self):
         a = self.new("a")
-        with running(Settings(state_dir=self.root / "b")) as b:
+        with self.lab.running(Settings(state_dir=self.root / "b")) as b:
             a.ping(b.me.address)
         report = a.find(b.me.node_id)
         self.assertEqual((report["outcome"], report["result"]), ("not_found", None))

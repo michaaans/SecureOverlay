@@ -1,23 +1,145 @@
+from contextlib import ExitStack, redirect_stdout
+from dataclasses import replace
+from io import StringIO
 import json
 import os
 from pathlib import Path
 import queue
+import socket
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import threading
 import unittest
+from unittest.mock import Mock
+
+from config.settings import Settings
+from identity.pki import Authority
+from overlay.__main__ import command
+from overlay.node import running
+from tests.lab import Lab
+from transport.framing import MAX_FRAME_PAYLOAD, Kind, ProtocolError, decode_text
+from transport.tcp import exchange
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class RecipientTests(unittest.TestCase):
+    """Команды пользователя через настоящие TLS-соединения на loopback."""
+
+    def setUp(self):
+        self.stack = ExitStack()
+        self.addCleanup(self.stack.close)
+        self.root = Path(self.stack.enter_context(TemporaryDirectory()))
+        self.lab = Lab()
+        self.a = self.start("A")
+        self.b = self.start("B")
+        self.addr = f"127.0.0.1 {self.b.me.port}"
+        self.receive = Mock(wraps=self.b.echo)
+        self.b.handlers[Kind.TEST_ECHO] = self.receive
+
+    def start(self, name, *, dynamic=False, max_payload=MAX_FRAME_PAYLOAD, pins=None):
+        cfg = Settings(state_dir=self.root / name, refresh_interval=0, max_payload=max_payload)
+        if dynamic:
+            self.lab.ca.issue(cfg.state_dir, cfg.host, 0, pins)
+            return self.stack.enter_context(running(cfg))
+        return self.stack.enter_context(self.lab.running(cfg))
+
+    @staticmethod
+    def run_command(node, line):
+        out = StringIO()
+        with redirect_stdout(out):
+            command(node, line)
+        return out.getvalue().strip()
+
+    def test_unknown_fixed_address_requires_id_even_after_address_only_tls(self):
+        info = json.loads(self.run_command(self.a, f"tls {self.addr}"))
+        self.assertEqual(info["peer_id"], self.b.me.node_id)
+        for line in (f"send {self.addr} один", f"batch {self.addr} 2"):
+            with self.subTest(line=line), self.assertRaisesRegex(ProtocolError, "неизвестен NodeID"):
+                self.run_command(self.a, line)
+        with self.assertRaisesRegex(ProtocolError, "неизвестен NodeID"):
+            list(exchange(self.a.security, self.b.me.address, ["один"]))
+        self.receive.assert_not_called()
+
+    def test_explicit_id_is_checked_before_text_and_success_is_remembered(self):
+        good, bad = self.b.me.node_id, self.a.me.node_id
+        for line in (f"send --id {bad} {self.addr} нельзя", f"batch --id {bad} {self.addr} 2"):
+            with self.subTest(line=line), self.assertRaisesRegex(ProtocolError, "другому NodeID"):
+                self.run_command(self.a, line)
+        self.assertIsNone(self.a.expected_peer(self.b.me.address))
+        self.receive.assert_not_called()
+        self.assertTrue(self.run_command(self.a, f"send --id {good} {self.addr} один").startswith("OK "))
+        self.assertEqual(self.a.expected_peer(self.b.me.address), good)
+        # Текст после порта может начинаться с --id, содержать пробелы или быть пустым.
+        for text in ("--id два  слова ", good, ""):
+            self.run_command(self.a, f"send {self.addr} {text}")
+            self.assertEqual(decode_text(self.receive.call_args.args[0].payload), text)
+        self.assertEqual(self.run_command(self.a, f"batch {self.addr} 2"), "OK 2/2 кадров")
+        with self.assertRaisesRegex(ProtocolError, "другому NodeID"):
+            self.run_command(self.a, f"send --id {bad} {self.addr} нельзя")
+        self.assertEqual(self.receive.call_count, 6)
+
+    def test_explicit_tls_on_dynamic_port_allows_send_without_ping(self):
+        sender = self.start("small", max_payload=64)
+        dest = self.start("dynamic", dynamic=True, max_payload=64)
+        addr = f"127.0.0.1 {dest.me.port}"
+        info = json.loads(self.run_command(sender, f"tls {addr} {dest.me.node_id}"))
+        self.assertEqual(info["peer_id"], dest.me.node_id)
+        self.assertEqual(sender.table.snapshot(), {})
+        self.assertTrue(self.run_command(sender, f"send {addr} готово").startswith("OK "))
+        self.assertEqual(self.run_command(sender, f"batch {addr} 100"), "OK 100/100 кадров")
+
+    def test_only_directly_verified_standby_can_authorize_send(self):
+        self.a.table.remember_standby(self.b.me)
+        with self.assertRaisesRegex(ProtocolError, "неизвестен NodeID"):
+            self.run_command(self.a, f"send {self.addr} нельзя")
+        self.receive.assert_not_called()
+        self.b.ping(self.a.me.address, self.a.me.node_id, standby=True)
+        self.assertEqual(self.a.table.snapshot(), {})
+        # Непроверенная подсказка о новом адресе того же ID не заменяет проверенную.
+        self.a.table.remember_standby(replace(self.b.me, port=self.a.me.port))
+        self.assertTrue(self.run_command(self.a, f"send {self.addr} да").startswith("OK "))
+        self.receive.assert_called_once()
+
+    def test_bootstrap_pin_has_priority_over_explicit_id(self):
+        pins = {f"127.0.0.1:{self.b.me.port}": self.b.me.node_id}
+        sender = self.start("pinned", dynamic=True, pins=pins)
+        with self.assertRaisesRegex(ProtocolError, "bootstrap"):
+            self.run_command(sender, f"send --id {self.a.me.node_id} {self.addr} нельзя")
+        self.receive.assert_not_called()
+        self.assertTrue(self.run_command(sender, f"send {self.addr} да").startswith("OK "))
+        self.receive.assert_called_once()
+
+    def test_conflicting_verified_ids_require_explicit_recipient(self):
+        other = self.start("other")
+        self.a.table.observe(self.b.me)
+        # Два известных узла указаны по одному адресу, например после смены порта.
+        self.a.table.remember_standby(replace(other.me, port=self.b.me.port), verified=True)
+        with self.assertRaisesRegex(ProtocolError, "неоднозначный"):
+            self.run_command(self.a, f"send {self.addr} нельзя")
+        self.receive.assert_not_called()
+        self.assertTrue(self.run_command(
+            self.a, f"send --id {self.b.me.node_id} {self.addr} да").startswith("OK "))
+        self.receive.assert_called_once()
+
+
 class CliTests(unittest.TestCase):
+    def setUp(self):
+        self.ca = Authority()
+        self.ids = {}
+
     def start_node(self, seed_port=None):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         profile = Path(directory.name) / "node.toml"
         seed = f'["127.0.0.1:{seed_port}"]' if seed_port else "[]"
-        profile.write_text(f'port=0\nstate_dir="state"\nbootstrap={seed}\nrefresh_interval=0\n', encoding="utf-8")
+        with socket.socket() as reserve:
+            reserve.bind(("127.0.0.1", 0))
+            port = reserve.getsockname()[1]
+        pins = {f"127.0.0.1:{seed_port}": self.ids[seed_port]} if seed_port else {}
+        self.ids[port] = self.ca.issue(profile.parent / "state", "127.0.0.1", port, pins)
+        profile.write_text(f'port={port}\nstate_dir="state"\nbootstrap={seed}\nrefresh_interval=0\n', encoding="utf-8")
         proc = subprocess.Popen(
             [sys.executable, "-u", "-X", "utf8", "-m", "overlay", "--config", str(profile)],
             cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -59,7 +181,7 @@ class CliTests(unittest.TestCase):
             (a, b_out, a_out, b_port, "Привет от А"),
             (b, a_out, b_out, a_port, "Ответ от Б"),
         ):
-            self.enter(sender, f"send 127.0.0.1 {port} {text}")
+            self.enter(sender, f"send --id {self.ids[port]} 127.0.0.1 {port} {text}")
             received = receiver_queue.get(timeout=5)
             ack = sender_queue.get(timeout=5)
             self.assertIn(text, received)

@@ -29,7 +29,7 @@ class Values:
         # Владелец может сам быть bootstrap с пустым списком seed в TOML.
         contacts = self.store.publisher_contacts(self.me.node_id)[:self.cfg.k]
         for contact in contacts:
-            node.table.remember_standby(contact)
+            node.table.remember_standby(contact, verified=True)  # Ранее проверен подписанный STORE_ACK.
         if contacts:
             self.has_candidate.set()
         delay = self.store.republish_delay(self.me.node_id, self.cfg.republish_interval)

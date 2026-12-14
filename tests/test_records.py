@@ -14,8 +14,9 @@ from config.settings import Settings
 from dht.records import DOMAIN, RecordError, RecordStore, issue, record_key, verified
 from experiments.replicas import run_trial
 from identity.keys import Identity, canonical, verify
-from overlay.node import running
-from transport.framing import Flag, FrameReader, Kind
+from tests.lab import Lab
+from identity.channel import Security
+from transport.framing import Flag, Kind
 
 OWNER_ADDR = "127.0.0.1"
 
@@ -100,12 +101,13 @@ class RecordTests(unittest.TestCase):
 
 class NetworkRecordTests(unittest.TestCase):
     def setUp(self):
+        self.lab = Lab()
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
         self.root = Path(self.stack.enter_context(TemporaryDirectory()))
 
     def new(self, name, **opts):
-        return self.stack.enter_context(running(Settings(state_dir=self.root/name, refresh_interval=0, **opts)))
+        return self.stack.enter_context(self.lab.running(Settings(state_dir=self.root/name, refresh_interval=0, **opts)))
 
     def push(self, sender, target, obj):
         key = record_key(obj["node_id"])
@@ -173,7 +175,7 @@ class NetworkRecordTests(unittest.TestCase):
 
     def test_read_after_bootstrap_owner_stops(self):
         a, b, reader = [self.new(n) for n in ("a", "b", "reader")]
-        with running(Settings(state_dir=self.root/"owner", refresh_interval=0)) as owner:
+        with self.lab.running(Settings(state_dir=self.root/"owner", refresh_interval=0)) as owner:
             a.join([owner.me.address])
             b.join([owner.me.address])
             receipt = owner.values.publish()
@@ -199,7 +201,7 @@ class NetworkRecordTests(unittest.TestCase):
     def test_republish_and_owner_restart(self):
         cfg = Settings(state_dir=self.root/"owner", refresh_interval=0, republish_interval=0.15)
         a, b = self.new("a"), self.new("b")
-        with running(cfg) as owner:
+        with self.lab.running(cfg) as owner:
             owner.join([a.me.address, b.me.address])
             first = owner.values.publish()
             key = first["key"]
@@ -213,7 +215,7 @@ class NetworkRecordTests(unittest.TestCase):
                 self.fail("автоматическая публикация не обновила версию")
             latest = value.sequence_number
             old_id = owner.me.node_id
-        with running(cfg) as again:
+        with self.lab.running(cfg) as again:
             self.assertEqual(again.me.node_id, old_id)
             again.join([a.me.address, b.me.address])
             # Сохранённое намерение публиковать действует и после рестарта без команды publish.
@@ -264,16 +266,20 @@ class NetworkRecordTests(unittest.TestCase):
             listener.listen()
             listener.settimeout(3)
             gate = Identity(self.root/"gate", *listener.getsockname())
+            self.lab.ca.issue(self.root/"gate", *listener.getsockname())
+            security = Security(self.root/"gate", gate, Settings(port=gate.contact.port, timeout=2))
             seen = []
             def serve_two():
                 for i in range(2):
                     sock, _ = listener.accept()
-                    with sock:
-                        req = FrameReader(sock, 2).read()
+                    with sock, security.server.wrap_socket(sock, server_side=True,
+                                                            do_handshake_on_connect=False) as tls:
+                        channel = security.accept(tls, OWNER_ADDR)
+                        req = channel.read()
                         verify(req, expected_id=reader.me.node_id)
                         seen.append(req.kind)
                         if i == 0:
-                            sock.sendall(gate.frame(Kind.PONG, Flag.RESPONSE, req.request_id, {}).encode())
+                            channel.send(gate.frame(Kind.PONG, Flag.RESPONSE, req.request_id, {}))
             with ThreadPoolExecutor(1) as pool:
                 job = pool.submit(serve_two)
                 reader.ping(listener.getsockname())

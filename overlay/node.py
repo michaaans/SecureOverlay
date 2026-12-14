@@ -1,6 +1,6 @@
 """Фасад узла. Каждый процесс владеет собственной identity и таблицей."""
 from contextlib import contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import json
 import logging
 from pathlib import Path
@@ -14,6 +14,7 @@ from dht.discovery import lookup
 from dht.records import RecordError
 from dht.replication import Values
 from dht.routing import RoutingTable, bucket_index
+from identity.channel import ReplayLog, Security, require_credentials
 from identity.keys import Contact, Identity, discovery_payload_size, node_id, verify
 from metrics.lookups import LookupLog
 from transport.framing import Flag, Frame, Kind, ProtocolError, decode_text
@@ -29,7 +30,9 @@ class Node:
         if cfg.bootstrap:
             self.require_discovery()
         directory = cfg.state_dir or Path("state") / f"node-{address[1]}"
+        require_credentials(directory)
         self.identity = Identity(directory, *address)
+        self.security = Security(directory, self.identity, cfg)
         self.me = self.identity.contact
         self.table = RoutingTable(self.me.node_id, cfg.k)
         self.journal = LookupLog(directory)
@@ -37,7 +40,12 @@ class Node:
         self.probes = Queue()
         self.workers = []
         self.handlers = {Kind.TEST_ECHO: self.echo}
-        self.values = Values(self, directory) if self.discovery_enabled else None
+        self.replay = ReplayLog(directory)
+        try:
+            self.values = Values(self, directory) if self.discovery_enabled else None
+        except BaseException:
+            self.replay.close()
+            raise
         if self.discovery_enabled:
             for kind in (Kind.PING, Kind.FIND_NODE_REQUEST, Kind.STORE_REQUEST, Kind.FIND_VALUE_REQUEST):
                 self.handlers[kind] = self.inbound
@@ -71,11 +79,17 @@ class Node:
             thread.join()
         if self.values:
             self.values.store.close()
+        self.replay.close()
 
     def observe(self, contact):
         probe = self.table.observe(contact)
         if probe is not None:
             self.probes.put(probe)
+        if self.values:
+            self.values.peer_available()
+
+    def _remember_verified_standby(self, contact):
+        self.table.remember_standby(contact, verified=True)
         if self.values:
             self.values.peer_available()
 
@@ -100,14 +114,15 @@ class Node:
                 target = f"{int(self.me.node_id, 16) ^ delta:0{self.cfg.node_id_bits // 4}x}"
                 self.find(target, "refresh")
 
-    def dispatch(self, request, peer_ip):
+    def dispatch(self, request, channel):
         if request.flags:
             raise ProtocolError("ожидался запрос")
+        self.replay.claim(channel.peer_id, request.request_id)
         handler = self.handlers.get(request.kind)
         code = "UNSUPPORTED_TYPE"
         if handler:
             try:
-                response = handler(request, peer_ip)
+                response = handler(request, channel)
                 if len(response.payload) <= self.cfg.max_payload:
                     return response
                 code = "RESPONSE_TOO_LARGE"
@@ -121,21 +136,22 @@ class Node:
         return Frame(Kind.ERROR, Flag.RESPONSE | Flag.ERROR, request.request_id,
                      json.dumps({"code": code}, separators=(",", ":")).encode("ascii"))
 
-    def echo(self, request, peer_ip):
+    def echo(self, request, channel):
         text = decode_text(request.payload)
         sample = text if len(text) <= 100 else text[:100] + "…"
         LOG.info("RX %s | %d байт | %s", request.request_id, len(request.payload),
                  json.dumps(sample, ensure_ascii=False))
         return Frame(Kind.TEST_ECHO_REPLY, Flag.RESPONSE, request.request_id, request.payload)
 
-    def inbound(self, request, peer_ip):
-        peer, data = verify(request)
-        if peer.host != peer_ip or peer.node_id == self.me.node_id:
+    def inbound(self, request, channel):
+        peer, data = verify(request, channel.peer_id)
+        if peer.host != channel.host or channel.port not in (0, peer.port) or peer.node_id == self.me.node_id:
             raise ValueError("неверный отправитель")
+        if self.security.pins.get(peer.address, peer.node_id) != peer.node_id:
+            raise ValueError("неверный NodeID отправителя для адреса bootstrap")
         if request.kind == Kind.PING:
             if data.keys() == {"standby"} and data["standby"] is True:
-                self.table.remember_standby(peer)
-                self.values.peer_available()
+                self._remember_verified_standby(peer)
                 return self.identity.frame(Kind.PONG, Flag.RESPONSE, request.request_id, {})
             if data:
                 raise ValueError("неверная схема PING")
@@ -152,10 +168,32 @@ class Node:
         self.observe(peer)
         return self.identity.frame(kind, Flag.RESPONSE, request.request_id, response)
 
+    def expected_peer(self, address):
+        pin = self.security.pins.get(address)
+        if pin is not None:
+            return pin
+        matches = self.table.verified_ids_at(address)
+        if len(matches) > 1:
+            raise ProtocolError("неоднозначный адрес, укажите NodeID")
+        return next(iter(matches), None)
+
+    @contextmanager
+    def connect(self, address, expected_id=None, *, require_id=False):
+        """Прямое соединение из консоли, без добавления узла в основные k-bucket."""
+        if expected_id is None:
+            expected_id = self.expected_peer(address)
+        with self.security.connect(address, expected_id, require_id=require_id) as channel:
+            if expected_id is not None:
+                # В сертификате может стоять порт 0. Запоминаем проверенный адрес соединения.
+                self._remember_verified_standby(replace(channel.peer, port=address[1]))
+            yield channel
+
     def _call(self, address, expected_id, kind, data, reply_kind):
         req = self.identity.frame(kind, 0, uuid4(), data)
-        reply = rpc(address, req, reply_kind, self.cfg)
-        peer, data = verify(reply, expected_id)
+        if expected_id is None:
+            expected_id = self.expected_peer(address)
+        reply, tls_id = rpc(self.security, address, expected_id, req, reply_kind)
+        peer, data = verify(reply, tls_id)
         if peer.address != address or peer.node_id == self.me.node_id:
             raise ValueError("адрес или идентичность ответа не совпадает с адресатом")
         return peer, data
@@ -163,13 +201,7 @@ class Node:
     def ping(self, address, expected_id=None, *, remember=True, standby=False):
         self.require_discovery()
         payload = {"standby": True} if standby else {}
-        try:
-            peer, data = self._call(address, expected_id, Kind.PING, payload, Kind.PONG)
-        except ProtocolError:
-            if not standby:
-                raise
-            # Узлы прежней версии принимают только обычный PING.
-            peer, data = self._call(address, expected_id, Kind.PING, {}, Kind.PONG)
+        peer, data = self._call(address, expected_id, Kind.PING, payload, Kind.PONG)
         if data:
             raise ValueError("неверная схема PONG")
         if remember:
@@ -226,15 +258,19 @@ class Node:
                       self.journal, purpose, self.stopping)
 
 
-@contextmanager
 def running(cfg):
-    server = Server(cfg.validate())
+    return run_bound(Server(cfg.validate()))
+
+
+@contextmanager
+def run_bound(server):
+    cfg = server.settings
     node = None
     try:
         with server:
             node = Node(cfg, server.server_address)
             node.start()
-            with serving(server, node.dispatch):
+            with serving(server, node.dispatch, node.security):
                 yield node
     finally:
         if node is not None:

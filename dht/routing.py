@@ -22,15 +22,39 @@ class Probe:
     newcomer: Contact
 
 
+@dataclass
+class _StandbyPeer:
+    verified: Contact | None = None
+    hint: Contact | None = None
+
+    def confirm(self, contact):
+        self.verified = contact
+        if self.hint == contact:
+            self.hint = None
+
+
 class RoutingTable:
     def __init__(self, local_id: str, k: int):
         self.local_id = local_id
         self.k = k
         self._buckets = {}
-        self._standby = OrderedDict()
+        self._standby = OrderedDict()  # До k NodeID, у каждого не более одной запасной подсказки.
         self._pending = set()
         self._revision = 0
         self._lock = Lock()
+
+    def _activate(self, bucket, contact):
+        self._revision += 1
+        bucket[contact.node_id] = (contact, self._revision)
+        bucket.move_to_end(contact.node_id)
+        peer = self._standby.get(contact.node_id)
+        if peer is not None:
+            if peer.verified == contact:
+                peer.verified = None
+            if peer.hint == contact:
+                peer.hint = None
+            if peer.verified is None and peer.hint is None:
+                del self._standby[contact.node_id]
 
     def observe(self, contact: Contact) -> Probe | None:
         index = bucket_index(self.local_id, contact.node_id)
@@ -38,19 +62,18 @@ class RoutingTable:
             return None
         with self._lock:
             bucket = self._buckets.setdefault(index, OrderedDict())
+            peer = self._standby.get(contact.node_id)
+            if peer is not None:
+                peer.confirm(contact)
             if contact.node_id in bucket or len(bucket) < self.k:
-                self._revision += 1
-                bucket[contact.node_id] = (contact, self._revision)
-                bucket.move_to_end(contact.node_id)
-                if self._standby.get(contact.node_id) == contact:
-                    del self._standby[contact.node_id]
+                self._activate(bucket, contact)
             elif index not in self._pending:
                 self._pending.add(index)
                 old, revision = next(iter(bucket.values()))
                 return Probe(index, old, revision, contact)
         return None
 
-    def remember_standby(self, contact):
+    def remember_standby(self, contact, *, verified=False):
         index = bucket_index(self.local_id, contact.node_id)
         if index < 0:
             return
@@ -58,14 +81,27 @@ class RoutingTable:
             active = self._buckets.get(index, {}).get(contact.node_id)
             if active and active[0] == contact:
                 return
-            self._standby[contact.node_id] = contact
+            peer = self._standby.setdefault(contact.node_id, _StandbyPeer())
+            if verified:
+                peer.confirm(contact)
+            elif peer.verified != contact:
+                peer.hint = contact
             self._standby.move_to_end(contact.node_id)
             if len(self._standby) > self.k:
                 self._standby.popitem(last=False)
 
     def standby(self):
         with self._lock:
-            return tuple(self._standby.values())
+            return tuple(contact for peer in self._standby.values()
+                         for contact in (peer.verified, peer.hint) if contact is not None)
+
+    def verified_ids_at(self, address):
+        with self._lock:
+            matches = {contact.node_id for bucket in self._buckets.values()
+                       for contact, _ in bucket.values() if contact.address == address}
+            matches.update(uid for uid, peer in self._standby.items()
+                           if peer.verified is not None and peer.verified.address == address)
+            return matches
 
     def finish_probe(self, probe: Probe, alive: bool):
         with self._lock:
@@ -78,10 +114,7 @@ class RoutingTable:
                 bucket.move_to_end(probe.incumbent.node_id)
             else:
                 del bucket[probe.incumbent.node_id]
-                self._revision += 1
-                bucket[probe.newcomer.node_id] = (probe.newcomer, self._revision)
-                if self._standby.get(probe.newcomer.node_id) == probe.newcomer:
-                    del self._standby[probe.newcomer.node_id]
+                self._activate(bucket, probe.newcomer)
 
     def snapshot(self):
         with self._lock:

@@ -36,35 +36,45 @@ class Search:
         self.answers = {}
         self.attempted = set()
 
-    def _add_hints(self, hints):
+    def _add_hints(self, hints, candidates):
         for hint in hints:
             key = hint.node_id
             if key != self.local.node_id and key not in self.answers and (key, hint.address) not in self.attempted:
                 self.pending.setdefault(key, {})[hint.address] = hint
+            if key in self.pending:
+                candidates.add(key)
 
-    def _merge(self, reply):
+    def _merge(self, reply, candidates):
         self.answers[reply.sender.node_id] = reply
         self.pending.pop(reply.sender.node_id, None)
-        self._add_hints(reply.hints)
+        self._add_hints(reply.hints, candidates)
 
     def run(self, ask, alpha, width, stopping, *, exact=False):
+        candidates = set(self.pending)
+        reserve_ids = set()
         with ThreadPoolExecutor(max_workers=alpha, thread_name_prefix="dht-lookup") as pool:
             while True:
                 if stopping is not None and stopping.is_set():
                     return "stopped"
-                ids = sorted(self.answers.keys() | self.pending.keys(), key=lambda i: distance(i, self.target))
-                batch = [i for i in ids[:width] if i in self.pending][:alpha]
+                known = candidates.intersection(self.answers.keys() | self.pending.keys())
+                ids = sorted(known, key=lambda i: distance(i, self.target))
+                shortlist = set(ids[:width]) | reserve_ids
+                batch = [i for i in ids if i in shortlist and i in self.pending][:alpha]
                 if not batch:
-                    if not self.answers and self.standby:
-                        self._add_hints(self.standby)
+                    if self.standby:
+                        # Резерв даёт отдельный путь. Ответы первой фазы остаются
+                        # в результате, но не вытесняют резервных соседей из поиска.
+                        self._add_hints(self.standby, reserve_ids)
                         self.standby = ()
-                        if self.pending:
-                            self.report["standby_used"] = True
+                        if reserve_ids:
+                            candidates = set(reserve_ids)
                             continue
                     return "complete"
                 budget = MAX_LOOKUP_RPC - len(self.attempted)
                 if not budget:
                     return "rpc_limit"
+                if reserve_ids:
+                    self.report["standby_used"] = True
                 calls = []
                 for key in batch[:budget]:
                     addr, candidate = self.pending[key].popitem()
@@ -83,7 +93,7 @@ class Search:
                         event.update(status="timeout" if isinstance(exc, TimeoutError) else "error",
                                      error=f"{type(exc).__name__}: {exc}")
                         continue
-                    self._merge(reply)
+                    self._merge(reply, candidates)
                     event.update(status="ok", returned=[c.node_id for c in reply.hints])
                     if reply.record is not None:
                         event["sequence_number"] = reply.record.sequence_number

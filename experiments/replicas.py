@@ -12,6 +12,8 @@ import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 
+from identity.pki import Authority
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -22,12 +24,14 @@ def check(condition, message):
 
 class Process:
     """Драйвер работает только через stdin/stdout штатной CLI."""
-    def __init__(self, root, name, bootstrap_port=None):
+    def __init__(self, root, name, authority, bootstrap=None):
         self.name = name
         self.state = root / name
         self.state.mkdir()
         profile = self.state / "node.toml"
-        seed = f'["127.0.0.1:{bootstrap_port}"]' if bootstrap_port else "[]"
+        seeds = {f"127.0.0.1:{bootstrap.port}": bootstrap.id} if bootstrap else {}
+        authority.issue(self.state, "127.0.0.1", 0, seeds)
+        seed = json.dumps(list(seeds))
         profile.write_text(
             f'port=0\nstate_dir="."\nbootstrap={seed}\nrefresh_interval=0\ntimeout=2.0\n'
             'k=3\nalpha=3\nreplication_factor=3\nrecord_ttl=240\nrepublish_interval=120\n', encoding="utf-8")
@@ -89,9 +93,10 @@ def run_trial():
     started = datetime.now(timezone.utc).isoformat()
     with TemporaryDirectory() as tmp, ExitStack() as stack:
         root = Path(tmp)
+        authority = Authority()
         peers = {}
         for name in ("B", "A", "C", "D", "E"):
-            p = Process(root, name, peers["B"].port if peers else None)
+            p = Process(root, name, authority, peers.get("B"))
             stack.callback(p.close)
             peers[name] = p
         owner = peers["B"]
@@ -156,7 +161,7 @@ def main():
         "configuration": {"N": 5, "k": 3, "alpha": 3, "R": 3, "record_ttl": 240,
                           "republish_interval": 120, "timeout": 2, "idle_timeout": 60, "refresh_interval": 0,
                           "max_payload": 65536, "max_connections": 32, "node_id_bits": 256,
-                          "underlay": "IPv4 loopback", "bootstrap": "star", "bootstrap_node": "B",
+                          "transport": "mTLS 1.3", "underlay": "IPv4 loopback", "bootstrap": "star", "bootstrap_node": "B",
                           "seed": None, "identity_source": "OS randomness", "netem": None,
                           "duration_clock": "perf_counter", "timestamp_clock": "UTC"},
         "runs": [],

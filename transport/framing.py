@@ -5,6 +5,7 @@ from enum import IntEnum, IntFlag
 import json
 import select
 import socket
+import ssl
 import struct
 import time
 from uuid import UUID
@@ -61,6 +62,28 @@ class Frame:
         return HEADER.pack(VERSION, self.kind, self.flags, self.request_id.bytes, length) + self.payload
 
 
+def interruptible(sock, stop_socket, timeout, operation, *args):
+    """Общий срок на handshake или чтение. EOF пары остановки будит и Winsock."""
+    deadline = time.monotonic() + timeout
+    sock.setblocking(False)
+    while True:
+        # Сначала пробуем OpenSSL, в нём уже могут быть расшифрованные байты.
+        try:
+            return operation(*args)
+        except (BlockingIOError, ssl.SSLWantReadError):
+            readers, writers = [sock, stop_socket], []
+        except ssl.SSLWantWriteError:
+            readers, writers = [stop_socket], [sock]
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("истёк срок операции TLS")
+        ready, writable, _ = select.select(readers, writers, [], remaining)
+        if stop_socket in ready:
+            raise EOFError("узел завершает работу")
+        if not ready and not writable:
+            raise TimeoutError("истёк срок операции TLS")
+
+
 class FrameReader:
     """Один экземпляр на сокет. Прочитанный хвост сохраняется до следующего кадра."""
 
@@ -73,16 +96,12 @@ class FrameReader:
         self.stop_socket = stop_socket
 
     def _recv(self, timeout: float) -> bytes:
-        if self.stop_socket is not None:
-            ready, _, _ = select.select([self.sock, self.stop_socket], [], [], timeout)
-            if self.stop_socket in ready:
-                raise EOFError("узел завершает работу")
-            if not ready:
-                raise TimeoutError("истёк срок чтения кадра")
-        self.sock.settimeout(timeout)
-        return self.sock.recv(RECV_CHUNK)
+        if self.stop_socket is None:
+            self.sock.settimeout(timeout)
+            return self.sock.recv(RECV_CHUNK)
+        return interruptible(self.sock, self.stop_socket, timeout, self.sock.recv, RECV_CHUNK)
 
-    def _take(self, size: int, deadline: float, *, between_frames: bool = False) -> bytes:
+    def take(self, size: int, deadline: float, *, between_frames: bool = False) -> bytes:
         while len(self.buffer) < size:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
@@ -97,14 +116,18 @@ class FrameReader:
         del self.buffer[:size]
         return result
 
-    def read(self, idle_timeout: float | None = None) -> Frame:
+    def read(self, idle_timeout: float | None = None, *, session_id: bytes | None = None) -> Frame:
         if idle_timeout is not None and not self.buffer:
             first = self._recv(idle_timeout)
             if not first:
                 raise EOFError("соединение закрыто между кадрами")
             self.buffer.extend(first)
         deadline = time.monotonic() + self.timeout
-        header = self._take(HEADER.size, deadline, between_frames=True)
+        if session_id is not None:
+            received = self.take(len(session_id), deadline, between_frames=True)
+            if received != session_id:
+                raise ProtocolError("STALE_SESSION")
+        header = self.take(HEADER.size, deadline, between_frames=session_id is None)
         version, kind, flags, raw_id, length = HEADER.unpack(header)
         if version != VERSION:
             raise ProtocolError(f"неподдерживаемая версия {version}")
@@ -112,7 +135,7 @@ class FrameReader:
             raise ProtocolError(f"заявлено {length} байт, лимит {self.limit}")
         if flags not in (0, Flag.RESPONSE, Flag.RESPONSE | Flag.ERROR):
             raise ProtocolError(f"недопустимые флаги 0x{flags:04x}")
-        return Frame(kind, flags, UUID(bytes=raw_id), self._take(length, deadline))
+        return Frame(kind, flags, UUID(bytes=raw_id), self.take(length, deadline))
 
 
 def encode_text(text: str) -> bytes:

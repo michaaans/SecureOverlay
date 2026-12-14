@@ -1,18 +1,12 @@
 from contextlib import nullcontext
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from uuid import UUID
 
 from transport.tcp import exchange
 from transport.framing import Flag, Frame, Kind, ProtocolError, encode_text
-from tests.test_protocol import Chunks
 
 RID = UUID(int=1)
-
-
-class ScriptedPeer(Chunks):
-    def sendall(self, data):
-        pass
 
 
 class ReplyTests(unittest.TestCase):
@@ -27,7 +21,10 @@ class ReplyTests(unittest.TestCase):
         ]
         for reply in cases:
             with self.subTest(reply=reply):
-                peer = nullcontext(ScriptedPeer(reply.encode()))
-                with patch("transport.tcp.socket.create_connection", return_value=peer), \
-                     patch("transport.tcp.uuid4", return_value=RID), self.assertRaises(ProtocolError):
-                    list(exchange(("localhost", 1), ["проверка"], 2, 65536))
+                security = Mock()
+                channel = Mock()
+                channel.read.return_value = reply
+                security.connect.return_value = nullcontext(channel)
+                with patch("transport.tcp.uuid4", return_value=RID), self.assertRaises(ProtocolError):
+                    list(exchange(security, ("127.0.0.1", 1), ["проверка"]))
+                channel.send.assert_called_once_with(Frame(Kind.TEST_ECHO, 0, RID, body))

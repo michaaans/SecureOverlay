@@ -12,17 +12,18 @@ from dht.records import RecordStore
 from dht.routing import RoutingTable
 from experiments.replicas import Process
 from identity.keys import Contact
-from overlay.node import running
+from tests.lab import Lab
 
 
 class BootstrapRecoveryTests(unittest.TestCase):
     def setUp(self):
+        self.lab = Lab()
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
         self.root = Path(self.stack.enter_context(TemporaryDirectory()))
 
     def node(self, name, seed=None):
-        peer = Process(self.root, name, seed.port if seed else None)
+        peer = Process(self.root, name, self.lab.ca, seed)
         self.stack.callback(peer.close)
         return peer
 
@@ -120,6 +121,7 @@ class PublicationRecoveryTests(unittest.TestCase):
 
     def check_owner_restart(self, owner_is_seed, legacy=False):
         with TemporaryDirectory() as tmp, ExitStack() as stack:
+            running = Lab().running
             root = Path(tmp)
             def config(name):
                 return Settings(state_dir=root / name, refresh_interval=0,
