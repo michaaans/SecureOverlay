@@ -48,6 +48,14 @@ class Settings:
     replication_factor: int = 3
     record_ttl: int = 240
     republish_interval: float = 120.0
+    tunnel_relays: int = 2
+    max_hops: int = 5  # Число соединений, включая последнее до получателя.
+    tunnel_pool_size: int = 1
+    tunnel_ttl: int = 600
+    tunnel_probe_interval: float = 2.0
+    tunnel_probe_timeout: float = 5.0  # Допустимое время сквозного PING/PONG в секундах.
+    tunnel_retry_interval: float = 3.0
+    tunnel_seed: int | None = None
 
     def validate(self):
         ipv4(self.host)
@@ -56,11 +64,19 @@ class Settings:
         if self.port == 0 and self.state_dir is None:
             raise ValueError("при port = 0 укажите постоянный state_dir в TOML или --state-dir в команде")
         for value, lo, hi in ((self.record_ttl, 120, 300), (self.replication_factor, 1, 32),
+                              (self.tunnel_relays, 2, 15), (self.max_hops, 3, 16),
+                              (self.tunnel_pool_size, 1, 1), (self.tunnel_ttl, 1, 86400),
                               (self.port, 0, 65535), (self.k, 1, 32), (self.alpha, 1, 16),
                               (self.max_payload, 64, 65536), (self.max_connections, 1, 256)):
             if type(value) is not int or not lo <= value <= hi:
                 raise ValueError(f"значение {value!r} вне диапазона {lo}..{hi}")
-        for value, lo in ((self.timeout, 0.001), (self.idle_timeout, 0.001), (self.refresh_interval, 0)):
+        if self.tunnel_relays + 1 > self.max_hops:
+            raise ValueError("max_hops должен быть больше числа ретрансляторов")
+        if self.tunnel_seed is not None and type(self.tunnel_seed) is not int:
+            raise ValueError("tunnel_seed должен быть целым числом")
+        for value, lo in ((self.timeout, 0.001), (self.idle_timeout, 0.001), (self.refresh_interval, 0),
+                          (self.tunnel_probe_interval, 0.05), (self.tunnel_retry_interval, 0.05),
+                          (self.tunnel_probe_timeout, 0.001)):
             if type(value) not in (int, float) or not math.isfinite(value) or not lo <= value <= 86400:
                 raise ValueError(f"неверный интервал: {value!r}")
         interval = self.republish_interval

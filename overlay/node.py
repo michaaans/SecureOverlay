@@ -10,6 +10,7 @@ import sqlite3
 import threading
 from uuid import uuid4
 
+from application.messages import Messages
 from dht.discovery import lookup
 from dht.records import RecordError
 from dht.replication import Values
@@ -19,6 +20,7 @@ from identity.keys import Contact, Identity, discovery_payload_size, node_id, ve
 from metrics.lookups import LookupLog
 from transport.framing import Flag, Frame, Kind, ProtocolError, decode_text
 from transport.tcp import Server, rpc, serving
+from tunnel.manager import TunnelManager
 
 LOG = logging.getLogger("overlay")
 
@@ -42,6 +44,8 @@ class Node:
         self.handlers = {Kind.TEST_ECHO: self.echo}
         self.replay = ReplayLog(directory)
         try:
+            self.messages = Messages(directory) if self.discovery_enabled else None
+            self.tunnels = TunnelManager(self, directory) if self.discovery_enabled else None
             self.values = Values(self, directory) if self.discovery_enabled else None
         except BaseException:
             self.replay.close()
@@ -62,7 +66,7 @@ class Node:
     def start(self):
         if not self.discovery_enabled:
             return
-        targets = [self._probe_loop, self.values.maintain]
+        targets = [self._probe_loop, self.values.maintain, self.tunnels.maintain]
         if self.cfg.refresh_interval:
             targets.append(self._refresh_loop)
         for task in targets:
@@ -77,6 +81,8 @@ class Node:
             self.values.wake.set()
         for thread in self.workers:
             thread.join()
+        if self.tunnels:
+            self.tunnels.close()
         if self.values:
             self.values.store.close()
         self.replay.close()
@@ -270,7 +276,8 @@ def run_bound(server):
         with server:
             node = Node(cfg, server.server_address)
             node.start()
-            with serving(server, node.dispatch, node.security):
+            listener = node.tunnels.listener.accept if node.tunnels else None
+            with serving(server, node.dispatch, node.security, listener):
                 yield node
     finally:
         if node is not None:

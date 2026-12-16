@@ -20,10 +20,15 @@ class Handler(socketserver.BaseRequestHandler):
         cfg = server.settings
         try:
             channel = server.security.accept(self.request, self.client_address[0], server.stop_reader)
+            req = channel.read(cfg.idle_timeout)
+            # Туннель занимает выделенное соединение, начиная с его первого кадра.
+            if req.kind == Kind.TUNNEL_BUILD and server.tunnel_handler is not None:
+                server.tunnel_handler(req, channel)
+                return
             while True:
-                req = channel.read(cfg.idle_timeout)
                 reply = server.dispatch(req, channel)
                 channel.send(reply)
+                req = channel.read(cfg.idle_timeout)
         except EOFError:
             pass
         except (OSError, ValueError, sqlite3.Error) as exc:
@@ -93,9 +98,10 @@ class Server(socketserver.ThreadingTCPServer):
 
 
 @contextmanager
-def serving(server, dispatch, security):
+def serving(server, dispatch, security, tunnel_handler=None):
     server.security = security
     server.dispatch = dispatch
+    server.tunnel_handler = tunnel_handler
     thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05})
     thread.start()
     try:

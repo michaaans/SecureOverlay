@@ -17,6 +17,7 @@ from transport.tcp import exchange
 
 HELP = """id | table | tls IPv4 PORT [NODE_ID] | ping IPv4 PORT [NODE_ID] | join IPv4 PORT | find NODE_ID
 publish | get OWNER_NODE_ID | local OWNER_NODE_ID
+tunnel build NODE_ID | tunnel status | tunnel close | msg NODE_ID ТЕКСТ | history [LIMIT]
 send [--id NODE_ID] HOST PORT [ТЕКСТ] | batch [--id NODE_ID] HOST PORT COUNT | help | quit"""
 
 
@@ -92,6 +93,21 @@ def command(node, line):
         print(json.dumps(result, indent=2 if sys.stdin.isatty() else None))
     elif len(words) == 2 and words[0] == "find":
         print(json.dumps(node.find(words[1]), ensure_ascii=False, indent=2 if sys.stdin.isatty() else None))
+    elif words[0] in {"tunnel", "msg", "history"}:
+        node.require_discovery()
+        if words == ["tunnel", "status"]:
+            result = node.tunnels.status()
+        elif words == ["tunnel", "close"]:
+            result = node.tunnels.close()
+        elif len(words) == 3 and words[:2] == ["tunnel", "build"]:
+            result = node.tunnels.build(words[2])
+        elif words[0] == "msg" and len(words) >= 3:
+            result = node.tunnels.send(words[1], line.split(maxsplit=2)[2])
+        elif words[0] == "history" and len(words) <= 2:
+            result = node.messages.history(int(words[1]) if len(words) == 2 else 50)
+        else:
+            raise ValueError("проверьте аргументы команды. Введите help")
+        print(json.dumps(result, ensure_ascii=False, indent=2 if sys.stdin.isatty() else None))
     else:
         echo_command(node, line)
 

@@ -24,7 +24,7 @@ def check(condition, message):
 
 class Process:
     """Драйвер работает только через stdin/stdout штатной CLI."""
-    def __init__(self, root, name, authority, bootstrap=None):
+    def __init__(self, root, name, authority, bootstrap=None, *, tunnel_seed=None):
         self.name = name
         self.state = root / name
         self.state.mkdir()
@@ -32,9 +32,11 @@ class Process:
         seeds = {f"127.0.0.1:{bootstrap.port}": bootstrap.id} if bootstrap else {}
         authority.issue(self.state, "127.0.0.1", 0, seeds)
         seed = json.dumps(list(seeds))
+        options = "" if tunnel_seed is None else f"tunnel_seed={int(tunnel_seed)}\n"
         profile.write_text(
             f'port=0\nstate_dir="."\nbootstrap={seed}\nrefresh_interval=0\ntimeout=2.0\n'
-            'k=3\nalpha=3\nreplication_factor=3\nrecord_ttl=240\nrepublish_interval=120\n', encoding="utf-8")
+            'k=3\nalpha=3\nreplication_factor=3\nrecord_ttl=240\nrepublish_interval=120\n'
+            + options, encoding="utf-8")
         self.proc = subprocess.Popen(
             [sys.executable, "-u", "-X", "utf8", "-m", "overlay", "--config", str(profile)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=ROOT,
@@ -140,7 +142,8 @@ def run_trial():
 
 def code_version():
     digest = sha256()
-    for dirname in ("config", "dht", "experiments", "identity", "metrics", "overlay", "transport"):
+    for dirname in ("application", "config", "dht", "experiments", "identity", "metrics",
+                    "overlay", "transport", "tunnel"):
         for p in sorted((ROOT / dirname).glob("*.py")):
             digest.update(p.relative_to(ROOT).as_posix().encode() + b"\0" + p.read_bytes())
     return digest.hexdigest()
