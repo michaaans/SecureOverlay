@@ -8,6 +8,7 @@ from queue import Queue
 import secrets
 import sqlite3
 import threading
+import time
 from uuid import uuid4
 
 from application.messages import Messages
@@ -38,6 +39,8 @@ class Node:
         self.me = self.identity.contact
         self.table = RoutingTable(self.me.node_id, cfg.k)
         self.journal = LookupLog(directory)
+        self.health_log = directory / "departures.jsonl"
+        self.health_lock = threading.Lock()
         self.stopping = threading.Event()
         self.probes = Queue()
         self.workers = []
@@ -69,6 +72,8 @@ class Node:
         targets = [self._probe_loop, self.values.maintain, self.tunnels.maintain]
         if self.cfg.refresh_interval:
             targets.append(self._refresh_loop)
+        if self.cfg.health_interval:
+            targets.append(self._health_loop)
         for task in targets:
             thread = threading.Thread(target=task, name=task.__name__)
             thread.start()
@@ -109,7 +114,40 @@ class Node:
                 alive = True
             except (OSError, ValueError, EOFError, RecursionError):
                 alive = False
-            self.table.finish_probe(probe, alive)
+            detected = time.perf_counter()
+            if self.table.finish_probe(probe, alive):
+                self._departure(probe.incumbent, detected, "bucket_probe")
+
+    def _departure(self, peer, detected, reason):
+        event = dict(node_id=self.me.node_id, peer=peer.node_id, reason=reason,
+                     detected=detected, removed=time.perf_counter())
+        with self.health_lock, self.health_log.open("a", encoding="utf-8") as file:
+            file.write(json.dumps(event) + "\n")
+
+    def _health_loop(self):
+        # Распределяем проверки по периоду. Сбой проверяем повторно, не удаляем
+        # контакт при позднем результате, если другой обмен подтвердил его жизнь.
+        period = self.cfg.health_interval
+        while not self.stopping.is_set():
+            tickets = self.table.tickets()
+            if not tickets:
+                self.stopping.wait(min(0.25, period))
+                continue
+            for contact, revision in tickets:
+                if self.stopping.wait(period / len(tickets)):
+                    return
+                for attempt in range(2):
+                    try:
+                        self.ping(contact.address, contact.node_id, remember=False)
+                        break
+                    except (OSError, EOFError, ValueError, RecursionError):
+                        if not attempt:
+                            detected = time.perf_counter()
+                            if self.stopping.wait(min(0.1, period)):
+                                return
+                else:
+                    if self.table.expire_contact(contact, revision):
+                        self._departure(contact, detected, "missed_ping")
 
     def _refresh_loop(self):
         while not self.stopping.wait(self.cfg.refresh_interval):

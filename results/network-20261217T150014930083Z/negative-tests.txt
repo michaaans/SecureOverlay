@@ -1,0 +1,39 @@
+test_bootstrap_pin_checked_before_any_rpc (tests.test_security.SecurityTests) ... ok
+test_changed_ciphertext_and_encrypted_record_replays (tests.test_security.SecurityTests) ... ok
+test_claimed_node_id_must_match_public_key (tests.test_security.SecurityTests) ... ok
+test_concurrent_duplicate_has_one_effect (tests.test_security.SecurityTests) ... ok
+test_duplicate_id_survives_reconnect_and_receiver_restart (tests.test_security.SecurityTests) ... ok
+test_foreign_ca_is_rejected_in_both_roles (tests.test_security.SecurityTests) ... ok
+test_handshake_tamper (tests.test_security.SecurityTests) ... ok
+test_identity_key_substitution_in_request_and_reply (tests.test_security.SecurityTests) ... ok
+test_missing_credentials_or_replaced_local_key_fail_closed (tests.test_security.SecurityTests) ... ok
+test_only_mutual_tls13_no_early_data_or_resumption (tests.test_security.SecurityTests) ... ok
+test_plaintext_refused_and_worker_survives (tests.test_security.SecurityTests) ... ok
+test_replay_same_session_and_old_session (tests.test_security.SecurityTests) ... ok
+test_shutdown_interrupts_idle_and_incomplete_handshake (tests.test_security.SecurityTests) ... ok
+test_tls12_or_missing_client_certificate_is_rejected (tests.test_security.SecurityTests) ... ok
+test_valid_certificate_with_unexpected_node_id (tests.test_security.SecurityTests) ... ok
+test_control_capture_in_two_processes (tests.test_security.SetupTests) ... ok
+test_duplicate_directories_and_ports_are_rejected (tests.test_security.SetupTests) ... ok
+test_dynamic_port_needs_id_then_signed_ping_can_populate_table (tests.test_security.SetupTests) ... ok
+test_sprint3_identity_preserved_and_only_seed_is_pinned (tests.test_security.SetupTests) ... ok
+test_conflicting_equal_signed_versions (tests.test_records.NetworkRecordTests) ... ok
+test_five_cli_processes_real_holder_outage (tests.test_records.NetworkRecordTests) ... ok
+test_intermediate_disconnects_during_find_value (tests.test_records.NetworkRecordTests) ... ok
+test_lookup_picks_latest_and_rejects_rollback_or_forged_value (tests.test_records.NetworkRecordTests) ... ok
+test_quorum_two_of_three_and_no_false_single_ack (tests.test_records.NetworkRecordTests) ... ok
+test_read_after_bootstrap_owner_stops (tests.test_records.NetworkRecordTests) ... ok
+test_republish_and_owner_restart (tests.test_records.NetworkRecordTests) ... ok
+test_signed_rpc_rejects_bad_record_and_wrong_key (tests.test_records.NetworkRecordTests) ... ok
+test_stored_value_fits_small_frame_even_with_hints (tests.test_records.NetworkRecordTests) ... ok
+test_value_lookup_tries_new_address_of_same_identity (tests.test_records.NetworkRecordTests) ... ok
+test_atomic_versions_across_connections (tests.test_records.RecordTests) ... ok
+test_config_ttl_half_life (tests.test_records.RecordTests) ... ok
+test_expiry_and_version_floor_survive_restart (tests.test_records.RecordTests) ... ok
+test_key_wire_and_invalid_inputs (tests.test_records.RecordTests) ... ok
+test_read_receipt_is_metadata_only (tests.test_records.RecordTests) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 12.126s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "outcome": "PASS",
+  "source_sha256": "8ab02d8e013f417d74a62cb0459d7500d3d58f029b5d3e30ef21503052968c7a",
+  "python": "3.10.2",
+  "platform": "win32",
+  "openssl": "OpenSSL 1.1.1m  14 Dec 2021",
+  "transport": "TLSv1.3",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "source": "211a1a328c08f2539a14e06c43a5e4b454fa7d4c432cb5652869c34608b9dca5",
+  "destination": "ccff6288df3e6b9e688ae82b5e9151a5b24e8e99a9ccced2f265d583d7108ee6",
+  "ports": [
+    56579,
+    56575
+  ],
+  "capture": "TCP payload at client, before duplicate tests; LINKTYPE_WIRESHARK_UPPER_PDU",
+  "pcap_sha256": "eeeccb29a56fbca07ef3e9b9f762206e77f0adc78a186b6a8a68004814ea24f3",
+  "tls_records": 15,
+  "marker": "SPRINT4-CHECK-7319",
+  "plaintext_found": false,
+  "request_id": "ce22dcbb-5edc-4163-9fd3-a8dd820b9bba",
+  "events_at_receiver": [
+    "RX ce22dcbb-5edc-4163-9fd3-a8dd820b9bba | 29 байт | \"SPRINT4-CHECK-7319\"",
+    "Закрыто соединение ('127.0.0.1', 56579): REPLAY",
+    "Закрыто соединение ('127.0.0.1', 56580): STALE_SESSION",
+    "Закрыто соединение ('127.0.0.1', 56581): REPLAY"
+  ],
+  "actions": 1
+}

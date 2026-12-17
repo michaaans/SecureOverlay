@@ -1,0 +1,22 @@
+# Общие параметры процессов стенда. Адреса и начальные контакты назначает организатор.
+host = "127.0.0.1"
+port = 0
+node_id_bits = 256
+k = 3
+alpha = 3
+replication_factor = 3
+record_ttl = 240
+republish_interval = 120
+refresh_interval = 5.0
+health_interval = 3.0
+timeout = 3.0
+idle_timeout = 60.0
+max_payload = 65536
+max_connections = 32
+tunnel_relays = 2
+max_hops = 5
+tunnel_pool_size = 1
+tunnel_ttl = 600
+tunnel_probe_interval = 2.0
+tunnel_probe_timeout = 5.0
+tunnel_retry_interval = 3.0

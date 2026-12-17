@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="770">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#16293f" font-size="16">
+<text x="34" y="39" font-size="24" font-weight="bold">Медианы, мс · FULL PASS</text>
+<text x="34" y="69">Отдельная шкала от нуля для каждой метрики. n — число наблюдений.</text>
+<text x="34" y="110" font-weight="bold">Холодная сходимость</text>
+<text x="35" y="141">star</text>
+<rect x="108" y="125" width="465.00" height="21" fill="#2459a7"/>
+<text x="585.00" y="141">4109.739 мс  (n=5)</text>
+<text x="35" y="173">ring</text>
+<rect x="108" y="157" width="459.20" height="21" fill="#008274"/>
+<text x="579.20" y="173">4058.448 мс  (n=5)</text>
+<text x="34" y="242" font-weight="bold">Поиск неизвестной цели</text>
+<text x="35" y="273">star</text>
+<rect x="108" y="257" width="465.00" height="21" fill="#2459a7"/>
+<text x="585.00" y="273">22.1865 мс  (n=150)</text>
+<text x="35" y="305">ring</text>
+<rect x="108" y="289" width="378.51" height="21" fill="#008274"/>
+<text x="498.51" y="305">18.06 мс  (n=150)</text>
+<text x="34" y="374" font-weight="bold">Построение туннеля</text>
+<text x="35" y="405">star</text>
+<rect x="108" y="389" width="465.00" height="21" fill="#2459a7"/>
+<text x="585.00" y="405">33.233 мс  (n=5)</text>
+<text x="35" y="437">ring</text>
+<rect x="108" y="421" width="447.86" height="21" fill="#008274"/>
+<text x="567.86" y="437">32.008 мс  (n=5)</text>
+<text x="34" y="506" font-weight="bold">Сообщение по активной сессии</text>
+<text x="35" y="537">star</text>
+<rect x="108" y="521" width="465.00" height="21" fill="#2459a7"/>
+<text x="585.00" y="537">10.2135 мс  (n=150)</text>
+<text x="35" y="569">ring</text>
+<rect x="108" y="553" width="402.35" height="21" fill="#008274"/>
+<text x="522.35" y="569">8.8375 мс  (n=150)</text>
+<text x="34" y="638" font-weight="bold">От отказа до APP_ACK</text>
+<text x="35" y="669">star</text>
+<rect x="108" y="653" width="424.18" height="21" fill="#2459a7"/>
+<text x="544.18" y="669">3616.679 мс  (n=5)</text>
+<text x="35" y="701">ring</text>
+<rect x="108" y="685" width="465.00" height="21" fill="#008274"/>
+<text x="585.00" y="701">3964.744 мс  (n=5)</text>
+</g></svg>

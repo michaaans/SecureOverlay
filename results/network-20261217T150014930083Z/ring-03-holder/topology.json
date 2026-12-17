@@ -1,0 +1,392 @@
+{
+  "scheme": "ring",
+  "scenario": "holder",
+  "run": 3,
+  "seed": 602,
+  "controls": [
+    [
+      "D",
+      "C"
+    ],
+    [
+      "N",
+      "G"
+    ],
+    [
+      "B",
+      "D"
+    ],
+    [
+      "M",
+      "N"
+    ],
+    [
+      "K",
+      "B"
+    ],
+    [
+      "A",
+      "M"
+    ],
+    [
+      "L",
+      "K"
+    ],
+    [
+      "O",
+      "A"
+    ],
+    [
+      "J",
+      "L"
+    ],
+    [
+      "H",
+      "O"
+    ],
+    [
+      "E",
+      "J"
+    ],
+    [
+      "I",
+      "H"
+    ],
+    [
+      "F",
+      "E"
+    ],
+    [
+      "C",
+      "I"
+    ],
+    [
+      "G",
+      "F"
+    ],
+    [
+      "D",
+      "H"
+    ],
+    [
+      "N",
+      "E"
+    ],
+    [
+      "B",
+      "I"
+    ],
+    [
+      "M",
+      "F"
+    ],
+    [
+      "K",
+      "C"
+    ],
+    [
+      "A",
+      "G"
+    ],
+    [
+      "L",
+      "D"
+    ],
+    [
+      "O",
+      "N"
+    ],
+    [
+      "J",
+      "B"
+    ],
+    [
+      "H",
+      "M"
+    ],
+    [
+      "E",
+      "K"
+    ],
+    [
+      "I",
+      "A"
+    ],
+    [
+      "F",
+      "L"
+    ],
+    [
+      "C",
+      "O"
+    ],
+    [
+      "G",
+      "J"
+    ]
+  ],
+  "bootstrap": {
+    "A": [
+      "B"
+    ],
+    "B": [
+      "C"
+    ],
+    "C": [
+      "D"
+    ],
+    "D": [
+      "E"
+    ],
+    "E": [
+      "F"
+    ],
+    "F": [
+      "G"
+    ],
+    "G": [
+      "H"
+    ],
+    "H": [
+      "I"
+    ],
+    "I": [
+      "J"
+    ],
+    "J": [
+      "K"
+    ],
+    "K": [
+      "L"
+    ],
+    "L": [
+      "M"
+    ],
+    "M": [
+      "N"
+    ],
+    "N": [
+      "O"
+    ],
+    "O": [
+      "A"
+    ]
+  },
+  "started_utc": "2026-12-17T15:06:15.753807+00:00",
+  "origin": 614585.858358,
+  "nodes": {
+    "A": {
+      "id": "17be6f444b05d77ecc2f0e44a6adea2815d6feac9dd7470fccd98a7f7cac532d",
+      "address": [
+        "127.0.0.1",
+        61045
+      ],
+      "pid": 46484
+    },
+    "B": {
+      "id": "5c0b0a692b28db0a4a331b43ccbdbbbc7423216c7b4cf8a8edf95b2b0a5b6111",
+      "address": [
+        "127.0.0.1",
+        61051
+      ],
+      "pid": 8168
+    },
+    "C": {
+      "id": "2124762eb21c4b4ee6be7250a981845b92c1f73915d587f5b8192f4ca2b36191",
+      "address": [
+        "127.0.0.1",
+        61054
+      ],
+      "pid": 11048
+    },
+    "D": {
+      "id": "ca442ea24275d7e857a0afda7dde3712eecd4bb1bd201fc5637668a09868e2c4",
+      "address": [
+        "127.0.0.1",
+        61057
+      ],
+      "pid": 11844
+    },
+    "E": {
+      "id": "7cfa8503eaadd41b08ea9d225cf3ed39dad6e4d1858897209c4ba0826f90bb79",
+      "address": [
+        "127.0.0.1",
+        61048
+      ],
+      "pid": 29060
+    },
+    "F": {
+      "id": "87c629905285387f5826bb95687e7b6dff6670cf9126a0d41f5432977df9316b",
+      "address": [
+        "127.0.0.1",
+        61066
+      ],
+      "pid": 45776
+    },
+    "G": {
+      "id": "b0eeafaa3da0e45546ad8f094a08358f13e7d7e32f830abe32bed9da7d91527b",
+      "address": [
+        "127.0.0.1",
+        61060
+      ],
+      "pid": 30840
+    },
+    "H": {
+      "id": "d944fb87f13450e2f2f2ba4f4070a22b72f7109f763c462946ad51b3fdc122cb",
+      "address": [
+        "127.0.0.1",
+        61072
+      ],
+      "pid": 46308
+    },
+    "I": {
+      "id": "01f802c4ea2e45a3a74cd13d7c6a91f2a256619376523f32b95afa279677b381",
+      "address": [
+        "127.0.0.1",
+        61063
+      ],
+      "pid": 8308
+    },
+    "J": {
+      "id": "efe0683ff615213f5affea8e3bd4fc282b638de1ccd76660b78dd167a82ba163",
+      "address": [
+        "127.0.0.1",
+        61084
+      ],
+      "pid": 32836
+    },
+    "K": {
+      "id": "bd03d7880a283611309bbe2f7f37fd8c8da3d5e6f183300a8317429ffefb99b9",
+      "address": [
+        "127.0.0.1",
+        61078
+      ],
+      "pid": 46600
+    },
+    "L": {
+      "id": "02eb3d9017dbca275d4bfcc1a0ecb08f7ee59fac7428e7a908ac9230238c47fd",
+      "address": [
+        "127.0.0.1",
+        61075
+      ],
+      "pid": 46264
+    },
+    "M": {
+      "id": "2948c8f70eb5ee607defe7f973ff5e9de15b69a7474113f5319fa870024748a9",
+      "address": [
+        "127.0.0.1",
+        61069
+      ],
+      "pid": 23660
+    },
+    "N": {
+      "id": "85ca147831788faef9664118d50c1aeb267300cede8d91f12b5a5b8a8656bb70",
+      "address": [
+        "127.0.0.1",
+        61087
+      ],
+      "pid": 46760
+    },
+    "O": {
+      "id": "65edf050f1cdee9e0209eff7650273bf2be0330c9bf0ebe7f2fd0d45a3d38ffe",
+      "address": [
+        "127.0.0.1",
+        61081
+      ],
+      "pid": 25488
+    }
+  },
+  "joined": {
+    "A": {
+      "joined": [
+        "5c0b0a692b28db0a4a331b43ccbdbbbc7423216c7b4cf8a8edf95b2b0a5b6111"
+      ],
+      "errors": []
+    },
+    "B": {
+      "joined": [
+        "2124762eb21c4b4ee6be7250a981845b92c1f73915d587f5b8192f4ca2b36191"
+      ],
+      "errors": []
+    },
+    "C": {
+      "joined": [
+        "ca442ea24275d7e857a0afda7dde3712eecd4bb1bd201fc5637668a09868e2c4"
+      ],
+      "errors": []
+    },
+    "D": {
+      "joined": [
+        "7cfa8503eaadd41b08ea9d225cf3ed39dad6e4d1858897209c4ba0826f90bb79"
+      ],
+      "errors": []
+    },
+    "E": {
+      "joined": [
+        "87c629905285387f5826bb95687e7b6dff6670cf9126a0d41f5432977df9316b"
+      ],
+      "errors": []
+    },
+    "F": {
+      "joined": [
+        "b0eeafaa3da0e45546ad8f094a08358f13e7d7e32f830abe32bed9da7d91527b"
+      ],
+      "errors": []
+    },
+    "G": {
+      "joined": [
+        "d944fb87f13450e2f2f2ba4f4070a22b72f7109f763c462946ad51b3fdc122cb"
+      ],
+      "errors": []
+    },
+    "H": {
+      "joined": [
+        "01f802c4ea2e45a3a74cd13d7c6a91f2a256619376523f32b95afa279677b381"
+      ],
+      "errors": []
+    },
+    "I": {
+      "joined": [
+        "efe0683ff615213f5affea8e3bd4fc282b638de1ccd76660b78dd167a82ba163"
+      ],
+      "errors": []
+    },
+    "J": {
+      "joined": [
+        "bd03d7880a283611309bbe2f7f37fd8c8da3d5e6f183300a8317429ffefb99b9"
+      ],
+      "errors": []
+    },
+    "K": {
+      "joined": [
+        "02eb3d9017dbca275d4bfcc1a0ecb08f7ee59fac7428e7a908ac9230238c47fd"
+      ],
+      "errors": []
+    },
+    "L": {
+      "joined": [
+        "2948c8f70eb5ee607defe7f973ff5e9de15b69a7474113f5319fa870024748a9"
+      ],
+      "errors": []
+    },
+    "M": {
+      "joined": [
+        "85ca147831788faef9664118d50c1aeb267300cede8d91f12b5a5b8a8656bb70"
+      ],
+      "errors": []
+    },
+    "N": {
+      "joined": [
+        "65edf050f1cdee9e0209eff7650273bf2be0330c9bf0ebe7f2fd0d45a3d38ffe"
+      ],
+      "errors": []
+    },
+    "O": {
+      "joined": [
+        "17be6f444b05d77ecc2f0e44a6adea2815d6feac9dd7470fccd98a7f7cac532d"
+      ],
+      "errors": []
+    }
+  },
+  "join_ms": 1457.268
+}

@@ -1,0 +1,357 @@
+{
+  "mode": "FULL",
+  "failed": {},
+  "schemes": {
+    "star": {
+      "passed": {
+        "relay": 5,
+        "holder": 5,
+        "candidate": 5,
+        "bootstrap": 5
+      },
+      "unknown_total": 150,
+      "unknown_found": 150,
+      "statistics": {
+        "convergence_ms": {
+          "n": 5,
+          "min": 3986.373,
+          "max": 4586.678,
+          "median": 4109.739,
+          "mean": 4250.8094
+        },
+        "partial_pct": {
+          "n": 5,
+          "min": 100.0,
+          "max": 100.0,
+          "median": 100.0,
+          "mean": 100.0
+        },
+        "success_pct": {
+          "n": 150,
+          "min": 100,
+          "max": 100,
+          "median": 100.0,
+          "mean": 100,
+          "p95": 100
+        },
+        "lookup_duration_ms": {
+          "n": 150,
+          "min": 11.083,
+          "max": 36.667,
+          "median": 22.1865,
+          "mean": 21.8718,
+          "p95": 33.156
+        },
+        "lookup_iterations": {
+          "n": 150,
+          "min": 2,
+          "max": 3,
+          "median": 2.0,
+          "mean": 2.0133,
+          "p95": 2
+        },
+        "lookup_rpc_count": {
+          "n": 150,
+          "min": 4,
+          "max": 7,
+          "median": 5.0,
+          "mean": 5.0333,
+          "p95": 6
+        },
+        "initial_build_ms": {
+          "n": 5,
+          "min": 30.592,
+          "max": 39.988,
+          "median": 33.233,
+          "mean": 33.9852
+        },
+        "initial_setup_ms": {
+          "n": 5,
+          "min": 72.062,
+          "max": 100.754,
+          "median": 77.274,
+          "mean": 84.0662
+        },
+        "restored_build_ms": {
+          "n": 5,
+          "min": 30.04,
+          "max": 48.465,
+          "median": 37.198,
+          "mean": 38.1526
+        },
+        "restored_setup_ms": {
+          "n": 5,
+          "min": 2076.877,
+          "max": 2124.063,
+          "median": 2097.173,
+          "mean": 2097.8822
+        },
+        "first_ack_ms": {
+          "n": 5,
+          "min": 8.548,
+          "max": 10.137,
+          "median": 9.341,
+          "mean": 9.4376
+        },
+        "warm_ack_ms": {
+          "n": 150,
+          "min": 8.117,
+          "max": 16.693,
+          "median": 10.2135,
+          "mean": 10.5223,
+          "p95": 14.218
+        },
+        "recovered_ack_ms": {
+          "n": 5,
+          "min": 8.677,
+          "max": 11.517,
+          "median": 11.196,
+          "mean": 10.5228
+        },
+        "relay_last_removal_ms": {
+          "n": 5,
+          "min": 4768.369,
+          "max": 12708.635,
+          "median": 11457.316,
+          "mean": 10476.9708
+        },
+        "relay_recovery_to_ack_ms": {
+          "n": 5,
+          "min": 3571.63,
+          "max": 3917.871,
+          "median": 3616.679,
+          "mean": 3708.0298
+        },
+        "relay_detected_ms": {
+          "n": 46,
+          "min": 2.198,
+          "max": 10606.799,
+          "median": 2693.938,
+          "mean": 4131.038,
+          "p95": 10164.468
+        },
+        "holder_last_removal_ms": {
+          "n": 5,
+          "min": 6096.084,
+          "max": 11475.057,
+          "median": 9717.88,
+          "mean": 9001.9462
+        },
+        "holder_detected_ms": {
+          "n": 46,
+          "min": 2492.184,
+          "max": 9372.556,
+          "median": 4086.599,
+          "mean": 4417.493,
+          "p95": 7603.903
+        },
+        "candidate_last_removal_ms": {
+          "n": 5,
+          "min": 6686.546,
+          "max": 11392.667,
+          "median": 10268.979,
+          "mean": 9774.0028
+        },
+        "candidate_detected_ms": {
+          "n": 52,
+          "min": 2009.392,
+          "max": 9290.713,
+          "median": 4079.0355,
+          "mean": 4078.0675,
+          "p95": 8161.479
+        },
+        "bootstrap_last_removal_ms": {
+          "n": 5,
+          "min": 5028.042,
+          "max": 5952.186,
+          "median": 5405.918,
+          "mean": 5477.0132
+        },
+        "bootstrap_detected_ms": {
+          "n": 70,
+          "min": 2015.274,
+          "max": 4145.21,
+          "median": 2825.998,
+          "mean": 2825.5527,
+          "p95": 3846.944
+        }
+      }
+    },
+    "ring": {
+      "passed": {
+        "relay": 5,
+        "holder": 5,
+        "candidate": 5,
+        "bootstrap": 5
+      },
+      "unknown_total": 150,
+      "unknown_found": 150,
+      "statistics": {
+        "convergence_ms": {
+          "n": 5,
+          "min": 3902.316,
+          "max": 5198.824,
+          "median": 4058.448,
+          "mean": 4254.988
+        },
+        "partial_pct": {
+          "n": 5,
+          "min": 100.0,
+          "max": 100.0,
+          "median": 100.0,
+          "mean": 100.0
+        },
+        "success_pct": {
+          "n": 150,
+          "min": 100,
+          "max": 100,
+          "median": 100.0,
+          "mean": 100,
+          "p95": 100
+        },
+        "lookup_duration_ms": {
+          "n": 150,
+          "min": 10.869,
+          "max": 32.826,
+          "median": 18.06,
+          "mean": 18.1597,
+          "p95": 30.267
+        },
+        "lookup_iterations": {
+          "n": 150,
+          "min": 2,
+          "max": 2,
+          "median": 2.0,
+          "mean": 2,
+          "p95": 2
+        },
+        "lookup_rpc_count": {
+          "n": 150,
+          "min": 4,
+          "max": 6,
+          "median": 5.0,
+          "mean": 4.8667,
+          "p95": 6
+        },
+        "initial_build_ms": {
+          "n": 5,
+          "min": 29.257,
+          "max": 42.463,
+          "median": 32.008,
+          "mean": 34.6898
+        },
+        "initial_setup_ms": {
+          "n": 5,
+          "min": 60.277,
+          "max": 104.08,
+          "median": 93.098,
+          "mean": 85.7696
+        },
+        "restored_build_ms": {
+          "n": 5,
+          "min": 28.135,
+          "max": 42.434,
+          "median": 38.52,
+          "mean": 37.6746
+        },
+        "restored_setup_ms": {
+          "n": 5,
+          "min": 2067.837,
+          "max": 2136.587,
+          "median": 2087.689,
+          "mean": 2094.4522
+        },
+        "first_ack_ms": {
+          "n": 5,
+          "min": 8.542,
+          "max": 10.479,
+          "median": 8.967,
+          "mean": 9.3124
+        },
+        "warm_ack_ms": {
+          "n": 150,
+          "min": 8.011,
+          "max": 14.685,
+          "median": 8.8375,
+          "mean": 9.1853,
+          "p95": 11.225
+        },
+        "recovered_ack_ms": {
+          "n": 5,
+          "min": 8.608,
+          "max": 11.709,
+          "median": 8.995,
+          "mean": 9.5322
+        },
+        "relay_last_removal_ms": {
+          "n": 5,
+          "min": 11486.754,
+          "max": 13080.279,
+          "median": 12162.431,
+          "mean": 12230.6598
+        },
+        "relay_recovery_to_ack_ms": {
+          "n": 5,
+          "min": 3659.41,
+          "max": 4068.844,
+          "median": 3964.744,
+          "mean": 3926.5662
+        },
+        "relay_detected_ms": {
+          "n": 49,
+          "min": 2300.314,
+          "max": 10978.353,
+          "median": 3397.277,
+          "mean": 4377.3164,
+          "p95": 10054.365
+        },
+        "holder_last_removal_ms": {
+          "n": 5,
+          "min": 7021.182,
+          "max": 12609.561,
+          "median": 7581.662,
+          "mean": 9210.958
+        },
+        "holder_detected_ms": {
+          "n": 39,
+          "min": 2034.311,
+          "max": 10506.22,
+          "median": 4036.272,
+          "mean": 4288.0658,
+          "p95": 10477.292
+        },
+        "candidate_last_removal_ms": {
+          "n": 5,
+          "min": 6843.438,
+          "max": 12411.021,
+          "median": 7529.179,
+          "mean": 8987.7738
+        },
+        "candidate_detected_ms": {
+          "n": 45,
+          "min": 2007.231,
+          "max": 10296.615,
+          "median": 4126.572,
+          "mean": 4386.1837,
+          "p95": 8978.855
+        },
+        "bootstrap_last_removal_ms": {
+          "n": 5,
+          "min": 7604.288,
+          "max": 11484.359,
+          "median": 11216.38,
+          "mean": 10334.8414
+        },
+        "bootstrap_detected_ms": {
+          "n": 44,
+          "min": 2014.301,
+          "max": 9382.382,
+          "median": 4165.6,
+          "mean": 4411.5368,
+          "p95": 9113.926
+        }
+      }
+    }
+  },
+  "outcome": "PASS"
+}

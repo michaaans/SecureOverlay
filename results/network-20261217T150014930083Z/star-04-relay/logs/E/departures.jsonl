@@ -1,0 +1,2 @@
+{"node_id": "06b8b50be54abb780a1130d50d09f8df6d569fc7615476a852b9f7d14072a030", "peer": "1e8217e356e6bf9ddc85f2ab53ec58fd9af6350824917291ea3b3b7251185cb4", "reason": "missed_ping", "detected": 614704.9193152, "removed": 614707.021354}
+{"node_id": "06b8b50be54abb780a1130d50d09f8df6d569fc7615476a852b9f7d14072a030", "peer": "45e2751de4c2bb862fc90a31489aca2807e9d3b6a9a0aeaecfcbddfaed5e128c", "reason": "bucket_probe", "detected": 614707.8720591, "removed": 614707.8720732}

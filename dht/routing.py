@@ -107,7 +107,7 @@ class RoutingTable:
         with self._lock:
             bucket = self._buckets[probe.bucket]
             self._pending.discard(probe.bucket)
-            oldest = next(iter(bucket.values()))
+            oldest = next(iter(bucket.values()), None)
             if oldest != (probe.incumbent, probe.revision):
                 return  # Контакт успели обновить, пока PING был в сети.
             if alive:
@@ -115,10 +115,25 @@ class RoutingTable:
             else:
                 del bucket[probe.incumbent.node_id]
                 self._activate(bucket, probe.newcomer)
+                return True  # Именно этот PING вытеснил старый контакт.
+            return False
+
+    def tickets(self):
+        """Снимок контактов с ревизиями. Не удерживаем блокировку во время PING."""
+        with self._lock:
+            return [entry for bucket in self._buckets.values() for entry in bucket.values()]
+
+    def expire_contact(self, contact, revision):
+        with self._lock:
+            bucket = self._buckets[bucket_index(self.local_id, contact.node_id)]
+            if bucket.get(contact.node_id) != (contact, revision):
+                return False
+            del bucket[contact.node_id]
+            return True
 
     def snapshot(self):
         with self._lock:
-            return {i: [entry[0] for entry in bucket.values()] for i, bucket in self._buckets.items()}
+            return {i: [entry[0] for entry in bucket.values()] for i, bucket in self._buckets.items() if bucket}
 
     def nearest(self, target, count=None, exclude=()):
         contacts = (c for bucket in self.snapshot().values() for c in bucket if c.node_id not in exclude)

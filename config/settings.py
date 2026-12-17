@@ -56,6 +56,7 @@ class Settings:
     tunnel_probe_timeout: float = 5.0  # Допустимое время сквозного PING/PONG в секундах.
     tunnel_retry_interval: float = 3.0
     tunnel_seed: int | None = None
+    health_interval: float = 0.0  # Период обхода основных соседей. 0 отключает обход.
 
     def validate(self):
         ipv4(self.host)
@@ -74,7 +75,7 @@ class Settings:
             raise ValueError("max_hops должен быть больше числа ретрансляторов")
         if self.tunnel_seed is not None and type(self.tunnel_seed) is not int:
             raise ValueError("tunnel_seed должен быть целым числом")
-        for value, lo in ((self.timeout, 0.001), (self.idle_timeout, 0.001), (self.refresh_interval, 0),
+        for value, lo in ((self.timeout, 0.001), (self.idle_timeout, 0.001), (self.refresh_interval, 0), (self.health_interval, 0),
                           (self.tunnel_probe_interval, 0.05), (self.tunnel_retry_interval, 0.05),
                           (self.tunnel_probe_timeout, 0.001)):
             if type(value) not in (int, float) or not math.isfinite(value) or not lo <= value <= 86400:
