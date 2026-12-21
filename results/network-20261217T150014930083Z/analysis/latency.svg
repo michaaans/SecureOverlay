@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="714" viewBox="0 0 1120 714" role="img">
+<title>От запуска сети до подтверждения сообщения</title><desc>Линия от минимума до максимума, точка на медиане. У каждой пары своя шкала в мс.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="34" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#19304b">От запуска сети до подтверждения сообщения</text>
+<text x="34" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#4a6078">Линия от минимума до максимума, точка на медиане. У каждой пары своя шкала в мс.</text>
+<text x="34" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">Показатель</text>
+<text x="342" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">Схема</text>
+<text x="428" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">0</text>
+<text x="776" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">Предел шкалы</text>
+<text x="855" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">n</text>
+<text x="1082" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">Медиана, мс</text>
+<rect x="18" y="132" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="184" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Холодная сходимость</text>
+<text x="776" y="146" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">6000</text>
+<text x="342" y="168" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 162H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M658.55 162H692.97" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="665.63" cy="162" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="168" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="168" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">4109,739</text>
+<text x="342" y="204" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 198H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M653.73 198H728.07" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="662.68" cy="198" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="204" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="204" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">4058,448</text>
+<text x="34" y="278" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Поиск неизвестной цели</text>
+<text x="776" y="240" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">40</text>
+<text x="342" y="262" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 256H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M525.31 256H745.34" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="620.8" cy="256" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="262" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">150</text>
+<text x="1082" y="262" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">22,1865</text>
+<text x="342" y="298" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 292H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M523.47 292H712.3" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="585.32" cy="292" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="298" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">150</text>
+<text x="1082" y="298" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">18,06</text>
+<rect x="18" y="320" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="372" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Построение туннеля</text>
+<text x="776" y="334" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">50</text>
+<text x="342" y="356" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 350H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M640.47 350H705.12" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="658.64" cy="350" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="356" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="356" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">33,233</text>
+<text x="342" y="392" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 386H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M631.29 386H722.15" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="650.22" cy="386" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="392" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="392" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">32,008</text>
+<text x="34" y="466" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Первое сообщение</text>
+<text x="776" y="428" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20</text>
+<text x="342" y="450" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 444H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M577.03 444H604.36" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="590.67" cy="444" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="450" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="450" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">9,341</text>
+<text x="342" y="486" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 480H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M576.92 480H610.24" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="584.23" cy="480" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="486" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="486" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">8,967</text>
+<rect x="18" y="508" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="560" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Активная сессия</text>
+<text x="776" y="522" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20</text>
+<text x="342" y="544" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 538H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M569.61 538H717.12" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="605.67" cy="538" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="544" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">150</text>
+<text x="1082" y="544" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">10,2135</text>
+<text x="342" y="580" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 574H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M567.79 574H682.58" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="582.0" cy="574" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="580" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">150</text>
+<text x="1082" y="580" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">8,8375</text>
+<text x="34" y="654" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">От отказа до APP_ACK</text>
+<text x="776" y="616" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">5000</text>
+<text x="342" y="638" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 632H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M675.73 632H699.55" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="678.83" cy="632" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="638" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="638" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">3616,679</text>
+<text x="342" y="674" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 668H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M681.77 668H709.94" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="702.77" cy="668" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="674" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="674" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">3964,744</text>
+</g></svg>

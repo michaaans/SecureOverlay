@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureOverlay · Сравнение star и ring</title><style>
+*{box-sizing:border-box} body{margin:0;background:#f2f5f9;color:#142d47;font:16px/1.55 Arial,sans-serif}
+main{max-width:1150px;margin:0 auto;padding:24px} header,section{padding:32px;background:white;
+border:1px solid #dfe6ef;border-radius:14px;margin-bottom:20px} header{background:#102e49;color:white}
+h1,h2,h3{line-height:1.2;margin:0 0 14px} h1{font-size:clamp(28px,4vw,44px)}h2{font-size:26px}
+h3{margin-top:24px;font-size:19px}p{margin:10px 0;max-width:92ch} header p{color:#d8e6f4}
+small{display:block;color:#9be0d5;font-weight:bold;letter-spacing:1.2px;margin-bottom:14px}
+nav{display:flex;flex-wrap:wrap;margin-top:16px} a{color:#175690}nav a{color:#fff;margin:4px 22px 4px 0}
+.scroll{overflow:auto} table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;
+font-size:15px;margin:8px 0 16px} th,td{padding:8px 10px;text-align:right;white-space:nowrap;
+border-bottom:1px solid #dae4ed}th{background:#edf3f9;color:#284563}th:first-child,td:first-child{text-align:left}
+.star{color:#1653ac;font-weight:bold}.ring{color:#b44519;font-weight:bold}
+svg{display:block;width:100%;min-width:790px;height:auto}aside{background:#f0f6fb;border-left:4px solid #1653ac;
+padding:14px 18px;margin:16px 0}code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:720px){main{padding:8px}section,header{padding:16px}}
+@media print{body{background:white;font-size:10pt}main,section,header{padding:0;border:0}
+header,header p,small{background:white;color:#142d47}nav{display:none}svg{min-width:0}
+.scroll{overflow:visible}table{font-size:9pt}th,td{padding:3px}tr,svg{break-inside:avoid}
+h2,h3{break-after:avoid}thead{display:table-header-group}}
+</style></head>
+<body><main><header><small>SECUREOVERLAY · FULL PASS · 40 ИСПЫТАНИЙ</small>
+<h1>Две схемы входа в P2P-сеть</h1>
+<p>15 процессов на IPv4 loopback · k = 3 · α = 3 · R = 3
+<br>5 парных повторов · 300 поисков неизвестных целей · 300 сообщений по активной сессии</p>
+<nav><a href="#summary">Сравнение</a><a href="#dht">Поиск</a><a href="#fault">Отказы</a>
+<a href="#stats">Все метрики</a><a href="#source">Методика</a></nav></header>
+<section id="summary"><h2>Как меняется медиана</h2>
+<p>В звезде начальный контакт остальных узлов — B. В кольце каждый входит через следующего.
+Обе схемы работают на одном компьютере с одинаковой IP-достижимостью.</p>
+<div class="scroll"><table><thead><tr><th>Медиана, мс</th><th>star</th><th>ring</th><th>Δ к star</th><th>ring быстрее в парах</th></tr></thead><tbody><tr><td>Холодная сходимость</td><td>4109,739</td><td>4058,448</td><td>-1,25 %</td><td>2 из 5</td></tr><tr><td>Поиск неизвестной цели</td><td>22,1865</td><td>18,06</td><td>-18,6 %</td><td>5 из 5</td></tr><tr><td>Построение туннеля</td><td>33,233</td><td>32,008</td><td>-3,69 %</td><td>3 из 5</td></tr><tr><td>Первое сообщение</td><td>9,341</td><td>8,967</td><td>-4 %</td><td>3 из 5</td></tr><tr><td>Активная сессия</td><td>10,2135</td><td>8,8375</td><td>-13,47 %</td><td>5 из 5</td></tr><tr><td>От отказа до APP_ACK</td><td>3616,679</td><td>3964,744</td><td>9,62 %</td><td>1 из 5</td></tr></tbody></table></div>
+<aside>Δ = 100 × (ring − star) / star. Отрицательная разница означает меньшее время в кольце.
+В столбцах star и ring приведены медианы всех наблюдений. Последний столбец сравнивает
+медианы внутри каждого парного повтора. Равенство не считается выигрышем.</aside>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1120" height="714" viewBox="0 0 1120 714" role="img">
+<title>От запуска сети до подтверждения сообщения</title><desc>Линия от минимума до максимума, точка на медиане. У каждой пары своя шкала в мс.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="34" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#19304b">От запуска сети до подтверждения сообщения</text>
+<text x="34" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#4a6078">Линия от минимума до максимума, точка на медиане. У каждой пары своя шкала в мс.</text>
+<text x="34" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">Показатель</text>
+<text x="342" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">Схема</text>
+<text x="428" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">0</text>
+<text x="776" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">Предел шкалы</text>
+<text x="855" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">n</text>
+<text x="1082" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">Медиана, мс</text>
+<rect x="18" y="132" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="184" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Холодная сходимость</text>
+<text x="776" y="146" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">6000</text>
+<text x="342" y="168" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 162H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M658.55 162H692.97" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="665.63" cy="162" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="168" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="168" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">4109,739</text>
+<text x="342" y="204" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 198H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M653.73 198H728.07" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="662.68" cy="198" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="204" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="204" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">4058,448</text>
+<text x="34" y="278" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Поиск неизвестной цели</text>
+<text x="776" y="240" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">40</text>
+<text x="342" y="262" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 256H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M525.31 256H745.34" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="620.8" cy="256" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="262" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">150</text>
+<text x="1082" y="262" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">22,1865</text>
+<text x="342" y="298" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 292H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M523.47 292H712.3" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="585.32" cy="292" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="298" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">150</text>
+<text x="1082" y="298" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">18,06</text>
+<rect x="18" y="320" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="372" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Построение туннеля</text>
+<text x="776" y="334" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">50</text>
+<text x="342" y="356" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 350H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M640.47 350H705.12" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="658.64" cy="350" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="356" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="356" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">33,233</text>
+<text x="342" y="392" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 386H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M631.29 386H722.15" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="650.22" cy="386" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="392" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="392" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">32,008</text>
+<text x="34" y="466" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Первое сообщение</text>
+<text x="776" y="428" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20</text>
+<text x="342" y="450" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 444H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M577.03 444H604.36" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="590.67" cy="444" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="450" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="450" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">9,341</text>
+<text x="342" y="486" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 480H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M576.92 480H610.24" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="584.23" cy="480" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="486" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="486" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">8,967</text>
+<rect x="18" y="508" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="560" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Активная сессия</text>
+<text x="776" y="522" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20</text>
+<text x="342" y="544" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 538H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M569.61 538H717.12" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="605.67" cy="538" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="544" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">150</text>
+<text x="1082" y="544" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">10,2135</text>
+<text x="342" y="580" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 574H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M567.79 574H682.58" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="582.0" cy="574" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="580" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">150</text>
+<text x="1082" y="580" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">8,8375</text>
+<text x="34" y="654" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">От отказа до APP_ACK</text>
+<text x="776" y="616" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">5000</text>
+<text x="342" y="638" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 632H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M675.73 632H699.55" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="678.83" cy="632" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="638" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="638" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">3616,679</text>
+<text x="342" y="674" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 668H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M681.77 668H709.94" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="702.77" cy="668" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="674" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="674" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">3964,744</text>
+</g></svg>
+</div>
+<p>Построение включает внутренний TLS и контрольный обмен. Для первого и последующих сообщений
+измерено время до прикладного подтверждения по готовому туннелю. Отсчёт восстановления
+начинается с команды остановки посредника и заканчивается получением результата контрольной отправки.</p></section>
+<section id="dht"><h2>Как находили неизвестную цель</h2>
+<p>В 300 из 300 запросов цель отсутствовала и в основной таблице, и в резерве.
+Её адрес вернул промежуточный узел. В следующем или более позднем раунде ответила сама цель.
+Один раунд допускает до трёх параллельных RPC.</p>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1120" height="664" viewBox="0 0 1120 664" role="img">
+<title>Число RPC и итераций на один FIND_NODE</title><desc>Только неизвестные цели. Длина полосы равна доле поисков с указанным числом RPC или итераций.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="34" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#19304b">Число RPC и итераций на один FIND_NODE</text>
+<text x="34" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#4a6078">Только неизвестные цели. Длина полосы равна доле поисков с указанным числом RPC или итераций.</text>
+<text x="34" y="120" text-anchor="start" font-size="21" font-weight="700" fill="#19304b">Запросы RPC</text>
+<text x="1080" y="120" text-anchor="end" font-size="16" font-weight="700" fill="#52677e">Число поисков / n</text>
+<text x="42" y="178" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">4</text>
+<text x="114" y="162" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="146" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="146" width="175.76" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="162" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">39 / 150</text>
+<text x="114" y="191" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="175" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="175" width="234.35" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="191" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">52 / 150</text>
+<text x="42" y="253" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">5</text>
+<text x="114" y="237" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="221" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="221" width="310.96" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="237" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">69 / 150</text>
+<text x="114" y="266" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="250" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="250" width="297.44" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="266" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">66 / 150</text>
+<text x="42" y="328" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">6</text>
+<text x="114" y="312" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="296" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="296" width="180.27" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="312" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">40 / 150</text>
+<text x="114" y="341" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="325" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="325" width="144.21" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="341" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">32 / 150</text>
+<text x="42" y="403" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">7</text>
+<text x="114" y="387" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="371" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="371" width="9.01" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="387" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">2 / 150</text>
+<text x="114" y="416" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="400" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="400" width="0.00" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="416" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">0 / 150</text>
+<text x="34" y="472" text-anchor="start" font-size="21" font-weight="700" fill="#19304b">Итерации</text>
+<text x="1080" y="472" text-anchor="end" font-size="16" font-weight="700" fill="#52677e">Число поисков / n</text>
+<text x="42" y="530" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">2</text>
+<text x="114" y="514" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="498" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="498" width="666.99" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="514" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">148 / 150</text>
+<text x="114" y="543" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="527" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="527" width="676.00" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="543" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">150 / 150</text>
+<text x="42" y="605" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">3</text>
+<text x="114" y="589" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="573" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="573" width="9.01" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="589" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">2 / 150</text>
+<text x="114" y="618" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="602" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="602" width="0.00" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="618" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">0 / 150</text>
+</g></svg>
+</div>
+<h3>Содержимое k-bucket узла A в первом повторе relay</h3>
+<div class="scroll"><table><thead><tr><th>Схема</th><th>Индекс</th><th>Соседи в порядке таблицы</th><th>Контактов</th></tr></thead><tbody><tr><td class="star">star</td><td>253</td><td>C D F</td><td>3</td></tr><tr><td class="star">star</td><td>254</td><td>H B G</td><td>3</td></tr><tr><td class="star">star</td><td>255</td><td>I E</td><td>2</td></tr><tr><td class="ring">ring</td><td>253</td><td>D C O</td><td>3</td></tr><tr><td class="ring">ring</td><td>254</td><td>M B L</td><td>3</td></tr><tr><td class="ring">ring</td><td>255</td><td>E I N</td><td>3</td></tr></tbody></table></div>
+<p>По всем снимкам после сходимости в основных таблицах было от 5 до 12 контактов
+при 14 возможных. Таблица показывает занятые корзины. Буквы взяты из topology.json
+конкретного испытания. Резерв в размеры корзин не входит.</p></section>
+<section id="fault"><h2>Что произошло после остановки процесса</h2>
+<p>В каждой схеме выполнено по 5 остановок каждого типа. После потери хранителя
+читатель без локальной копии нашёл запись. Поиск при обрыве запроса к кандидату завершился успешно.
+После отключения B все 14 оставшихся участников выполнили FIND_NODE и FIND_VALUE.
+После отключения посредника сообщение получило APP_ACK по новому пути.</p>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1120" height="902" viewBox="0 0 1120 902" role="img">
+<title>Обнаружение отказа и последнее удаление контакта</title><desc>Линия от минимума до максимума, точка на медиане. У каждой пары своя шкала в мс.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="34" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#19304b">Обнаружение отказа и последнее удаление контакта</text>
+<text x="34" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#4a6078">Линия от минимума до максимума, точка на медиане. У каждой пары своя шкала в мс.</text>
+<text x="34" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">Показатель</text>
+<text x="342" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">Схема</text>
+<text x="428" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">0</text>
+<text x="776" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">Предел шкалы</text>
+<text x="855" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">n</text>
+<text x="1082" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">Медиана, мс</text>
+<rect x="18" y="132" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="184" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Ретранслятор · обнаружение</text>
+<text x="776" y="146" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="168" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 162H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M430.04 162H612.44" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="476.34" cy="162" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="168" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">46</text>
+<text x="1082" y="168" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">2693,938</text>
+<text x="342" y="204" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 198H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M469.57 198H618.83" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="488.43" cy="198" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="204" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">49</text>
+<text x="1082" y="204" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">3397,277</text>
+<text x="34" y="278" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Ретранслятор · удаление</text>
+<text x="776" y="240" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="262" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 256H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M512.02 256H648.59" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="627.07" cy="256" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="262" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="262" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">11457,316</text>
+<text x="342" y="298" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 292H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M627.57 292H654.98" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="639.19" cy="292" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="298" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="298" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">12162,431</text>
+<rect x="18" y="320" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="372" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Хранитель · обнаружение</text>
+<text x="776" y="334" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="356" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 350H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M472.87 350H591.21" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="500.29" cy="350" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="356" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">46</text>
+<text x="1082" y="356" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">4086,599</text>
+<text x="342" y="392" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 386H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M464.99 386H610.71" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="499.42" cy="386" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="392" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">39</text>
+<text x="1082" y="392" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">4036,272</text>
+<text x="34" y="466" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Хранитель · удаление</text>
+<text x="776" y="428" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="450" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 444H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M534.85 444H627.37" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="597.15" cy="444" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="450" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="450" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">9717,88</text>
+<text x="342" y="486" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 480H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M550.76 480H646.88" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="560.4" cy="480" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="486" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="486" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">7581,662</text>
+<rect x="18" y="508" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="560" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Кандидат · обнаружение</text>
+<text x="776" y="522" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="544" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 538H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M464.56 538H589.8" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="500.16" cy="538" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="544" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">52</text>
+<text x="1082" y="544" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">4079,0355</text>
+<text x="342" y="580" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 574H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M464.52 574H607.1" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="500.98" cy="574" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="580" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">45</text>
+<text x="1082" y="580" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">4126,572</text>
+<text x="34" y="654" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Кандидат · удаление</text>
+<text x="776" y="616" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="638" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 632H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M545.01 632H625.95" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="606.63" cy="632" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="638" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="638" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">10268,979</text>
+<text x="342" y="674" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 668H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M547.71 668H643.47" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="559.5" cy="668" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="674" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="674" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">7529,179</text>
+<rect x="18" y="696" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="748" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Узел B · обнаружение</text>
+<text x="776" y="710" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">10000</text>
+<text x="342" y="732" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 726H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M499.33 726H572.6" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="527.21" cy="726" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="732" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">70</text>
+<text x="1082" y="732" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">2825,998</text>
+<text x="342" y="768" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 762H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M499.29 762H752.75" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="573.3" cy="762" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="768" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">44</text>
+<text x="1082" y="768" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">4165,6</text>
+<text x="34" y="842" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Узел B · удаление</text>
+<text x="776" y="804" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="826" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 820H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M516.48 820H532.38" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="522.98" cy="820" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="826" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="826" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">5405,918</text>
+<text x="342" y="862" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 856H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M560.79 856H627.53" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="622.92" cy="856" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="862" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="862" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">11216,38</text>
+</g></svg>
+</div>
+<aside>Обнаружение измеряется для каждого соседа, знавшего отключённый узел.
+Последнее удаление — максимум времени удаления у этих соседей в одном испытании.
+У показателей разные объёмы выборок. Доставка может возобновиться до очистки всех таблиц.</aside></section>
+<section id="stats"><h2>Статистика по схемам</h2>
+<p>Время указано в миллисекундах. Для процентных показателей единица обозначена в названии.
+Успех отдельного поиска равен 0 или 100 %. Его среднее даёт долю успешных поисков.
+p95 — элемент с рангом ⌈0,95n⌉ в упорядоченном ряду при n ≥ 20. Прочерк означает отсутствие оценки.</p>
+<h3>Основная серия relay</h3><div class="scroll"><table><thead><tr><th>Метрика</th><th>Схема</th><th>n</th><th>Мин.</th><th>Макс.</th><th>Медиана</th><th>Среднее</th><th>p95</th></tr></thead><tbody><tr><td>Холодная сходимость</td><td class="star">star</td><td>5</td><td>3986,373</td><td>4586,678</td><td>4109,739</td><td>4250,8094</td><td>—</td></tr><tr><td>Холодная сходимость</td><td class="ring">ring</td><td>5</td><td>3902,316</td><td>5198,824</td><td>4058,448</td><td>4254,988</td><td>—</td></tr><tr><td>Поиск неизвестной цели</td><td class="star">star</td><td>150</td><td>11,083</td><td>36,667</td><td>22,1865</td><td>21,8718</td><td>33,156</td></tr><tr><td>Поиск неизвестной цели</td><td class="ring">ring</td><td>150</td><td>10,869</td><td>32,826</td><td>18,06</td><td>18,1597</td><td>30,267</td></tr><tr><td>Построение туннеля</td><td class="star">star</td><td>5</td><td>30,592</td><td>39,988</td><td>33,233</td><td>33,9852</td><td>—</td></tr><tr><td>Построение туннеля</td><td class="ring">ring</td><td>5</td><td>29,257</td><td>42,463</td><td>32,008</td><td>34,6898</td><td>—</td></tr><tr><td>Первое сообщение</td><td class="star">star</td><td>5</td><td>8,548</td><td>10,137</td><td>9,341</td><td>9,4376</td><td>—</td></tr><tr><td>Первое сообщение</td><td class="ring">ring</td><td>5</td><td>8,542</td><td>10,479</td><td>8,967</td><td>9,3124</td><td>—</td></tr><tr><td>Активная сессия</td><td class="star">star</td><td>150</td><td>8,117</td><td>16,693</td><td>10,2135</td><td>10,5223</td><td>14,218</td></tr><tr><td>Активная сессия</td><td class="ring">ring</td><td>150</td><td>8,011</td><td>14,685</td><td>8,8375</td><td>9,1853</td><td>11,225</td></tr><tr><td>От отказа до APP_ACK</td><td class="star">star</td><td>5</td><td>3571,63</td><td>3917,871</td><td>3616,679</td><td>3708,0298</td><td>—</td></tr><tr><td>От отказа до APP_ACK</td><td class="ring">ring</td><td>5</td><td>3659,41</td><td>4068,844</td><td>3964,744</td><td>3926,5662</td><td>—</td></tr></tbody></table></div>
+<h3>Поиск, подготовка маршрута и чтение записей</h3><div class="scroll"><table><thead><tr><th>Метрика</th><th>Схема</th><th>n</th><th>Мин.</th><th>Макс.</th><th>Медиана</th><th>Среднее</th><th>p95</th></tr></thead><tbody><tr><td>Успех FIND_NODE, %</td><td class="star">star</td><td>150</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr><tr><td>Успех FIND_NODE, %</td><td class="ring">ring</td><td>150</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr><tr><td>RPC на поиск</td><td class="star">star</td><td>150</td><td>4</td><td>7</td><td>5</td><td>5,0333</td><td>6</td></tr><tr><td>RPC на поиск</td><td class="ring">ring</td><td>150</td><td>4</td><td>6</td><td>5</td><td>4,8667</td><td>6</td></tr><tr><td>Итерации на поиск</td><td class="star">star</td><td>150</td><td>2</td><td>3</td><td>2</td><td>2,0133</td><td>2</td></tr><tr><td>Итерации на поиск</td><td class="ring">ring</td><td>150</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Неполные таблицы, %</td><td class="star">star</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr><tr><td>Неполные таблицы, %</td><td class="ring">ring</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr><tr><td>Подготовка с поиском</td><td class="star">star</td><td>5</td><td>72,062</td><td>100,754</td><td>77,274</td><td>84,0662</td><td>—</td></tr><tr><td>Подготовка с поиском</td><td class="ring">ring</td><td>5</td><td>60,277</td><td>104,08</td><td>93,098</td><td>85,7696</td><td>—</td></tr><tr><td>Новое построение</td><td class="star">star</td><td>5</td><td>30,04</td><td>48,465</td><td>37,198</td><td>38,1526</td><td>—</td></tr><tr><td>Новое построение</td><td class="ring">ring</td><td>5</td><td>28,135</td><td>42,434</td><td>38,52</td><td>37,6746</td><td>—</td></tr><tr><td>Новая подготовка с поиском</td><td class="star">star</td><td>5</td><td>2076,877</td><td>2124,063</td><td>2097,173</td><td>2097,8822</td><td>—</td></tr><tr><td>Новая подготовка с поиском</td><td class="ring">ring</td><td>5</td><td>2067,837</td><td>2136,587</td><td>2087,689</td><td>2094,4522</td><td>—</td></tr><tr><td>Первый ACK после замены</td><td class="star">star</td><td>5</td><td>8,677</td><td>11,517</td><td>11,196</td><td>10,5228</td><td>—</td></tr><tr><td>Первый ACK после замены</td><td class="ring">ring</td><td>5</td><td>8,608</td><td>11,709</td><td>8,995</td><td>9,5322</td><td>—</td></tr><tr><td>Чтение до отказа хранителя</td><td class="star">star</td><td>5</td><td>16,116</td><td>39,474</td><td>20,688</td><td>24,2264</td><td>—</td></tr><tr><td>Чтение до отказа хранителя</td><td class="ring">ring</td><td>5</td><td>27,005</td><td>47,005</td><td>33,343</td><td>34,3908</td><td>—</td></tr><tr><td>Чтение после отказа хранителя</td><td class="star">star</td><td>5</td><td>2020,245</td><td>2079,785</td><td>2037,376</td><td>2042,9684</td><td>—</td></tr><tr><td>Чтение после отказа хранителя</td><td class="ring">ring</td><td>5</td><td>2020,255</td><td>2047,302</td><td>2036,789</td><td>2035,4988</td><td>—</td></tr><tr><td>Поиск при отказе кандидата</td><td class="star">star</td><td>5</td><td>15,989</td><td>24,967</td><td>23,075</td><td>20,7926</td><td>—</td></tr><tr><td>Поиск при отказе кандидата</td><td class="ring">ring</td><td>5</td><td>12,538</td><td>49,652</td><td>23,418</td><td>26,453</td><td>—</td></tr></tbody></table></div>
+<h3>Отказ и очистка таблиц</h3><div class="scroll"><table><thead><tr><th>Метрика</th><th>Схема</th><th>n</th><th>Мин.</th><th>Макс.</th><th>Медиана</th><th>Среднее</th><th>p95</th></tr></thead><tbody><tr><td>Ретранслятор · обнаружение</td><td class="star">star</td><td>46</td><td>2,198</td><td>10606,799</td><td>2693,938</td><td>4131,038</td><td>10164,468</td></tr><tr><td>Ретранслятор · обнаружение</td><td class="ring">ring</td><td>49</td><td>2300,314</td><td>10978,353</td><td>3397,277</td><td>4377,3164</td><td>10054,365</td></tr><tr><td>Ретранслятор · удаление</td><td class="star">star</td><td>5</td><td>4768,369</td><td>12708,635</td><td>11457,316</td><td>10476,9708</td><td>—</td></tr><tr><td>Ретранслятор · удаление</td><td class="ring">ring</td><td>5</td><td>11486,754</td><td>13080,279</td><td>12162,431</td><td>12230,6598</td><td>—</td></tr><tr><td>Хранитель · обнаружение</td><td class="star">star</td><td>46</td><td>2492,184</td><td>9372,556</td><td>4086,599</td><td>4417,493</td><td>7603,903</td></tr><tr><td>Хранитель · обнаружение</td><td class="ring">ring</td><td>39</td><td>2034,311</td><td>10506,22</td><td>4036,272</td><td>4288,0658</td><td>10477,292</td></tr><tr><td>Хранитель · удаление</td><td class="star">star</td><td>5</td><td>6096,084</td><td>11475,057</td><td>9717,88</td><td>9001,9462</td><td>—</td></tr><tr><td>Хранитель · удаление</td><td class="ring">ring</td><td>5</td><td>7021,182</td><td>12609,561</td><td>7581,662</td><td>9210,958</td><td>—</td></tr><tr><td>Кандидат · обнаружение</td><td class="star">star</td><td>52</td><td>2009,392</td><td>9290,713</td><td>4079,0355</td><td>4078,0675</td><td>8161,479</td></tr><tr><td>Кандидат · обнаружение</td><td class="ring">ring</td><td>45</td><td>2007,231</td><td>10296,615</td><td>4126,572</td><td>4386,1837</td><td>8978,855</td></tr><tr><td>Кандидат · удаление</td><td class="star">star</td><td>5</td><td>6686,546</td><td>11392,667</td><td>10268,979</td><td>9774,0028</td><td>—</td></tr><tr><td>Кандидат · удаление</td><td class="ring">ring</td><td>5</td><td>6843,438</td><td>12411,021</td><td>7529,179</td><td>8987,7738</td><td>—</td></tr><tr><td>Узел B · обнаружение</td><td class="star">star</td><td>70</td><td>2015,274</td><td>4145,21</td><td>2825,998</td><td>2825,5527</td><td>3846,944</td></tr><tr><td>Узел B · обнаружение</td><td class="ring">ring</td><td>44</td><td>2014,301</td><td>9382,382</td><td>4165,6</td><td>4411,5368</td><td>9113,926</td></tr><tr><td>Узел B · удаление</td><td class="star">star</td><td>5</td><td>5028,042</td><td>5952,186</td><td>5405,918</td><td>5477,0132</td><td>—</td></tr><tr><td>Узел B · удаление</td><td class="ring">ring</td><td>5</td><td>7604,288</td><td>11484,359</td><td>11216,38</td><td>10334,8414</td><td>—</td></tr></tbody></table></div></section>
+<section id="source"><h2>Как воспроизвести сравнение</h2>
+<p>Windows-10-10.0.19045-SP0 · Python 3.10.2 · OpenSSL 1.1.1m  14 Dec 2021<br>Старт по UTC · 2026-12-17T15:00:14.931082+00:00<br>SHA-256 исходного кода стенда · <code>8ab02d8e013f417d74a62cb0459d7500d3d58f029b5d3e30ef21503052968c7a</code></p>
+<p>Для каждой пары использованы одинаковые NodeID, контрольные пары сходимости и seed.
+Серия начинается с seed 600. Перед каждым отказом процессы запускаются заново. Для сравнения
+сходимости взяты только прогоны relay. Нужны два раунда подряд с успехом не ниже 95 % и
+размахом числа контактов до 10 % от начала окна длиной не менее 1,5 с.</p>
+<p>Неизвестные цели выбираются по текущим таблицам. В двух схемах они могут различаться.
+Повторные сообщения в одном туннеле и поиски в одной сети зависимы. Число независимых пар
+равно 5. Разницы описывают эту серию на loopback. Нагрузку ОС и выбор конкретных посредников
+эксперимент по отдельности не измеряет.</p>
+<p>Файлы рядом с отчётом содержат все оценки (metrics.csv), парные медианы и разницы (pairs.csv)
+и состав занятых корзин (buckets.csv). Источники в родительской папке — manifest.json и
+raw.json, topology.json, routing_tables.json каждого испытания.</p></section></main></body></html>

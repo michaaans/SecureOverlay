@@ -1,0 +1,2453 @@
+﻿trial,node,bucket,size,members,total
+star-01-relay,A,253,3,C D F,8
+star-01-relay,A,254,3,H B G,8
+star-01-relay,A,255,2,I E,8
+star-01-relay,B,251,1,L,11
+star-01-relay,B,252,1,G,11
+star-01-relay,B,253,3,K H J,11
+star-01-relay,B,254,3,C A D,11
+star-01-relay,B,255,3,I N E,11
+star-01-relay,C,250,1,F,9
+star-01-relay,C,252,2,O D,9
+star-01-relay,C,253,1,A,9
+star-01-relay,C,254,3,H B M,9
+star-01-relay,C,255,2,I E,9
+star-01-relay,D,251,1,O,9
+star-01-relay,D,252,2,C F,9
+star-01-relay,D,253,1,A,9
+star-01-relay,D,254,3,H B G,9
+star-01-relay,D,255,2,E I,9
+star-01-relay,E,254,2,I N,5
+star-01-relay,E,255,3,C B A,5
+star-01-relay,F,250,1,C,8
+star-01-relay,F,252,2,O D,8
+star-01-relay,F,253,1,A,8
+star-01-relay,F,254,3,L B G,8
+star-01-relay,F,255,1,E,8
+star-01-relay,G,252,2,B L,11
+star-01-relay,G,253,3,H J M,11
+star-01-relay,G,254,3,D F A,11
+star-01-relay,G,255,3,I E N,11
+star-01-relay,H,250,1,K,12
+star-01-relay,H,252,2,M J,12
+star-01-relay,H,253,3,G L B,12
+star-01-relay,H,254,3,A C D,12
+star-01-relay,H,255,3,N E I,12
+star-01-relay,I,253,1,N,5
+star-01-relay,I,254,1,E,5
+star-01-relay,I,255,3,B H K,5
+star-01-relay,J,251,1,M,9
+star-01-relay,J,252,2,K H,9
+star-01-relay,J,253,2,G B,9
+star-01-relay,J,254,2,O D,9
+star-01-relay,J,255,2,N E,9
+star-01-relay,K,250,1,H,10
+star-01-relay,K,252,2,M J,10
+star-01-relay,K,253,3,L G B,10
+star-01-relay,K,254,1,C,10
+star-01-relay,K,255,3,N I E,10
+star-01-relay,L,251,1,B,11
+star-01-relay,L,252,1,G,11
+star-01-relay,L,253,3,K M H,11
+star-01-relay,L,254,3,D C A,11
+star-01-relay,L,255,3,I E N,11
+star-01-relay,M,251,1,J,10
+star-01-relay,M,252,2,K H,10
+star-01-relay,M,253,3,L B G,10
+star-01-relay,M,254,3,O D C,10
+star-01-relay,M,255,1,E,10
+star-01-relay,N,253,1,I,5
+star-01-relay,N,254,1,E,5
+star-01-relay,N,255,3,B H L,5
+star-01-relay,O,251,1,D,10
+star-01-relay,O,252,2,C F,10
+star-01-relay,O,253,1,A,10
+star-01-relay,O,254,3,J M B,10
+star-01-relay,O,255,3,N I E,10
+star-01-holder,A,253,3,C D F,8
+star-01-holder,A,254,3,H B G,8
+star-01-holder,A,255,2,I E,8
+star-01-holder,B,251,1,L,11
+star-01-holder,B,252,1,G,11
+star-01-holder,B,253,3,J K H,11
+star-01-holder,B,254,3,A C D,11
+star-01-holder,B,255,3,I N E,11
+star-01-holder,C,250,1,F,9
+star-01-holder,C,252,2,D O,9
+star-01-holder,C,253,1,A,9
+star-01-holder,C,254,3,H B M,9
+star-01-holder,C,255,2,I E,9
+star-01-holder,D,251,1,O,9
+star-01-holder,D,252,2,C F,9
+star-01-holder,D,253,1,A,9
+star-01-holder,D,254,3,B H G,9
+star-01-holder,D,255,2,E I,9
+star-01-holder,E,254,2,I N,5
+star-01-holder,E,255,3,C A B,5
+star-01-holder,F,250,1,C,8
+star-01-holder,F,252,2,D O,8
+star-01-holder,F,253,1,A,8
+star-01-holder,F,254,3,L B G,8
+star-01-holder,F,255,1,E,8
+star-01-holder,G,252,2,B L,11
+star-01-holder,G,253,3,J H M,11
+star-01-holder,G,254,3,F D A,11
+star-01-holder,G,255,3,I E N,11
+star-01-holder,H,250,1,K,12
+star-01-holder,H,252,2,M J,12
+star-01-holder,H,253,3,G L B,12
+star-01-holder,H,254,3,C A D,12
+star-01-holder,H,255,3,I N E,12
+star-01-holder,I,253,1,N,5
+star-01-holder,I,254,1,E,5
+star-01-holder,I,255,3,H K B,5
+star-01-holder,J,251,1,M,9
+star-01-holder,J,252,2,H K,9
+star-01-holder,J,253,2,G B,9
+star-01-holder,J,254,2,O D,9
+star-01-holder,J,255,2,N E,9
+star-01-holder,K,250,1,H,10
+star-01-holder,K,252,2,M J,10
+star-01-holder,K,253,3,G L B,10
+star-01-holder,K,254,1,C,10
+star-01-holder,K,255,3,I N E,10
+star-01-holder,L,251,1,B,11
+star-01-holder,L,252,1,G,11
+star-01-holder,L,253,3,K M H,11
+star-01-holder,L,254,3,D A C,11
+star-01-holder,L,255,3,I E N,11
+star-01-holder,M,251,1,J,10
+star-01-holder,M,252,2,K H,10
+star-01-holder,M,253,3,L G B,10
+star-01-holder,M,254,3,O D C,10
+star-01-holder,M,255,1,E,10
+star-01-holder,N,253,1,I,5
+star-01-holder,N,254,1,E,5
+star-01-holder,N,255,3,L H B,5
+star-01-holder,O,251,1,D,10
+star-01-holder,O,252,2,C F,10
+star-01-holder,O,253,1,A,10
+star-01-holder,O,254,3,H M B,10
+star-01-holder,O,255,3,N I E,10
+star-01-candidate,A,253,3,F D C,8
+star-01-candidate,A,254,3,H B G,8
+star-01-candidate,A,255,2,I E,8
+star-01-candidate,B,251,1,L,11
+star-01-candidate,B,252,1,G,11
+star-01-candidate,B,253,3,H K J,11
+star-01-candidate,B,254,3,A C D,11
+star-01-candidate,B,255,3,N E I,11
+star-01-candidate,C,250,1,F,8
+star-01-candidate,C,252,2,D O,8
+star-01-candidate,C,253,1,A,8
+star-01-candidate,C,254,3,B H M,8
+star-01-candidate,C,255,1,E,8
+star-01-candidate,D,251,1,O,9
+star-01-candidate,D,252,2,C F,9
+star-01-candidate,D,253,1,A,9
+star-01-candidate,D,254,3,H B G,9
+star-01-candidate,D,255,2,E I,9
+star-01-candidate,E,254,2,I N,5
+star-01-candidate,E,255,3,B A C,5
+star-01-candidate,F,250,1,C,8
+star-01-candidate,F,252,2,O D,8
+star-01-candidate,F,253,1,A,8
+star-01-candidate,F,254,3,G L B,8
+star-01-candidate,F,255,1,E,8
+star-01-candidate,G,252,2,B L,11
+star-01-candidate,G,253,3,H J M,11
+star-01-candidate,G,254,3,D C A,11
+star-01-candidate,G,255,3,I E N,11
+star-01-candidate,H,250,1,K,12
+star-01-candidate,H,252,2,M J,12
+star-01-candidate,H,253,3,G L B,12
+star-01-candidate,H,254,3,A C D,12
+star-01-candidate,H,255,3,E N I,12
+star-01-candidate,I,253,1,N,5
+star-01-candidate,I,254,1,E,5
+star-01-candidate,I,255,3,J H B,5
+star-01-candidate,J,251,1,M,11
+star-01-candidate,J,252,2,K H,11
+star-01-candidate,J,253,3,G L B,11
+star-01-candidate,J,254,2,O D,11
+star-01-candidate,J,255,3,N I E,11
+star-01-candidate,K,250,1,H,10
+star-01-candidate,K,252,2,M J,10
+star-01-candidate,K,253,3,L G B,10
+star-01-candidate,K,254,1,C,10
+star-01-candidate,K,255,3,N I E,10
+star-01-candidate,L,251,1,B,11
+star-01-candidate,L,252,1,G,11
+star-01-candidate,L,253,3,J K H,11
+star-01-candidate,L,254,3,C D O,11
+star-01-candidate,L,255,3,I E N,11
+star-01-candidate,M,251,1,J,10
+star-01-candidate,M,252,2,K H,10
+star-01-candidate,M,253,3,G L B,10
+star-01-candidate,M,254,3,O D C,10
+star-01-candidate,M,255,1,E,10
+star-01-candidate,N,253,1,I,5
+star-01-candidate,N,254,1,E,5
+star-01-candidate,N,255,3,L B K,5
+star-01-candidate,O,251,1,D,10
+star-01-candidate,O,252,2,C F,10
+star-01-candidate,O,253,1,A,10
+star-01-candidate,O,254,3,J H B,10
+star-01-candidate,O,255,3,N I E,10
+star-01-bootstrap,A,253,3,F C D,8
+star-01-bootstrap,A,254,3,B G H,8
+star-01-bootstrap,A,255,2,I E,8
+star-01-bootstrap,B,251,1,L,11
+star-01-bootstrap,B,252,1,G,11
+star-01-bootstrap,B,253,3,H J K,11
+star-01-bootstrap,B,254,3,A C D,11
+star-01-bootstrap,B,255,3,I N E,11
+star-01-bootstrap,C,250,1,F,9
+star-01-bootstrap,C,252,2,D O,9
+star-01-bootstrap,C,253,1,A,9
+star-01-bootstrap,C,254,3,H B M,9
+star-01-bootstrap,C,255,2,I E,9
+star-01-bootstrap,D,251,1,O,9
+star-01-bootstrap,D,252,2,C F,9
+star-01-bootstrap,D,253,1,A,9
+star-01-bootstrap,D,254,3,B H G,9
+star-01-bootstrap,D,255,2,E I,9
+star-01-bootstrap,E,254,2,I N,5
+star-01-bootstrap,E,255,3,A C B,5
+star-01-bootstrap,F,250,1,C,8
+star-01-bootstrap,F,252,2,O D,8
+star-01-bootstrap,F,253,1,A,8
+star-01-bootstrap,F,254,3,G L B,8
+star-01-bootstrap,F,255,1,E,8
+star-01-bootstrap,G,252,2,B L,11
+star-01-bootstrap,G,253,3,H J M,11
+star-01-bootstrap,G,254,3,C D A,11
+star-01-bootstrap,G,255,3,I E N,11
+star-01-bootstrap,H,250,1,K,12
+star-01-bootstrap,H,252,2,M J,12
+star-01-bootstrap,H,253,3,G L B,12
+star-01-bootstrap,H,254,3,A C D,12
+star-01-bootstrap,H,255,3,E I N,12
+star-01-bootstrap,I,253,1,N,5
+star-01-bootstrap,I,254,1,E,5
+star-01-bootstrap,I,255,3,B H K,5
+star-01-bootstrap,J,251,1,M,9
+star-01-bootstrap,J,252,2,H K,9
+star-01-bootstrap,J,253,2,G B,9
+star-01-bootstrap,J,254,2,O D,9
+star-01-bootstrap,J,255,2,N E,9
+star-01-bootstrap,K,250,1,H,10
+star-01-bootstrap,K,252,2,M J,10
+star-01-bootstrap,K,253,3,L G B,10
+star-01-bootstrap,K,254,1,C,10
+star-01-bootstrap,K,255,3,I N E,10
+star-01-bootstrap,L,251,1,B,11
+star-01-bootstrap,L,252,1,G,11
+star-01-bootstrap,L,253,3,K M H,11
+star-01-bootstrap,L,254,3,D A C,11
+star-01-bootstrap,L,255,3,I E N,11
+star-01-bootstrap,M,251,1,J,10
+star-01-bootstrap,M,252,2,K H,10
+star-01-bootstrap,M,253,3,L B G,10
+star-01-bootstrap,M,254,3,O D C,10
+star-01-bootstrap,M,255,1,E,10
+star-01-bootstrap,N,253,1,I,5
+star-01-bootstrap,N,254,1,E,5
+star-01-bootstrap,N,255,3,B H L,5
+star-01-bootstrap,O,251,1,D,10
+star-01-bootstrap,O,252,2,C F,10
+star-01-bootstrap,O,253,1,A,10
+star-01-bootstrap,O,254,3,H M B,10
+star-01-bootstrap,O,255,3,N E I,10
+ring-01-relay,A,253,3,D C O,9
+ring-01-relay,A,254,3,M B L,9
+ring-01-relay,A,255,3,E I N,9
+ring-01-relay,B,251,1,L,9
+ring-01-relay,B,253,3,J M K,9
+ring-01-relay,B,254,3,C A D,9
+ring-01-relay,B,255,2,I N,9
+ring-01-relay,C,250,1,F,9
+ring-01-relay,C,252,2,O D,9
+ring-01-relay,C,253,1,A,9
+ring-01-relay,C,254,3,M B L,9
+ring-01-relay,C,255,2,E I,9
+ring-01-relay,D,251,1,O,9
+ring-01-relay,D,252,2,C F,9
+ring-01-relay,D,253,1,A,9
+ring-01-relay,D,254,3,L M B,9
+ring-01-relay,D,255,2,I E,9
+ring-01-relay,E,254,2,I N,5
+ring-01-relay,E,255,3,G F D,5
+ring-01-relay,F,250,1,C,8
+ring-01-relay,F,252,2,D O,8
+ring-01-relay,F,254,3,H G M,8
+ring-01-relay,F,255,2,I E,8
+ring-01-relay,G,252,1,L,10
+ring-01-relay,G,253,3,H K J,10
+ring-01-relay,G,254,3,C D F,10
+ring-01-relay,G,255,3,I N E,10
+ring-01-relay,H,250,1,K,12
+ring-01-relay,H,252,2,M J,12
+ring-01-relay,H,253,3,G L B,12
+ring-01-relay,H,254,3,A F D,12
+ring-01-relay,H,255,3,E I N,12
+ring-01-relay,I,253,1,N,5
+ring-01-relay,I,254,1,E,5
+ring-01-relay,I,255,3,J H K,5
+ring-01-relay,J,251,1,M,12
+ring-01-relay,J,252,2,K H,12
+ring-01-relay,J,253,3,L G B,12
+ring-01-relay,J,254,3,O A D,12
+ring-01-relay,J,255,3,N I E,12
+ring-01-relay,K,250,1,H,10
+ring-01-relay,K,252,2,M J,10
+ring-01-relay,K,253,3,L G B,10
+ring-01-relay,K,254,1,A,10
+ring-01-relay,K,255,3,N I E,10
+ring-01-relay,L,251,1,B,10
+ring-01-relay,L,252,1,G,10
+ring-01-relay,L,253,3,K M H,10
+ring-01-relay,L,254,3,A D F,10
+ring-01-relay,L,255,2,I N,10
+ring-01-relay,M,251,1,J,11
+ring-01-relay,M,252,2,H K,11
+ring-01-relay,M,253,3,L G B,11
+ring-01-relay,M,254,3,A D O,11
+ring-01-relay,M,255,2,N E,11
+ring-01-relay,N,253,1,I,5
+ring-01-relay,N,254,1,E,5
+ring-01-relay,N,255,3,O M A,5
+ring-01-relay,O,251,1,D,9
+ring-01-relay,O,252,2,C F,9
+ring-01-relay,O,253,1,A,9
+ring-01-relay,O,254,3,J B M,9
+ring-01-relay,O,255,2,I N,9
+ring-01-holder,A,253,3,O C D,9
+ring-01-holder,A,254,3,L B M,9
+ring-01-holder,A,255,3,E I N,9
+ring-01-holder,B,251,1,L,9
+ring-01-holder,B,253,3,J M K,9
+ring-01-holder,B,254,3,A C D,9
+ring-01-holder,B,255,2,I N,9
+ring-01-holder,C,250,1,F,8
+ring-01-holder,C,252,2,D O,8
+ring-01-holder,C,253,1,A,8
+ring-01-holder,C,254,3,B L M,8
+ring-01-holder,C,255,1,E,8
+ring-01-holder,D,251,1,O,9
+ring-01-holder,D,252,2,C F,9
+ring-01-holder,D,253,1,A,9
+ring-01-holder,D,254,3,M L B,9
+ring-01-holder,D,255,2,I E,9
+ring-01-holder,E,254,2,I N,5
+ring-01-holder,E,255,3,D F G,5
+ring-01-holder,F,250,1,C,8
+ring-01-holder,F,252,2,D O,8
+ring-01-holder,F,254,3,M G H,8
+ring-01-holder,F,255,2,I E,8
+ring-01-holder,G,252,1,L,10
+ring-01-holder,G,253,3,H K J,10
+ring-01-holder,G,254,3,C F D,10
+ring-01-holder,G,255,3,I N E,10
+ring-01-holder,H,250,1,K,12
+ring-01-holder,H,252,2,M J,12
+ring-01-holder,H,253,3,G L B,12
+ring-01-holder,H,254,3,A D F,12
+ring-01-holder,H,255,3,E N I,12
+ring-01-holder,I,253,1,N,5
+ring-01-holder,I,254,1,E,5
+ring-01-holder,I,255,3,H K J,5
+ring-01-holder,J,251,1,M,12
+ring-01-holder,J,252,2,H K,12
+ring-01-holder,J,253,3,L G B,12
+ring-01-holder,J,254,3,O A D,12
+ring-01-holder,J,255,3,N I E,12
+ring-01-holder,K,250,1,H,10
+ring-01-holder,K,252,2,M J,10
+ring-01-holder,K,253,3,L G B,10
+ring-01-holder,K,254,1,A,10
+ring-01-holder,K,255,3,I N E,10
+ring-01-holder,L,251,1,B,10
+ring-01-holder,L,252,1,G,10
+ring-01-holder,L,253,3,M K H,10
+ring-01-holder,L,254,3,A C F,10
+ring-01-holder,L,255,2,I N,10
+ring-01-holder,M,251,1,J,12
+ring-01-holder,M,252,2,H K,12
+ring-01-holder,M,253,3,L G B,12
+ring-01-holder,M,254,3,O D A,12
+ring-01-holder,M,255,3,I N E,12
+ring-01-holder,N,253,1,I,5
+ring-01-holder,N,254,1,E,5
+ring-01-holder,N,255,3,A O M,5
+ring-01-holder,O,251,1,D,9
+ring-01-holder,O,252,2,C F,9
+ring-01-holder,O,253,1,A,9
+ring-01-holder,O,254,3,J M B,9
+ring-01-holder,O,255,2,I N,9
+ring-01-candidate,A,253,3,D O C,9
+ring-01-candidate,A,254,3,L M B,9
+ring-01-candidate,A,255,3,E N I,9
+ring-01-candidate,B,251,1,L,10
+ring-01-candidate,B,253,3,M H J,10
+ring-01-candidate,B,254,3,A D C,10
+ring-01-candidate,B,255,3,E I N,10
+ring-01-candidate,C,250,1,F,9
+ring-01-candidate,C,252,2,D O,9
+ring-01-candidate,C,253,1,A,9
+ring-01-candidate,C,254,3,L M B,9
+ring-01-candidate,C,255,2,I E,9
+ring-01-candidate,D,251,1,O,10
+ring-01-candidate,D,252,2,F C,10
+ring-01-candidate,D,253,1,A,10
+ring-01-candidate,D,254,3,L B M,10
+ring-01-candidate,D,255,3,I N E,10
+ring-01-candidate,E,254,2,N I,5
+ring-01-candidate,E,255,3,D C F,5
+ring-01-candidate,F,250,1,C,10
+ring-01-candidate,F,252,2,D O,10
+ring-01-candidate,F,253,1,A,10
+ring-01-candidate,F,254,3,H M G,10
+ring-01-candidate,F,255,3,I N E,10
+ring-01-candidate,G,252,1,L,10
+ring-01-candidate,G,253,3,J K H,10
+ring-01-candidate,G,254,3,C D F,10
+ring-01-candidate,G,255,3,I N E,10
+ring-01-candidate,H,250,1,K,12
+ring-01-candidate,H,252,2,J M,12
+ring-01-candidate,H,253,3,L B G,12
+ring-01-candidate,H,254,3,D A F,12
+ring-01-candidate,H,255,3,N I E,12
+ring-01-candidate,I,253,1,N,5
+ring-01-candidate,I,254,1,E,5
+ring-01-candidate,I,255,3,J H K,5
+ring-01-candidate,J,251,1,M,12
+ring-01-candidate,J,252,2,H K,12
+ring-01-candidate,J,253,3,G B L,12
+ring-01-candidate,J,254,3,A D O,12
+ring-01-candidate,J,255,3,N E I,12
+ring-01-candidate,K,250,1,H,11
+ring-01-candidate,K,252,2,M J,11
+ring-01-candidate,K,253,3,G B L,11
+ring-01-candidate,K,254,3,A D O,11
+ring-01-candidate,K,255,2,N I,11
+ring-01-candidate,L,251,1,B,11
+ring-01-candidate,L,252,1,G,11
+ring-01-candidate,L,253,3,H M K,11
+ring-01-candidate,L,254,3,A C D,11
+ring-01-candidate,L,255,3,E N I,11
+ring-01-candidate,M,251,1,J,12
+ring-01-candidate,M,252,2,K H,12
+ring-01-candidate,M,253,3,G B L,12
+ring-01-candidate,M,254,3,A O D,12
+ring-01-candidate,M,255,3,I N E,12
+ring-01-candidate,N,253,1,I,5
+ring-01-candidate,N,254,1,E,5
+ring-01-candidate,N,255,3,O M A,5
+ring-01-candidate,O,251,1,D,10
+ring-01-candidate,O,252,2,F C,10
+ring-01-candidate,O,253,1,A,10
+ring-01-candidate,O,254,3,B M J,10
+ring-01-candidate,O,255,3,E I N,10
+ring-01-bootstrap,A,253,3,D O C,9
+ring-01-bootstrap,A,254,3,B M L,9
+ring-01-bootstrap,A,255,3,E I N,9
+ring-01-bootstrap,B,251,1,L,8
+ring-01-bootstrap,B,252,1,G,8
+ring-01-bootstrap,B,253,1,H,8
+ring-01-bootstrap,B,254,3,A C D,8
+ring-01-bootstrap,B,255,2,I N,8
+ring-01-bootstrap,C,250,1,F,8
+ring-01-bootstrap,C,252,2,D O,8
+ring-01-bootstrap,C,253,1,A,8
+ring-01-bootstrap,C,254,3,B H L,8
+ring-01-bootstrap,C,255,1,E,8
+ring-01-bootstrap,D,251,1,O,9
+ring-01-bootstrap,D,252,2,C F,9
+ring-01-bootstrap,D,253,1,A,9
+ring-01-bootstrap,D,254,3,B M L,9
+ring-01-bootstrap,D,255,2,I E,9
+ring-01-bootstrap,E,254,2,I N,5
+ring-01-bootstrap,E,255,3,G F D,5
+ring-01-bootstrap,F,250,1,C,8
+ring-01-bootstrap,F,252,2,O D,8
+ring-01-bootstrap,F,254,3,H B G,8
+ring-01-bootstrap,F,255,2,I E,8
+ring-01-bootstrap,G,252,2,L B,11
+ring-01-bootstrap,G,253,3,J H M,11
+ring-01-bootstrap,G,254,3,F A C,11
+ring-01-bootstrap,G,255,3,I N E,11
+ring-01-bootstrap,H,252,2,M J,11
+ring-01-bootstrap,H,253,3,L G B,11
+ring-01-bootstrap,H,254,3,F A C,11
+ring-01-bootstrap,H,255,3,I N E,11
+ring-01-bootstrap,I,253,1,N,5
+ring-01-bootstrap,I,254,1,E,5
+ring-01-bootstrap,I,255,3,J H K,5
+ring-01-bootstrap,J,251,1,M,11
+ring-01-bootstrap,J,252,2,H K,11
+ring-01-bootstrap,J,253,2,G L,11
+ring-01-bootstrap,J,254,3,O A D,11
+ring-01-bootstrap,J,255,3,N I E,11
+ring-01-bootstrap,K,252,2,M J,6
+ring-01-bootstrap,K,253,1,L,6
+ring-01-bootstrap,K,254,1,A,6
+ring-01-bootstrap,K,255,2,I N,6
+ring-01-bootstrap,L,251,1,B,10
+ring-01-bootstrap,L,252,1,G,10
+ring-01-bootstrap,L,253,3,J M K,10
+ring-01-bootstrap,L,254,3,D C A,10
+ring-01-bootstrap,L,255,2,I N,10
+ring-01-bootstrap,M,251,1,J,11
+ring-01-bootstrap,M,252,2,K H,11
+ring-01-bootstrap,M,253,2,L G,11
+ring-01-bootstrap,M,254,3,F O A,11
+ring-01-bootstrap,M,255,3,I N E,11
+ring-01-bootstrap,N,253,1,I,5
+ring-01-bootstrap,N,254,1,E,5
+ring-01-bootstrap,N,255,3,A M O,5
+ring-01-bootstrap,O,251,1,D,9
+ring-01-bootstrap,O,252,2,C F,9
+ring-01-bootstrap,O,253,1,A,9
+ring-01-bootstrap,O,254,3,J B M,9
+ring-01-bootstrap,O,255,2,I N,9
+star-02-relay,A,252,1,M,7
+star-02-relay,A,253,1,C,7
+star-02-relay,A,254,2,L I,7
+star-02-relay,A,255,3,E D B,7
+star-02-relay,B,250,1,J,12
+star-02-relay,B,252,2,N G,12
+star-02-relay,B,253,3,F K O,12
+star-02-relay,B,254,3,E H D,12
+star-02-relay,B,255,3,C A I,12
+star-02-relay,C,253,2,M A,7
+star-02-relay,C,254,2,I L,7
+star-02-relay,C,255,3,E D B,7
+star-02-relay,D,252,1,H,8
+star-02-relay,D,253,1,E,8
+star-02-relay,D,254,3,F O B,8
+star-02-relay,D,255,3,L A C,8
+star-02-relay,E,253,2,H D,8
+star-02-relay,E,254,3,J B G,8
+star-02-relay,E,255,3,L C I,8
+star-02-relay,F,249,1,K,10
+star-02-relay,F,252,1,O,10
+star-02-relay,F,253,3,B G N,10
+star-02-relay,F,254,2,D H,10
+star-02-relay,F,255,3,I M C,10
+star-02-relay,G,251,1,N,11
+star-02-relay,G,252,2,J B,11
+star-02-relay,G,253,3,K O F,11
+star-02-relay,G,254,2,E H,11
+star-02-relay,G,255,3,C A I,11
+star-02-relay,H,252,1,D,8
+star-02-relay,H,253,1,E,8
+star-02-relay,H,254,3,F B G,8
+star-02-relay,H,255,3,M A C,8
+star-02-relay,I,252,1,L,7
+star-02-relay,I,254,3,C M A,7
+star-02-relay,I,255,3,B K E,7
+star-02-relay,J,250,1,B,11
+star-02-relay,J,252,2,N G,11
+star-02-relay,J,253,3,K O F,11
+star-02-relay,J,254,3,D E H,11
+star-02-relay,J,255,2,A I,11
+star-02-relay,K,249,1,F,11
+star-02-relay,K,252,1,O,11
+star-02-relay,K,253,3,G B J,11
+star-02-relay,K,254,3,D E H,11
+star-02-relay,K,255,3,M C I,11
+star-02-relay,L,252,1,I,7
+star-02-relay,L,254,3,C M A,7
+star-02-relay,L,255,3,B D E,7
+star-02-relay,M,252,1,A,7
+star-02-relay,M,253,1,C,7
+star-02-relay,M,254,2,I L,7
+star-02-relay,M,255,3,E B F,7
+star-02-relay,N,251,1,G,7
+star-02-relay,N,252,2,B J,7
+star-02-relay,N,253,3,K O F,7
+star-02-relay,N,255,1,C,7
+star-02-relay,O,252,2,K F,11
+star-02-relay,O,253,3,N B J,11
+star-02-relay,O,254,3,H E D,11
+star-02-relay,O,255,3,M I C,11
+star-02-holder,A,252,1,M,7
+star-02-holder,A,253,1,C,7
+star-02-holder,A,254,2,I L,7
+star-02-holder,A,255,3,E D B,7
+star-02-holder,B,250,1,J,12
+star-02-holder,B,252,2,N G,12
+star-02-holder,B,253,3,K F O,12
+star-02-holder,B,254,3,E H D,12
+star-02-holder,B,255,3,C L A,12
+star-02-holder,C,253,2,M A,7
+star-02-holder,C,254,2,I L,7
+star-02-holder,C,255,3,D E B,7
+star-02-holder,D,252,1,H,8
+star-02-holder,D,253,1,E,8
+star-02-holder,D,254,3,O B F,8
+star-02-holder,D,255,3,L A C,8
+star-02-holder,E,253,2,H D,8
+star-02-holder,E,254,3,B G J,8
+star-02-holder,E,255,3,L C I,8
+star-02-holder,F,249,1,K,10
+star-02-holder,F,252,1,O,10
+star-02-holder,F,253,3,B N G,10
+star-02-holder,F,254,2,H D,10
+star-02-holder,F,255,3,I M C,10
+star-02-holder,G,251,1,N,12
+star-02-holder,G,252,2,J B,12
+star-02-holder,G,253,3,K O F,12
+star-02-holder,G,254,3,E H D,12
+star-02-holder,G,255,3,C A I,12
+star-02-holder,H,252,1,D,8
+star-02-holder,H,253,1,E,8
+star-02-holder,H,254,3,B F K,8
+star-02-holder,H,255,3,M A C,8
+star-02-holder,I,252,1,L,6
+star-02-holder,I,254,2,C A,6
+star-02-holder,I,255,3,B E K,6
+star-02-holder,J,250,1,B,11
+star-02-holder,J,252,2,N G,11
+star-02-holder,J,253,3,K F O,11
+star-02-holder,J,254,3,D H E,11
+star-02-holder,J,255,2,A I,11
+star-02-holder,K,249,1,F,11
+star-02-holder,K,252,1,O,11
+star-02-holder,K,253,3,B G J,11
+star-02-holder,K,254,3,E H D,11
+star-02-holder,K,255,3,M C I,11
+star-02-holder,L,252,1,I,7
+star-02-holder,L,254,3,C M A,7
+star-02-holder,L,255,3,D E B,7
+star-02-holder,M,252,1,A,6
+star-02-holder,M,253,1,C,6
+star-02-holder,M,254,1,L,6
+star-02-holder,M,255,3,E O B,6
+star-02-holder,N,251,1,G,7
+star-02-holder,N,252,2,B J,7
+star-02-holder,N,253,3,K F O,7
+star-02-holder,N,255,1,C,7
+star-02-holder,O,252,2,K F,11
+star-02-holder,O,253,3,B N J,11
+star-02-holder,O,254,3,E H D,11
+star-02-holder,O,255,3,I M C,11
+star-02-candidate,A,252,1,M,7
+star-02-candidate,A,253,1,C,7
+star-02-candidate,A,254,2,I L,7
+star-02-candidate,A,255,3,E D B,7
+star-02-candidate,B,250,1,J,12
+star-02-candidate,B,252,2,N G,12
+star-02-candidate,B,253,3,K O F,12
+star-02-candidate,B,254,3,E H D,12
+star-02-candidate,B,255,3,L C A,12
+star-02-candidate,C,253,2,M A,7
+star-02-candidate,C,254,2,I L,7
+star-02-candidate,C,255,3,E D B,7
+star-02-candidate,D,252,1,H,8
+star-02-candidate,D,253,1,E,8
+star-02-candidate,D,254,3,O F B,8
+star-02-candidate,D,255,3,I A C,8
+star-02-candidate,E,253,2,H D,8
+star-02-candidate,E,254,3,B G J,8
+star-02-candidate,E,255,3,L C I,8
+star-02-candidate,F,249,1,K,10
+star-02-candidate,F,252,1,O,10
+star-02-candidate,F,253,3,N G B,10
+star-02-candidate,F,254,2,D H,10
+star-02-candidate,F,255,3,M C I,10
+star-02-candidate,G,251,1,N,11
+star-02-candidate,G,252,2,B J,11
+star-02-candidate,G,253,3,K O F,11
+star-02-candidate,G,254,2,E H,11
+star-02-candidate,G,255,3,C A I,11
+star-02-candidate,H,252,1,D,8
+star-02-candidate,H,253,1,E,8
+star-02-candidate,H,254,3,B G F,8
+star-02-candidate,H,255,3,M A C,8
+star-02-candidate,I,252,1,L,6
+star-02-candidate,I,254,2,C A,6
+star-02-candidate,I,255,3,E F B,6
+star-02-candidate,J,250,1,B,10
+star-02-candidate,J,252,2,N G,10
+star-02-candidate,J,253,3,K F O,10
+star-02-candidate,J,254,2,D E,10
+star-02-candidate,J,255,2,A I,10
+star-02-candidate,K,249,1,F,11
+star-02-candidate,K,252,1,O,11
+star-02-candidate,K,253,3,G B J,11
+star-02-candidate,K,254,3,H E D,11
+star-02-candidate,K,255,3,M I C,11
+star-02-candidate,L,252,1,I,7
+star-02-candidate,L,254,3,C M A,7
+star-02-candidate,L,255,3,D E B,7
+star-02-candidate,M,252,1,A,6
+star-02-candidate,M,253,1,C,6
+star-02-candidate,M,254,1,L,6
+star-02-candidate,M,255,3,B K E,6
+star-02-candidate,N,251,1,G,7
+star-02-candidate,N,252,2,J B,7
+star-02-candidate,N,253,3,K F O,7
+star-02-candidate,N,255,1,C,7
+star-02-candidate,O,252,2,K F,11
+star-02-candidate,O,253,3,B N J,11
+star-02-candidate,O,254,3,D H E,11
+star-02-candidate,O,255,3,M I C,11
+star-02-bootstrap,A,252,1,M,7
+star-02-bootstrap,A,253,1,C,7
+star-02-bootstrap,A,254,2,L I,7
+star-02-bootstrap,A,255,3,E D B,7
+star-02-bootstrap,B,250,1,J,12
+star-02-bootstrap,B,252,2,N G,12
+star-02-bootstrap,B,253,3,K O F,12
+star-02-bootstrap,B,254,3,E H D,12
+star-02-bootstrap,B,255,3,C A I,12
+star-02-bootstrap,C,253,2,M A,7
+star-02-bootstrap,C,254,2,I L,7
+star-02-bootstrap,C,255,3,D E B,7
+star-02-bootstrap,D,252,1,H,8
+star-02-bootstrap,D,253,1,E,8
+star-02-bootstrap,D,254,3,F O B,8
+star-02-bootstrap,D,255,3,A L C,8
+star-02-bootstrap,E,253,2,H D,8
+star-02-bootstrap,E,254,3,B G J,8
+star-02-bootstrap,E,255,3,L C I,8
+star-02-bootstrap,F,249,1,K,10
+star-02-bootstrap,F,252,1,O,10
+star-02-bootstrap,F,253,3,N G B,10
+star-02-bootstrap,F,254,2,D H,10
+star-02-bootstrap,F,255,3,M C I,10
+star-02-bootstrap,G,251,1,N,11
+star-02-bootstrap,G,252,2,B J,11
+star-02-bootstrap,G,253,3,K O F,11
+star-02-bootstrap,G,254,2,E H,11
+star-02-bootstrap,G,255,3,C A I,11
+star-02-bootstrap,H,252,1,D,8
+star-02-bootstrap,H,253,1,E,8
+star-02-bootstrap,H,254,3,F G B,8
+star-02-bootstrap,H,255,3,M A C,8
+star-02-bootstrap,I,252,1,L,7
+star-02-bootstrap,I,254,3,C M A,7
+star-02-bootstrap,I,255,3,E F B,7
+star-02-bootstrap,J,250,1,B,10
+star-02-bootstrap,J,252,2,N G,10
+star-02-bootstrap,J,253,3,K F O,10
+star-02-bootstrap,J,254,2,D E,10
+star-02-bootstrap,J,255,2,A I,10
+star-02-bootstrap,K,249,1,F,11
+star-02-bootstrap,K,252,1,O,11
+star-02-bootstrap,K,253,3,G B J,11
+star-02-bootstrap,K,254,3,H E D,11
+star-02-bootstrap,K,255,3,M I C,11
+star-02-bootstrap,L,252,1,I,7
+star-02-bootstrap,L,254,3,C M A,7
+star-02-bootstrap,L,255,3,B D E,7
+star-02-bootstrap,M,252,1,A,7
+star-02-bootstrap,M,253,1,C,7
+star-02-bootstrap,M,254,2,I L,7
+star-02-bootstrap,M,255,3,E B F,7
+star-02-bootstrap,N,251,1,G,7
+star-02-bootstrap,N,252,2,B J,7
+star-02-bootstrap,N,253,3,K F O,7
+star-02-bootstrap,N,255,1,C,7
+star-02-bootstrap,O,252,2,K F,11
+star-02-bootstrap,O,253,3,N B J,11
+star-02-bootstrap,O,254,3,E H D,11
+star-02-bootstrap,O,255,3,M I C,11
+ring-02-relay,A,252,1,M,7
+ring-02-relay,A,253,1,C,7
+ring-02-relay,A,254,2,L I,7
+ring-02-relay,A,255,3,D B O,7
+ring-02-relay,B,250,1,J,12
+ring-02-relay,B,252,2,N G,12
+ring-02-relay,B,253,3,K F O,12
+ring-02-relay,B,254,3,E H D,12
+ring-02-relay,B,255,3,L C A,12
+ring-02-relay,C,253,2,M A,7
+ring-02-relay,C,254,2,I L,7
+ring-02-relay,C,255,3,E D B,7
+ring-02-relay,D,252,1,H,8
+ring-02-relay,D,253,1,E,8
+ring-02-relay,D,254,3,F O B,8
+ring-02-relay,D,255,3,A I C,8
+ring-02-relay,E,253,2,H D,8
+ring-02-relay,E,254,3,F B G,8
+ring-02-relay,E,255,3,A I C,8
+ring-02-relay,F,249,1,K,10
+ring-02-relay,F,252,1,O,10
+ring-02-relay,F,253,3,B N G,10
+ring-02-relay,F,254,3,E D H,10
+ring-02-relay,F,255,2,M C,10
+ring-02-relay,G,251,1,N,11
+ring-02-relay,G,252,2,B J,11
+ring-02-relay,G,253,3,K F O,11
+ring-02-relay,G,254,2,E H,11
+ring-02-relay,G,255,3,I C A,11
+ring-02-relay,H,252,1,D,8
+ring-02-relay,H,253,1,E,8
+ring-02-relay,H,254,3,J G F,8
+ring-02-relay,H,255,3,M C I,8
+ring-02-relay,I,252,1,L,6
+ring-02-relay,I,254,2,C A,6
+ring-02-relay,I,255,3,H J K,6
+ring-02-relay,J,250,1,B,11
+ring-02-relay,J,252,2,G N,11
+ring-02-relay,J,253,2,K O,11
+ring-02-relay,J,254,3,D E H,11
+ring-02-relay,J,255,3,C L I,11
+ring-02-relay,K,249,1,F,11
+ring-02-relay,K,252,1,O,11
+ring-02-relay,K,253,3,B N J,11
+ring-02-relay,K,254,3,D H E,11
+ring-02-relay,K,255,3,M L A,11
+ring-02-relay,L,252,1,I,7
+ring-02-relay,L,254,3,C M A,7
+ring-02-relay,L,255,3,J K B,7
+ring-02-relay,M,252,1,A,6
+ring-02-relay,M,253,1,C,6
+ring-02-relay,M,254,1,L,6
+ring-02-relay,M,255,3,N O K,6
+ring-02-relay,N,251,1,G,9
+ring-02-relay,N,252,2,B J,9
+ring-02-relay,N,253,3,K F O,9
+ring-02-relay,N,255,3,A M C,9
+ring-02-relay,O,252,2,K F,10
+ring-02-relay,O,253,3,B N G,10
+ring-02-relay,O,254,2,H D,10
+ring-02-relay,O,255,3,M C A,10
+ring-02-holder,A,252,1,M,7
+ring-02-holder,A,253,1,C,7
+ring-02-holder,A,254,2,I L,7
+ring-02-holder,A,255,3,O B N,7
+ring-02-holder,B,250,1,J,12
+ring-02-holder,B,252,2,N G,12
+ring-02-holder,B,253,3,K F O,12
+ring-02-holder,B,254,3,E H D,12
+ring-02-holder,B,255,3,A I C,12
+ring-02-holder,C,253,2,M A,7
+ring-02-holder,C,254,2,I L,7
+ring-02-holder,C,255,3,D B E,7
+ring-02-holder,D,252,1,H,8
+ring-02-holder,D,253,1,E,8
+ring-02-holder,D,254,3,O F B,8
+ring-02-holder,D,255,3,L I C,8
+ring-02-holder,E,253,2,H D,8
+ring-02-holder,E,254,3,B G F,8
+ring-02-holder,E,255,3,M I C,8
+ring-02-holder,F,249,1,K,10
+ring-02-holder,F,252,1,O,10
+ring-02-holder,F,253,3,B N G,10
+ring-02-holder,F,254,3,H D E,10
+ring-02-holder,F,255,2,M C,10
+ring-02-holder,G,251,1,N,11
+ring-02-holder,G,252,2,J B,11
+ring-02-holder,G,253,3,K O F,11
+ring-02-holder,G,254,2,E H,11
+ring-02-holder,G,255,3,I C A,11
+ring-02-holder,H,252,1,D,8
+ring-02-holder,H,253,1,E,8
+ring-02-holder,H,254,3,G F K,8
+ring-02-holder,H,255,3,M C I,8
+ring-02-holder,I,252,1,L,7
+ring-02-holder,I,254,3,M C A,7
+ring-02-holder,I,255,3,J K H,7
+ring-02-holder,J,250,1,B,11
+ring-02-holder,J,252,2,G N,11
+ring-02-holder,J,253,2,O K,11
+ring-02-holder,J,254,3,D E H,11
+ring-02-holder,J,255,3,L M I,11
+ring-02-holder,K,249,1,F,11
+ring-02-holder,K,252,1,O,11
+ring-02-holder,K,253,3,B N J,11
+ring-02-holder,K,254,3,D H E,11
+ring-02-holder,K,255,3,L M A,11
+ring-02-holder,L,252,1,I,7
+ring-02-holder,L,254,3,C M A,7
+ring-02-holder,L,255,3,J N K,7
+ring-02-holder,M,252,1,A,7
+ring-02-holder,M,253,1,C,7
+ring-02-holder,M,254,2,I L,7
+ring-02-holder,M,255,3,O J N,7
+ring-02-holder,N,251,1,G,9
+ring-02-holder,N,252,2,B J,9
+ring-02-holder,N,253,3,F K O,9
+ring-02-holder,N,255,3,C M A,9
+ring-02-holder,O,252,2,K F,11
+ring-02-holder,O,253,3,N B J,11
+ring-02-holder,O,254,3,H E D,11
+ring-02-holder,O,255,3,M A C,11
+ring-02-candidate,A,252,1,M,7
+ring-02-candidate,A,253,1,C,7
+ring-02-candidate,A,254,2,L I,7
+ring-02-candidate,A,255,3,O D B,7
+ring-02-candidate,B,250,1,J,12
+ring-02-candidate,B,252,2,N G,12
+ring-02-candidate,B,253,3,K F O,12
+ring-02-candidate,B,254,3,E H D,12
+ring-02-candidate,B,255,3,A C L,12
+ring-02-candidate,C,253,2,M A,7
+ring-02-candidate,C,254,2,I L,7
+ring-02-candidate,C,255,3,E D B,7
+ring-02-candidate,D,252,1,H,8
+ring-02-candidate,D,253,1,E,8
+ring-02-candidate,D,254,3,O F B,8
+ring-02-candidate,D,255,3,I C A,8
+ring-02-candidate,E,253,2,H D,8
+ring-02-candidate,E,254,3,B G F,8
+ring-02-candidate,E,255,3,I A C,8
+ring-02-candidate,F,249,1,K,10
+ring-02-candidate,F,252,1,O,10
+ring-02-candidate,F,253,3,B N G,10
+ring-02-candidate,F,254,3,D H E,10
+ring-02-candidate,F,255,2,M C,10
+ring-02-candidate,G,251,1,N,11
+ring-02-candidate,G,252,2,J B,11
+ring-02-candidate,G,253,3,K O F,11
+ring-02-candidate,G,254,2,E H,11
+ring-02-candidate,G,255,3,I C A,11
+ring-02-candidate,H,252,1,D,8
+ring-02-candidate,H,253,1,E,8
+ring-02-candidate,H,254,3,F G K,8
+ring-02-candidate,H,255,3,C M I,8
+ring-02-candidate,I,252,1,L,7
+ring-02-candidate,I,254,3,M C A,7
+ring-02-candidate,I,255,3,J H K,7
+ring-02-candidate,J,250,1,B,11
+ring-02-candidate,J,252,2,G N,11
+ring-02-candidate,J,253,2,O K,11
+ring-02-candidate,J,254,3,D E H,11
+ring-02-candidate,J,255,3,M L I,11
+ring-02-candidate,K,249,1,F,11
+ring-02-candidate,K,252,1,O,11
+ring-02-candidate,K,253,3,B N J,11
+ring-02-candidate,K,254,3,H D E,11
+ring-02-candidate,K,255,3,M A L,11
+ring-02-candidate,L,252,1,I,7
+ring-02-candidate,L,254,3,C M A,7
+ring-02-candidate,L,255,3,N J K,7
+ring-02-candidate,M,252,1,A,7
+ring-02-candidate,M,253,1,C,7
+ring-02-candidate,M,254,2,L I,7
+ring-02-candidate,M,255,3,O N J,7
+ring-02-candidate,N,251,1,G,9
+ring-02-candidate,N,252,2,B J,9
+ring-02-candidate,N,253,3,K F O,9
+ring-02-candidate,N,255,3,M A C,9
+ring-02-candidate,O,252,2,K F,11
+ring-02-candidate,O,253,3,B N J,11
+ring-02-candidate,O,254,3,H E D,11
+ring-02-candidate,O,255,3,M A C,11
+ring-02-bootstrap,A,252,1,M,7
+ring-02-bootstrap,A,253,1,C,7
+ring-02-bootstrap,A,254,2,I L,7
+ring-02-bootstrap,A,255,3,N O B,7
+ring-02-bootstrap,B,250,1,J,12
+ring-02-bootstrap,B,252,2,N G,12
+ring-02-bootstrap,B,253,3,F O K,12
+ring-02-bootstrap,B,254,3,E H D,12
+ring-02-bootstrap,B,255,3,A C M,12
+ring-02-bootstrap,C,253,2,M A,7
+ring-02-bootstrap,C,254,2,I L,7
+ring-02-bootstrap,C,255,3,D E B,7
+ring-02-bootstrap,D,252,1,H,8
+ring-02-bootstrap,D,253,1,E,8
+ring-02-bootstrap,D,254,3,F B O,8
+ring-02-bootstrap,D,255,3,L I C,8
+ring-02-bootstrap,E,253,2,H D,8
+ring-02-bootstrap,E,254,3,F B O,8
+ring-02-bootstrap,E,255,3,A I C,8
+ring-02-bootstrap,F,249,1,K,11
+ring-02-bootstrap,F,252,1,O,11
+ring-02-bootstrap,F,253,3,B N G,11
+ring-02-bootstrap,F,254,3,D E H,11
+ring-02-bootstrap,F,255,3,I M C,11
+ring-02-bootstrap,G,251,1,N,10
+ring-02-bootstrap,G,252,2,B J,10
+ring-02-bootstrap,G,253,3,O F K,10
+ring-02-bootstrap,G,254,1,H,10
+ring-02-bootstrap,G,255,3,I C A,10
+ring-02-bootstrap,H,252,1,D,8
+ring-02-bootstrap,H,253,1,E,8
+ring-02-bootstrap,H,254,3,J F G,8
+ring-02-bootstrap,H,255,3,A C I,8
+ring-02-bootstrap,I,252,1,L,7
+ring-02-bootstrap,I,254,3,C M A,7
+ring-02-bootstrap,I,255,3,K H J,7
+ring-02-bootstrap,J,250,1,B,10
+ring-02-bootstrap,J,252,2,N G,10
+ring-02-bootstrap,J,253,1,K,10
+ring-02-bootstrap,J,254,3,E D H,10
+ring-02-bootstrap,J,255,3,C A I,10
+ring-02-bootstrap,K,249,1,F,11
+ring-02-bootstrap,K,252,1,O,11
+ring-02-bootstrap,K,253,3,N B J,11
+ring-02-bootstrap,K,254,3,E D H,11
+ring-02-bootstrap,K,255,3,M A L,11
+ring-02-bootstrap,L,252,1,I,7
+ring-02-bootstrap,L,254,3,C M A,7
+ring-02-bootstrap,L,255,3,D B K,7
+ring-02-bootstrap,M,252,1,A,7
+ring-02-bootstrap,M,253,1,C,7
+ring-02-bootstrap,M,254,2,I L,7
+ring-02-bootstrap,M,255,3,O N B,7
+ring-02-bootstrap,N,251,1,G,9
+ring-02-bootstrap,N,252,2,B J,9
+ring-02-bootstrap,N,253,3,F K O,9
+ring-02-bootstrap,N,255,3,C A M,9
+ring-02-bootstrap,O,252,2,K F,11
+ring-02-bootstrap,O,253,3,B N G,11
+ring-02-bootstrap,O,254,3,H E D,11
+ring-02-bootstrap,O,255,3,M C A,11
+star-03-relay,A,252,2,L I,10
+star-03-relay,A,253,2,M C,10
+star-03-relay,A,254,3,E O B,10
+star-03-relay,A,255,3,D J F,10
+star-03-relay,B,253,2,E O,8
+star-03-relay,B,254,3,L A C,8
+star-03-relay,B,255,3,G F D,8
+star-03-relay,C,251,1,M,10
+star-03-relay,C,253,3,L A I,10
+star-03-relay,C,254,3,O E B,10
+star-03-relay,C,255,3,G J D,10
+star-03-relay,D,252,1,H,8
+star-03-relay,D,253,1,J,8
+star-03-relay,D,254,3,F K N,8
+star-03-relay,D,255,3,A C B,8
+star-03-relay,E,252,1,O,8
+star-03-relay,E,253,1,B,8
+star-03-relay,E,254,3,A M C,8
+star-03-relay,E,255,3,H J D,8
+star-03-relay,F,249,1,N,9
+star-03-relay,F,253,2,K G,9
+star-03-relay,F,254,3,J D H,9
+star-03-relay,F,255,3,B M A,9
+star-03-relay,G,251,1,K,9
+star-03-relay,G,253,2,F N,9
+star-03-relay,G,254,3,J H D,9
+star-03-relay,G,255,3,C M B,9
+star-03-relay,H,252,1,D,8
+star-03-relay,H,253,1,J,8
+star-03-relay,H,254,3,N F G,8
+star-03-relay,H,255,3,O B E,8
+star-03-relay,I,249,1,L,9
+star-03-relay,I,252,1,A,9
+star-03-relay,I,253,2,M C,9
+star-03-relay,I,254,2,O B,9
+star-03-relay,I,255,3,J H D,9
+star-03-relay,J,253,2,H D,8
+star-03-relay,J,254,3,K F G,8
+star-03-relay,J,255,3,B L A,8
+star-03-relay,K,251,1,G,8
+star-03-relay,K,253,2,F N,8
+star-03-relay,K,254,2,J D,8
+star-03-relay,K,255,3,L M B,8
+star-03-relay,L,249,1,I,10
+star-03-relay,L,252,1,A,10
+star-03-relay,L,253,2,M C,10
+star-03-relay,L,254,3,E O B,10
+star-03-relay,L,255,3,N G F,10
+star-03-relay,M,251,1,C,9
+star-03-relay,M,253,3,I A L,9
+star-03-relay,M,254,2,B E,9
+star-03-relay,M,255,3,D N F,9
+star-03-relay,N,249,1,F,8
+star-03-relay,N,253,2,K G,8
+star-03-relay,N,254,2,H D,8
+star-03-relay,N,255,3,L M B,8
+star-03-relay,O,252,1,E,8
+star-03-relay,O,253,1,B,8
+star-03-relay,O,254,3,I L C,8
+star-03-relay,O,255,3,F D H,8
+star-03-holder,A,252,2,L I,10
+star-03-holder,A,253,2,M C,10
+star-03-holder,A,254,3,E O B,10
+star-03-holder,A,255,3,D J F,10
+star-03-holder,B,253,2,E O,8
+star-03-holder,B,254,3,I A C,8
+star-03-holder,B,255,3,D G F,8
+star-03-holder,C,251,1,M,10
+star-03-holder,C,253,3,L A I,10
+star-03-holder,C,254,3,O B E,10
+star-03-holder,C,255,3,G J D,10
+star-03-holder,D,252,1,H,8
+star-03-holder,D,253,1,J,8
+star-03-holder,D,254,3,K F N,8
+star-03-holder,D,255,3,B A C,8
+star-03-holder,E,252,1,O,8
+star-03-holder,E,253,1,B,8
+star-03-holder,E,254,3,M A C,8
+star-03-holder,E,255,3,H D J,8
+star-03-holder,F,249,1,N,9
+star-03-holder,F,253,2,K G,9
+star-03-holder,F,254,3,J D H,9
+star-03-holder,F,255,3,B M A,9
+star-03-holder,G,251,1,K,9
+star-03-holder,G,253,2,N F,9
+star-03-holder,G,254,3,H J D,9
+star-03-holder,G,255,3,C M B,9
+star-03-holder,H,252,1,D,8
+star-03-holder,H,253,1,J,8
+star-03-holder,H,254,3,N F G,8
+star-03-holder,H,255,3,B O E,8
+star-03-holder,I,249,1,L,10
+star-03-holder,I,252,1,A,10
+star-03-holder,I,253,2,M C,10
+star-03-holder,I,254,3,E O B,10
+star-03-holder,I,255,3,J H D,10
+star-03-holder,J,253,2,H D,8
+star-03-holder,J,254,3,K F G,8
+star-03-holder,J,255,3,I B A,8
+star-03-holder,K,251,1,G,8
+star-03-holder,K,253,2,F N,8
+star-03-holder,K,254,2,J D,8
+star-03-holder,K,255,3,M L B,8
+star-03-holder,L,249,1,I,9
+star-03-holder,L,252,1,A,9
+star-03-holder,L,253,2,M C,9
+star-03-holder,L,254,2,B O,9
+star-03-holder,L,255,3,G N F,9
+star-03-holder,M,251,1,C,9
+star-03-holder,M,253,3,L A I,9
+star-03-holder,M,254,2,B E,9
+star-03-holder,M,255,3,D N F,9
+star-03-holder,N,249,1,F,8
+star-03-holder,N,253,2,K G,8
+star-03-holder,N,254,2,H D,8
+star-03-holder,N,255,3,B M L,8
+star-03-holder,O,252,1,E,8
+star-03-holder,O,253,1,B,8
+star-03-holder,O,254,3,A I C,8
+star-03-holder,O,255,3,D F H,8
+star-03-candidate,A,252,2,L I,10
+star-03-candidate,A,253,2,M C,10
+star-03-candidate,A,254,3,E O B,10
+star-03-candidate,A,255,3,H D F,10
+star-03-candidate,B,253,2,E O,8
+star-03-candidate,B,254,3,A L C,8
+star-03-candidate,B,255,3,G H D,8
+star-03-candidate,C,251,1,M,10
+star-03-candidate,C,253,3,A L I,10
+star-03-candidate,C,254,3,E B O,10
+star-03-candidate,C,255,3,G J D,10
+star-03-candidate,D,252,1,H,8
+star-03-candidate,D,253,1,J,8
+star-03-candidate,D,254,3,K F N,8
+star-03-candidate,D,255,3,C A B,8
+star-03-candidate,E,252,1,O,8
+star-03-candidate,E,253,1,B,8
+star-03-candidate,E,254,3,A M C,8
+star-03-candidate,E,255,3,H D J,8
+star-03-candidate,F,249,1,N,8
+star-03-candidate,F,253,2,K G,8
+star-03-candidate,F,254,2,H D,8
+star-03-candidate,F,255,3,B A M,8
+star-03-candidate,G,251,1,K,9
+star-03-candidate,G,253,2,F N,9
+star-03-candidate,G,254,3,J D H,9
+star-03-candidate,G,255,3,M C B,9
+star-03-candidate,H,252,1,D,8
+star-03-candidate,H,253,1,J,8
+star-03-candidate,H,254,3,F K G,8
+star-03-candidate,H,255,3,E A B,8
+star-03-candidate,I,249,1,L,9
+star-03-candidate,I,252,1,A,9
+star-03-candidate,I,253,2,M C,9
+star-03-candidate,I,254,2,O B,9
+star-03-candidate,I,255,3,H D F,9
+star-03-candidate,J,253,2,H D,7
+star-03-candidate,J,254,2,K G,7
+star-03-candidate,J,255,3,B C A,7
+star-03-candidate,K,251,1,G,9
+star-03-candidate,K,253,2,F N,9
+star-03-candidate,K,254,3,J H D,9
+star-03-candidate,K,255,3,L B I,9
+star-03-candidate,L,249,1,I,10
+star-03-candidate,L,252,1,A,10
+star-03-candidate,L,253,2,M C,10
+star-03-candidate,L,254,3,E O B,10
+star-03-candidate,L,255,3,G H F,10
+star-03-candidate,M,251,1,C,9
+star-03-candidate,M,253,3,I A L,9
+star-03-candidate,M,254,2,B E,9
+star-03-candidate,M,255,3,D H F,9
+star-03-candidate,N,249,1,F,8
+star-03-candidate,N,253,2,K G,8
+star-03-candidate,N,254,2,H D,8
+star-03-candidate,N,255,3,M L B,8
+star-03-candidate,O,252,1,E,8
+star-03-candidate,O,253,1,B,8
+star-03-candidate,O,254,3,L I C,8
+star-03-candidate,O,255,3,F N H,8
+star-03-bootstrap,A,252,2,L I,10
+star-03-bootstrap,A,253,2,M C,10
+star-03-bootstrap,A,254,3,E O B,10
+star-03-bootstrap,A,255,3,J D F,10
+star-03-bootstrap,B,253,2,E O,8
+star-03-bootstrap,B,254,3,A L C,8
+star-03-bootstrap,B,255,3,H D F,8
+star-03-bootstrap,C,251,1,M,10
+star-03-bootstrap,C,253,3,A L I,10
+star-03-bootstrap,C,254,3,E B O,10
+star-03-bootstrap,C,255,3,J K D,10
+star-03-bootstrap,D,252,1,H,8
+star-03-bootstrap,D,253,1,J,8
+star-03-bootstrap,D,254,3,K N G,8
+star-03-bootstrap,D,255,3,A B C,8
+star-03-bootstrap,E,252,1,O,8
+star-03-bootstrap,E,253,1,B,8
+star-03-bootstrap,E,254,3,A M C,8
+star-03-bootstrap,E,255,3,D J H,8
+star-03-bootstrap,F,249,1,N,9
+star-03-bootstrap,F,253,2,K G,9
+star-03-bootstrap,F,254,3,D J H,9
+star-03-bootstrap,F,255,3,A B M,9
+star-03-bootstrap,G,251,1,K,9
+star-03-bootstrap,G,253,2,N F,9
+star-03-bootstrap,G,254,3,J D H,9
+star-03-bootstrap,G,255,3,L B M,9
+star-03-bootstrap,H,252,1,D,8
+star-03-bootstrap,H,253,1,J,8
+star-03-bootstrap,H,254,3,K F G,8
+star-03-bootstrap,H,255,3,O B E,8
+star-03-bootstrap,I,249,1,L,9
+star-03-bootstrap,I,252,1,A,9
+star-03-bootstrap,I,253,2,M C,9
+star-03-bootstrap,I,254,2,O B,9
+star-03-bootstrap,I,255,3,J H D,9
+star-03-bootstrap,J,253,2,H D,8
+star-03-bootstrap,J,254,3,F K G,8
+star-03-bootstrap,J,255,3,L C B,8
+star-03-bootstrap,K,251,1,G,9
+star-03-bootstrap,K,253,2,F N,9
+star-03-bootstrap,K,254,3,J H D,9
+star-03-bootstrap,K,255,3,B C L,9
+star-03-bootstrap,L,249,1,I,10
+star-03-bootstrap,L,252,1,A,10
+star-03-bootstrap,L,253,2,M C,10
+star-03-bootstrap,L,254,3,E O B,10
+star-03-bootstrap,L,255,3,N D F,10
+star-03-bootstrap,M,251,1,C,9
+star-03-bootstrap,M,253,3,I A L,9
+star-03-bootstrap,M,254,2,B E,9
+star-03-bootstrap,M,255,3,N D F,9
+star-03-bootstrap,N,249,1,F,8
+star-03-bootstrap,N,253,2,K G,8
+star-03-bootstrap,N,254,2,H D,8
+star-03-bootstrap,N,255,3,L M B,8
+star-03-bootstrap,O,252,1,E,8
+star-03-bootstrap,O,253,1,B,8
+star-03-bootstrap,O,254,3,I L C,8
+star-03-bootstrap,O,255,3,F N H,8
+ring-03-relay,A,252,2,L I,9
+ring-03-relay,A,253,2,M C,9
+ring-03-relay,A,254,3,E O B,9
+ring-03-relay,A,255,2,N G,9
+ring-03-relay,B,253,2,O E,8
+ring-03-relay,B,254,3,A M C,8
+ring-03-relay,B,255,3,N D K,8
+ring-03-relay,C,251,1,M,10
+ring-03-relay,C,253,3,L A I,10
+ring-03-relay,C,254,3,O E B,10
+ring-03-relay,C,255,3,G N D,10
+ring-03-relay,D,252,1,H,8
+ring-03-relay,D,253,1,J,8
+ring-03-relay,D,254,3,F N G,8
+ring-03-relay,D,255,3,B C E,8
+ring-03-relay,E,252,1,O,8
+ring-03-relay,E,253,1,B,8
+ring-03-relay,E,254,3,M A C,8
+ring-03-relay,E,255,3,G D F,8
+ring-03-relay,F,249,1,N,8
+ring-03-relay,F,253,2,K G,8
+ring-03-relay,F,254,2,D H,8
+ring-03-relay,F,255,3,M E L,8
+ring-03-relay,G,251,1,K,9
+ring-03-relay,G,253,2,F N,9
+ring-03-relay,G,254,3,H D J,9
+ring-03-relay,G,255,3,C I E,9
+ring-03-relay,H,252,1,D,8
+ring-03-relay,H,253,1,J,8
+ring-03-relay,H,254,3,N F G,8
+ring-03-relay,H,255,3,L I E,8
+ring-03-relay,I,249,1,L,10
+ring-03-relay,I,252,1,A,10
+ring-03-relay,I,253,2,M C,10
+ring-03-relay,I,254,3,E O B,10
+ring-03-relay,I,255,3,K J H,10
+ring-03-relay,J,253,2,H D,8
+ring-03-relay,J,254,3,N K G,8
+ring-03-relay,J,255,3,O I L,8
+ring-03-relay,K,251,1,G,8
+ring-03-relay,K,253,2,F N,8
+ring-03-relay,K,254,2,H J,8
+ring-03-relay,K,255,3,I L M,8
+ring-03-relay,L,249,1,I,10
+ring-03-relay,L,252,1,A,10
+ring-03-relay,L,253,2,M C,10
+ring-03-relay,L,254,3,O E B,10
+ring-03-relay,L,255,3,H K J,10
+ring-03-relay,M,251,1,C,10
+ring-03-relay,M,253,3,I L A,10
+ring-03-relay,M,254,3,E O B,10
+ring-03-relay,M,255,3,G N K,10
+ring-03-relay,N,249,1,F,9
+ring-03-relay,N,253,2,K G,9
+ring-03-relay,N,254,3,H J D,9
+ring-03-relay,N,255,3,O M A,9
+ring-03-relay,O,252,1,E,8
+ring-03-relay,O,253,1,B,8
+ring-03-relay,O,254,3,I A C,8
+ring-03-relay,O,255,3,K N J,8
+ring-03-holder,A,252,2,L I,9
+ring-03-holder,A,253,2,M C,9
+ring-03-holder,A,254,3,E O B,9
+ring-03-holder,A,255,2,G F,9
+ring-03-holder,B,253,2,O E,8
+ring-03-holder,B,254,3,A I C,8
+ring-03-holder,B,255,3,H K D,8
+ring-03-holder,C,251,1,M,10
+ring-03-holder,C,253,3,L A I,10
+ring-03-holder,C,254,3,B O E,10
+ring-03-holder,C,255,3,G D K,10
+ring-03-holder,D,252,1,H,7
+ring-03-holder,D,253,1,J,7
+ring-03-holder,D,254,2,F G,7
+ring-03-holder,D,255,3,C E B,7
+ring-03-holder,E,252,1,O,8
+ring-03-holder,E,253,1,B,8
+ring-03-holder,E,254,3,I A C,8
+ring-03-holder,E,255,3,D G F,8
+ring-03-holder,F,249,1,N,8
+ring-03-holder,F,253,2,K G,8
+ring-03-holder,F,254,2,H D,8
+ring-03-holder,F,255,3,M E I,8
+ring-03-holder,G,251,1,K,9
+ring-03-holder,G,253,2,N F,9
+ring-03-holder,G,254,3,J D H,9
+ring-03-holder,G,255,3,C E I,9
+ring-03-holder,H,252,1,D,7
+ring-03-holder,H,253,1,J,7
+ring-03-holder,H,254,2,F G,7
+ring-03-holder,H,255,3,E O I,7
+ring-03-holder,I,249,1,L,10
+ring-03-holder,I,252,1,A,10
+ring-03-holder,I,253,2,M C,10
+ring-03-holder,I,254,3,E O B,10
+ring-03-holder,I,255,3,H J K,10
+ring-03-holder,J,253,2,H D,7
+ring-03-holder,J,254,2,K G,7
+ring-03-holder,J,255,3,E L I,7
+ring-03-holder,K,251,1,G,7
+ring-03-holder,K,253,2,F N,7
+ring-03-holder,K,254,1,J,7
+ring-03-holder,K,255,3,M L I,7
+ring-03-holder,L,249,1,I,9
+ring-03-holder,L,252,1,A,9
+ring-03-holder,L,253,2,M C,9
+ring-03-holder,L,254,2,E O,9
+ring-03-holder,L,255,3,J K G,9
+ring-03-holder,M,251,1,C,8
+ring-03-holder,M,253,3,I L A,8
+ring-03-holder,M,254,1,O,8
+ring-03-holder,M,255,3,K N F,8
+ring-03-holder,N,249,1,F,6
+ring-03-holder,N,253,2,K G,6
+ring-03-holder,N,255,3,O M B,6
+ring-03-holder,O,252,1,E,8
+ring-03-holder,O,253,1,B,8
+ring-03-holder,O,254,3,A I C,8
+ring-03-holder,O,255,3,N K H,8
+ring-03-candidate,A,252,2,L I,10
+ring-03-candidate,A,253,2,M C,10
+ring-03-candidate,A,254,3,E O B,10
+ring-03-candidate,A,255,3,N K G,10
+ring-03-candidate,B,253,2,E O,8
+ring-03-candidate,B,254,3,A L C,8
+ring-03-candidate,B,255,3,D K H,8
+ring-03-candidate,C,251,1,M,10
+ring-03-candidate,C,253,3,L A I,10
+ring-03-candidate,C,254,3,E O B,10
+ring-03-candidate,C,255,3,G D K,10
+ring-03-candidate,D,252,1,H,7
+ring-03-candidate,D,253,1,J,7
+ring-03-candidate,D,254,2,F G,7
+ring-03-candidate,D,255,3,B C E,7
+ring-03-candidate,E,252,1,O,8
+ring-03-candidate,E,253,1,B,8
+ring-03-candidate,E,254,3,M A C,8
+ring-03-candidate,E,255,3,D G F,8
+ring-03-candidate,F,249,1,N,8
+ring-03-candidate,F,253,2,G K,8
+ring-03-candidate,F,254,2,H D,8
+ring-03-candidate,F,255,3,E M I,8
+ring-03-candidate,G,251,1,K,9
+ring-03-candidate,G,253,2,F N,9
+ring-03-candidate,G,254,3,D H J,9
+ring-03-candidate,G,255,3,C E I,9
+ring-03-candidate,H,252,1,D,8
+ring-03-candidate,H,253,1,J,8
+ring-03-candidate,H,254,3,K F G,8
+ring-03-candidate,H,255,3,I O B,8
+ring-03-candidate,I,249,1,L,10
+ring-03-candidate,I,252,1,A,10
+ring-03-candidate,I,253,2,M C,10
+ring-03-candidate,I,254,3,E O B,10
+ring-03-candidate,I,255,3,H K J,10
+ring-03-candidate,J,253,2,H D,7
+ring-03-candidate,J,254,2,K G,7
+ring-03-candidate,J,255,3,L M I,7
+ring-03-candidate,K,251,1,G,8
+ring-03-candidate,K,253,2,F N,8
+ring-03-candidate,K,254,2,H J,8
+ring-03-candidate,K,255,3,M L I,8
+ring-03-candidate,L,249,1,I,10
+ring-03-candidate,L,252,1,A,10
+ring-03-candidate,L,253,2,M C,10
+ring-03-candidate,L,254,3,E O B,10
+ring-03-candidate,L,255,3,J K G,10
+ring-03-candidate,M,251,1,C,9
+ring-03-candidate,M,253,3,L I A,9
+ring-03-candidate,M,254,2,E O,9
+ring-03-candidate,M,255,3,J N G,9
+ring-03-candidate,N,249,1,F,6
+ring-03-candidate,N,253,2,K G,6
+ring-03-candidate,N,255,3,M A O,6
+ring-03-candidate,O,252,1,E,8
+ring-03-candidate,O,253,1,B,8
+ring-03-candidate,O,254,3,A M C,8
+ring-03-candidate,O,255,3,K H N,8
+ring-03-bootstrap,A,252,2,L I,10
+ring-03-bootstrap,A,253,2,M C,10
+ring-03-bootstrap,A,254,3,E O B,10
+ring-03-bootstrap,A,255,3,D G N,10
+ring-03-bootstrap,B,253,2,E O,8
+ring-03-bootstrap,B,254,3,I A C,8
+ring-03-bootstrap,B,255,3,D K H,8
+ring-03-bootstrap,C,251,1,M,10
+ring-03-bootstrap,C,253,3,L A I,10
+ring-03-bootstrap,C,254,3,O E B,10
+ring-03-bootstrap,C,255,3,K D G,10
+ring-03-bootstrap,D,252,1,H,8
+ring-03-bootstrap,D,253,1,J,8
+ring-03-bootstrap,D,254,3,F N G,8
+ring-03-bootstrap,D,255,3,B C E,8
+ring-03-bootstrap,E,252,1,O,8
+ring-03-bootstrap,E,253,1,B,8
+ring-03-bootstrap,E,254,3,M A C,8
+ring-03-bootstrap,E,255,3,D G F,8
+ring-03-bootstrap,F,249,1,N,8
+ring-03-bootstrap,F,253,2,K G,8
+ring-03-bootstrap,F,254,2,D H,8
+ring-03-bootstrap,F,255,3,L E I,8
+ring-03-bootstrap,G,251,1,K,9
+ring-03-bootstrap,G,253,2,F N,9
+ring-03-bootstrap,G,254,3,H D J,9
+ring-03-bootstrap,G,255,3,C E I,9
+ring-03-bootstrap,H,252,1,D,8
+ring-03-bootstrap,H,253,1,J,8
+ring-03-bootstrap,H,254,3,F N G,8
+ring-03-bootstrap,H,255,3,I E B,8
+ring-03-bootstrap,I,249,1,L,10
+ring-03-bootstrap,I,252,1,A,10
+ring-03-bootstrap,I,253,2,M C,10
+ring-03-bootstrap,I,254,3,E O B,10
+ring-03-bootstrap,I,255,3,H K J,10
+ring-03-bootstrap,J,253,2,H D,7
+ring-03-bootstrap,J,254,2,K G,7
+ring-03-bootstrap,J,255,3,L E I,7
+ring-03-bootstrap,K,251,1,G,7
+ring-03-bootstrap,K,253,2,F N,7
+ring-03-bootstrap,K,254,1,J,7
+ring-03-bootstrap,K,255,3,M L I,7
+ring-03-bootstrap,L,249,1,I,8
+ring-03-bootstrap,L,252,1,A,8
+ring-03-bootstrap,L,253,2,M C,8
+ring-03-bootstrap,L,254,1,E,8
+ring-03-bootstrap,L,255,3,J K G,8
+ring-03-bootstrap,M,251,1,C,9
+ring-03-bootstrap,M,253,3,I L A,9
+ring-03-bootstrap,M,254,2,O E,9
+ring-03-bootstrap,M,255,3,G K N,9
+ring-03-bootstrap,N,249,1,F,8
+ring-03-bootstrap,N,253,2,K G,8
+ring-03-bootstrap,N,254,2,H D,8
+ring-03-bootstrap,N,255,3,O M A,8
+ring-03-bootstrap,O,252,1,E,8
+ring-03-bootstrap,O,253,1,B,8
+ring-03-bootstrap,O,254,3,A I C,8
+ring-03-bootstrap,O,255,3,K D N,8
+star-04-relay,A,251,1,J,9
+star-04-relay,A,253,2,B K,9
+star-04-relay,A,254,3,E D H,9
+star-04-relay,A,255,3,C F G,9
+star-04-relay,B,250,1,K,9
+star-04-relay,B,253,2,A J,9
+star-04-relay,B,254,3,D E H,9
+star-04-relay,B,255,3,G F C,9
+star-04-relay,C,252,1,L,8
+star-04-relay,C,253,1,G,8
+star-04-relay,C,254,3,M I F,8
+star-04-relay,C,255,3,A B D,8
+star-04-relay,D,251,1,H,10
+star-04-relay,D,252,3,N O E,10
+star-04-relay,D,254,3,B K A,10
+star-04-relay,D,255,3,L C G,10
+star-04-relay,E,247,1,O,10
+star-04-relay,E,250,1,N,10
+star-04-relay,E,252,2,D H,10
+star-04-relay,E,254,3,B J A,10
+star-04-relay,E,255,3,M F G,10
+star-04-relay,F,252,1,M,8
+star-04-relay,F,253,1,I,8
+star-04-relay,F,254,3,L G C,8
+star-04-relay,F,255,3,A H B,8
+star-04-relay,G,253,2,C L,8
+star-04-relay,G,254,3,F I M,8
+star-04-relay,G,255,3,B O D,8
+star-04-relay,H,251,1,D,10
+star-04-relay,H,252,3,N O E,10
+star-04-relay,H,254,3,K A B,10
+star-04-relay,H,255,3,I M F,10
+star-04-relay,I,253,2,F M,8
+star-04-relay,I,254,3,G L C,8
+star-04-relay,I,255,3,D B E,8
+star-04-relay,J,251,1,A,8
+star-04-relay,J,253,2,B K,8
+star-04-relay,J,254,2,H E,8
+star-04-relay,J,255,3,F L I,8
+star-04-relay,K,250,1,B,8
+star-04-relay,K,253,2,A J,8
+star-04-relay,K,254,3,O E H,8
+star-04-relay,K,255,2,L I,8
+star-04-relay,L,252,1,C,8
+star-04-relay,L,253,1,G,8
+star-04-relay,L,254,3,I F M,8
+star-04-relay,L,255,3,B D O,8
+star-04-relay,M,252,1,F,8
+star-04-relay,M,253,1,I,8
+star-04-relay,M,254,3,G L C,8
+star-04-relay,M,255,3,D B H,8
+star-04-relay,N,250,2,O E,10
+star-04-relay,N,252,2,D H,10
+star-04-relay,N,254,3,B K A,10
+star-04-relay,N,255,3,I F G,10
+star-04-relay,O,247,1,E,10
+star-04-relay,O,250,1,N,10
+star-04-relay,O,252,2,D H,10
+star-04-relay,O,254,3,B K A,10
+star-04-relay,O,255,3,F G L,10
+star-04-holder,A,251,1,J,9
+star-04-holder,A,253,2,B K,9
+star-04-holder,A,254,3,D E O,9
+star-04-holder,A,255,3,C L G,9
+star-04-holder,B,250,1,K,9
+star-04-holder,B,253,2,A J,9
+star-04-holder,B,254,3,E D H,9
+star-04-holder,B,255,3,F C G,9
+star-04-holder,C,252,1,L,8
+star-04-holder,C,253,1,G,8
+star-04-holder,C,254,3,I F M,8
+star-04-holder,C,255,3,A B D,8
+star-04-holder,D,251,1,H,10
+star-04-holder,D,252,3,E N O,10
+star-04-holder,D,254,3,B K A,10
+star-04-holder,D,255,3,G L C,10
+star-04-holder,E,247,1,O,10
+star-04-holder,E,250,1,N,10
+star-04-holder,E,252,2,D H,10
+star-04-holder,E,254,3,J A B,10
+star-04-holder,E,255,3,M F G,10
+star-04-holder,F,252,1,M,8
+star-04-holder,F,253,1,I,8
+star-04-holder,F,254,3,G L C,8
+star-04-holder,F,255,3,B O A,8
+star-04-holder,G,253,2,C L,8
+star-04-holder,G,254,3,I F M,8
+star-04-holder,G,255,3,D B N,8
+star-04-holder,H,251,1,D,10
+star-04-holder,H,252,3,N O E,10
+star-04-holder,H,254,3,B K A,10
+star-04-holder,H,255,3,F M I,10
+star-04-holder,I,253,2,F M,8
+star-04-holder,I,254,3,G L C,8
+star-04-holder,I,255,3,H D B,8
+star-04-holder,J,251,1,A,8
+star-04-holder,J,253,2,K B,8
+star-04-holder,J,254,2,H E,8
+star-04-holder,J,255,3,M L F,8
+star-04-holder,K,250,1,B,8
+star-04-holder,K,253,2,A J,8
+star-04-holder,K,254,3,O E H,8
+star-04-holder,K,255,2,L I,8
+star-04-holder,L,252,1,C,8
+star-04-holder,L,253,1,G,8
+star-04-holder,L,254,3,F I M,8
+star-04-holder,L,255,3,B D A,8
+star-04-holder,M,252,1,F,8
+star-04-holder,M,253,1,I,8
+star-04-holder,M,254,3,L G C,8
+star-04-holder,M,255,3,E B H,8
+star-04-holder,N,250,2,E O,10
+star-04-holder,N,252,2,D H,10
+star-04-holder,N,254,3,B K A,10
+star-04-holder,N,255,3,I F G,10
+star-04-holder,O,247,1,E,10
+star-04-holder,O,250,1,N,10
+star-04-holder,O,252,2,D H,10
+star-04-holder,O,254,3,B K A,10
+star-04-holder,O,255,3,L G F,10
+star-04-candidate,A,251,1,J,9
+star-04-candidate,A,253,2,B K,9
+star-04-candidate,A,254,3,O E D,9
+star-04-candidate,A,255,3,G L C,9
+star-04-candidate,B,250,1,K,9
+star-04-candidate,B,253,2,A J,9
+star-04-candidate,B,254,3,D E H,9
+star-04-candidate,B,255,3,F G C,9
+star-04-candidate,C,252,1,L,8
+star-04-candidate,C,253,1,G,8
+star-04-candidate,C,254,3,I M F,8
+star-04-candidate,C,255,3,D A B,8
+star-04-candidate,D,251,1,H,10
+star-04-candidate,D,252,3,N O E,10
+star-04-candidate,D,254,3,B K A,10
+star-04-candidate,D,255,3,G L C,10
+star-04-candidate,E,247,1,O,10
+star-04-candidate,E,250,1,N,10
+star-04-candidate,E,252,2,D H,10
+star-04-candidate,E,254,3,B J A,10
+star-04-candidate,E,255,3,F G M,10
+star-04-candidate,F,252,1,M,8
+star-04-candidate,F,253,1,I,8
+star-04-candidate,F,254,3,L G C,8
+star-04-candidate,F,255,3,B H A,8
+star-04-candidate,G,253,2,C L,8
+star-04-candidate,G,254,3,F I M,8
+star-04-candidate,G,255,3,D O B,8
+star-04-candidate,H,251,1,D,10
+star-04-candidate,H,252,3,E N O,10
+star-04-candidate,H,254,3,A K B,10
+star-04-candidate,H,255,3,M F I,10
+star-04-candidate,I,253,2,M F,8
+star-04-candidate,I,254,3,L G C,8
+star-04-candidate,I,255,3,E H B,8
+star-04-candidate,J,251,1,A,8
+star-04-candidate,J,253,2,B K,8
+star-04-candidate,J,254,2,H E,8
+star-04-candidate,J,255,3,M L I,8
+star-04-candidate,K,250,1,B,8
+star-04-candidate,K,253,2,A J,8
+star-04-candidate,K,254,3,E N H,8
+star-04-candidate,K,255,2,L I,8
+star-04-candidate,L,252,1,C,8
+star-04-candidate,L,253,1,G,8
+star-04-candidate,L,254,3,I F M,8
+star-04-candidate,L,255,3,B D A,8
+star-04-candidate,M,252,1,F,8
+star-04-candidate,M,253,1,I,8
+star-04-candidate,M,254,3,L G C,8
+star-04-candidate,M,255,3,B D E,8
+star-04-candidate,N,250,2,O E,10
+star-04-candidate,N,252,2,D H,10
+star-04-candidate,N,254,3,B K A,10
+star-04-candidate,N,255,3,G F I,10
+star-04-candidate,O,247,1,E,10
+star-04-candidate,O,250,1,N,10
+star-04-candidate,O,252,2,D H,10
+star-04-candidate,O,254,3,B K A,10
+star-04-candidate,O,255,3,C F G,10
+star-04-bootstrap,A,251,1,J,9
+star-04-bootstrap,A,253,2,B K,9
+star-04-bootstrap,A,254,3,E O N,9
+star-04-bootstrap,A,255,3,L C G,9
+star-04-bootstrap,B,250,1,K,9
+star-04-bootstrap,B,253,2,A J,9
+star-04-bootstrap,B,254,3,E D H,9
+star-04-bootstrap,B,255,3,G F C,9
+star-04-bootstrap,C,252,1,L,8
+star-04-bootstrap,C,253,1,G,8
+star-04-bootstrap,C,254,3,I F M,8
+star-04-bootstrap,C,255,3,D A B,8
+star-04-bootstrap,D,251,1,H,10
+star-04-bootstrap,D,252,3,O N E,10
+star-04-bootstrap,D,254,3,A B K,10
+star-04-bootstrap,D,255,3,C L G,10
+star-04-bootstrap,E,247,1,O,10
+star-04-bootstrap,E,250,1,N,10
+star-04-bootstrap,E,252,2,D H,10
+star-04-bootstrap,E,254,3,B J A,10
+star-04-bootstrap,E,255,3,G F M,10
+star-04-bootstrap,F,252,1,M,8
+star-04-bootstrap,F,253,1,I,8
+star-04-bootstrap,F,254,3,L G C,8
+star-04-bootstrap,F,255,3,E B A,8
+star-04-bootstrap,G,253,2,C L,8
+star-04-bootstrap,G,254,3,I F M,8
+star-04-bootstrap,G,255,3,O B D,8
+star-04-bootstrap,H,251,1,D,10
+star-04-bootstrap,H,252,3,E O N,10
+star-04-bootstrap,H,254,3,A K B,10
+star-04-bootstrap,H,255,3,M F I,10
+star-04-bootstrap,I,253,2,M F,8
+star-04-bootstrap,I,254,3,L G C,8
+star-04-bootstrap,I,255,3,B H E,8
+star-04-bootstrap,J,251,1,A,8
+star-04-bootstrap,J,253,2,K B,8
+star-04-bootstrap,J,254,2,H E,8
+star-04-bootstrap,J,255,3,F M L,8
+star-04-bootstrap,K,250,1,B,8
+star-04-bootstrap,K,253,2,A J,8
+star-04-bootstrap,K,254,3,O E H,8
+star-04-bootstrap,K,255,2,L I,8
+star-04-bootstrap,L,252,1,C,8
+star-04-bootstrap,L,253,1,G,8
+star-04-bootstrap,L,254,3,I F M,8
+star-04-bootstrap,L,255,3,A B D,8
+star-04-bootstrap,M,252,1,F,8
+star-04-bootstrap,M,253,1,I,8
+star-04-bootstrap,M,254,3,L G C,8
+star-04-bootstrap,M,255,3,B H D,8
+star-04-bootstrap,N,250,2,E O,10
+star-04-bootstrap,N,252,2,D H,10
+star-04-bootstrap,N,254,3,K B A,10
+star-04-bootstrap,N,255,3,C G F,10
+star-04-bootstrap,O,247,1,E,10
+star-04-bootstrap,O,250,1,N,10
+star-04-bootstrap,O,252,2,D H,10
+star-04-bootstrap,O,254,3,B K A,10
+star-04-bootstrap,O,255,3,C F G,10
+ring-04-relay,A,251,1,J,9
+ring-04-relay,A,253,2,B K,9
+ring-04-relay,A,254,3,O N E,9
+ring-04-relay,A,255,3,M C L,9
+ring-04-relay,B,250,1,K,9
+ring-04-relay,B,253,2,A J,9
+ring-04-relay,B,254,3,N D O,9
+ring-04-relay,B,255,3,M C F,9
+ring-04-relay,C,252,1,L,8
+ring-04-relay,C,253,1,G,8
+ring-04-relay,C,254,3,M I F,8
+ring-04-relay,C,255,3,D B E,8
+ring-04-relay,D,251,1,H,9
+ring-04-relay,D,252,3,N E O,9
+ring-04-relay,D,254,2,B K,9
+ring-04-relay,D,255,3,C G M,9
+ring-04-relay,E,247,1,O,10
+ring-04-relay,E,250,1,N,10
+ring-04-relay,E,252,2,H D,10
+ring-04-relay,E,254,3,J K A,10
+ring-04-relay,E,255,3,G F C,10
+ring-04-relay,F,252,1,M,7
+ring-04-relay,F,253,1,I,7
+ring-04-relay,F,254,2,G C,7
+ring-04-relay,F,255,3,B H E,7
+ring-04-relay,G,253,2,C L,8
+ring-04-relay,G,254,3,I F M,8
+ring-04-relay,G,255,3,E D H,8
+ring-04-relay,H,251,1,D,10
+ring-04-relay,H,252,3,N O E,10
+ring-04-relay,H,254,3,J A K,10
+ring-04-relay,H,255,3,G C I,10
+ring-04-relay,I,253,2,F M,8
+ring-04-relay,I,254,3,L G C,8
+ring-04-relay,I,255,3,J K H,8
+ring-04-relay,J,251,1,A,9
+ring-04-relay,J,253,2,K B,9
+ring-04-relay,J,254,3,O E H,9
+ring-04-relay,J,255,3,F L I,9
+ring-04-relay,K,250,1,B,9
+ring-04-relay,K,253,2,A J,9
+ring-04-relay,K,254,3,N O H,9
+ring-04-relay,K,255,3,M L I,9
+ring-04-relay,L,252,1,C,7
+ring-04-relay,L,253,1,G,7
+ring-04-relay,L,254,2,I M,7
+ring-04-relay,L,255,3,K A J,7
+ring-04-relay,M,252,1,F,8
+ring-04-relay,M,253,1,I,8
+ring-04-relay,M,254,3,G L C,8
+ring-04-relay,M,255,3,A O N,8
+ring-04-relay,N,250,2,E O,10
+ring-04-relay,N,252,2,D H,10
+ring-04-relay,N,254,3,B K A,10
+ring-04-relay,N,255,3,G C M,10
+ring-04-relay,O,247,1,E,10
+ring-04-relay,O,250,1,N,10
+ring-04-relay,O,252,2,H D,10
+ring-04-relay,O,254,3,B K A,10
+ring-04-relay,O,255,3,F C M,10
+ring-04-holder,A,251,1,J,9
+ring-04-holder,A,253,2,B K,9
+ring-04-holder,A,254,3,E O D,9
+ring-04-holder,A,255,3,C M L,9
+ring-04-holder,B,250,1,K,9
+ring-04-holder,B,253,2,A J,9
+ring-04-holder,B,254,3,N D O,9
+ring-04-holder,B,255,3,M F C,9
+ring-04-holder,C,252,1,L,8
+ring-04-holder,C,253,1,G,8
+ring-04-holder,C,254,3,F I M,8
+ring-04-holder,C,255,3,E D B,8
+ring-04-holder,D,251,1,H,10
+ring-04-holder,D,252,3,N E O,10
+ring-04-holder,D,254,3,B K A,10
+ring-04-holder,D,255,3,G M C,10
+ring-04-holder,E,247,1,O,10
+ring-04-holder,E,250,1,N,10
+ring-04-holder,E,252,2,H D,10
+ring-04-holder,E,254,3,B J A,10
+ring-04-holder,E,255,3,C G F,10
+ring-04-holder,F,252,1,M,7
+ring-04-holder,F,253,1,I,7
+ring-04-holder,F,254,2,G C,7
+ring-04-holder,F,255,3,E B H,7
+ring-04-holder,G,253,2,C L,8
+ring-04-holder,G,254,3,I F M,8
+ring-04-holder,G,255,3,H D E,8
+ring-04-holder,H,251,1,D,10
+ring-04-holder,H,252,3,N O E,10
+ring-04-holder,H,254,3,J A K,10
+ring-04-holder,H,255,3,G C I,10
+ring-04-holder,I,253,2,F M,8
+ring-04-holder,I,254,3,L G C,8
+ring-04-holder,I,255,3,K J H,8
+ring-04-holder,J,251,1,A,9
+ring-04-holder,J,253,2,K B,9
+ring-04-holder,J,254,3,O E H,9
+ring-04-holder,J,255,3,M L I,9
+ring-04-holder,K,250,1,B,9
+ring-04-holder,K,253,2,A J,9
+ring-04-holder,K,254,3,O N H,9
+ring-04-holder,K,255,3,M L I,9
+ring-04-holder,L,252,1,C,7
+ring-04-holder,L,253,1,G,7
+ring-04-holder,L,254,2,I M,7
+ring-04-holder,L,255,3,K A J,7
+ring-04-holder,M,252,1,F,8
+ring-04-holder,M,253,1,I,8
+ring-04-holder,M,254,3,G L C,8
+ring-04-holder,M,255,3,A N O,8
+ring-04-holder,N,250,2,E O,10
+ring-04-holder,N,252,2,D H,10
+ring-04-holder,N,254,3,B K A,10
+ring-04-holder,N,255,3,C M G,10
+ring-04-holder,O,247,1,E,10
+ring-04-holder,O,250,1,N,10
+ring-04-holder,O,252,2,D H,10
+ring-04-holder,O,254,3,B K A,10
+ring-04-holder,O,255,3,F C M,10
+ring-04-candidate,A,251,1,J,9
+ring-04-candidate,A,253,2,B K,9
+ring-04-candidate,A,254,3,O E N,9
+ring-04-candidate,A,255,3,C M L,9
+ring-04-candidate,B,250,1,K,9
+ring-04-candidate,B,253,2,A J,9
+ring-04-candidate,B,254,3,N D O,9
+ring-04-candidate,B,255,3,C I M,9
+ring-04-candidate,C,252,1,L,8
+ring-04-candidate,C,253,1,G,8
+ring-04-candidate,C,254,3,I F M,8
+ring-04-candidate,C,255,3,B E D,8
+ring-04-candidate,D,251,1,H,9
+ring-04-candidate,D,252,3,N E O,9
+ring-04-candidate,D,254,2,B K,9
+ring-04-candidate,D,255,3,G M C,9
+ring-04-candidate,E,247,1,O,10
+ring-04-candidate,E,250,1,N,10
+ring-04-candidate,E,252,2,H D,10
+ring-04-candidate,E,254,3,J K A,10
+ring-04-candidate,E,255,3,C G F,10
+ring-04-candidate,F,252,1,M,7
+ring-04-candidate,F,253,1,I,7
+ring-04-candidate,F,254,2,G C,7
+ring-04-candidate,F,255,3,E H B,7
+ring-04-candidate,G,253,2,C L,8
+ring-04-candidate,G,254,3,I F M,8
+ring-04-candidate,G,255,3,H D E,8
+ring-04-candidate,H,251,1,D,10
+ring-04-candidate,H,252,3,N O E,10
+ring-04-candidate,H,254,3,A J K,10
+ring-04-candidate,H,255,3,G C I,10
+ring-04-candidate,I,253,2,F M,8
+ring-04-candidate,I,254,3,L G C,8
+ring-04-candidate,I,255,3,J K H,8
+ring-04-candidate,J,251,1,A,9
+ring-04-candidate,J,253,2,K B,9
+ring-04-candidate,J,254,3,O E H,9
+ring-04-candidate,J,255,3,F L I,9
+ring-04-candidate,K,250,1,B,9
+ring-04-candidate,K,253,2,A J,9
+ring-04-candidate,K,254,3,N O H,9
+ring-04-candidate,K,255,3,M L I,9
+ring-04-candidate,L,252,1,C,7
+ring-04-candidate,L,253,1,G,7
+ring-04-candidate,L,254,2,I M,7
+ring-04-candidate,L,255,3,K A J,7
+ring-04-candidate,M,252,1,F,8
+ring-04-candidate,M,253,1,I,8
+ring-04-candidate,M,254,3,G L C,8
+ring-04-candidate,M,255,3,O A N,8
+ring-04-candidate,N,250,2,E O,10
+ring-04-candidate,N,252,2,D H,10
+ring-04-candidate,N,254,3,B K A,10
+ring-04-candidate,N,255,3,C G M,10
+ring-04-candidate,O,247,1,E,10
+ring-04-candidate,O,250,1,N,10
+ring-04-candidate,O,252,2,D H,10
+ring-04-candidate,O,254,3,B K A,10
+ring-04-candidate,O,255,3,F M C,10
+ring-04-bootstrap,A,251,1,J,9
+ring-04-bootstrap,A,253,2,B K,9
+ring-04-bootstrap,A,254,3,O N E,9
+ring-04-bootstrap,A,255,3,C M L,9
+ring-04-bootstrap,B,250,1,K,9
+ring-04-bootstrap,B,253,2,A J,9
+ring-04-bootstrap,B,254,3,D O N,9
+ring-04-bootstrap,B,255,3,M C F,9
+ring-04-bootstrap,C,252,1,L,8
+ring-04-bootstrap,C,253,1,G,8
+ring-04-bootstrap,C,254,3,I F M,8
+ring-04-bootstrap,C,255,3,D E B,8
+ring-04-bootstrap,D,251,1,H,9
+ring-04-bootstrap,D,252,3,O N E,9
+ring-04-bootstrap,D,254,2,B K,9
+ring-04-bootstrap,D,255,3,G L C,9
+ring-04-bootstrap,E,247,1,O,10
+ring-04-bootstrap,E,250,1,N,10
+ring-04-bootstrap,E,252,2,H D,10
+ring-04-bootstrap,E,254,3,J K A,10
+ring-04-bootstrap,E,255,3,C G F,10
+ring-04-bootstrap,F,252,1,M,7
+ring-04-bootstrap,F,253,1,I,7
+ring-04-bootstrap,F,254,2,G C,7
+ring-04-bootstrap,F,255,3,B H E,7
+ring-04-bootstrap,G,253,2,C L,8
+ring-04-bootstrap,G,254,3,I F M,8
+ring-04-bootstrap,G,255,3,H D E,8
+ring-04-bootstrap,H,251,1,D,10
+ring-04-bootstrap,H,252,3,E O N,10
+ring-04-bootstrap,H,254,3,A K J,10
+ring-04-bootstrap,H,255,3,G L I,10
+ring-04-bootstrap,I,253,2,F M,8
+ring-04-bootstrap,I,254,3,L G C,8
+ring-04-bootstrap,I,255,3,H J K,8
+ring-04-bootstrap,J,251,1,A,9
+ring-04-bootstrap,J,253,2,K B,9
+ring-04-bootstrap,J,254,3,O E H,9
+ring-04-bootstrap,J,255,3,F L I,9
+ring-04-bootstrap,K,250,1,B,9
+ring-04-bootstrap,K,253,2,A J,9
+ring-04-bootstrap,K,254,3,O N H,9
+ring-04-bootstrap,K,255,3,M L I,9
+ring-04-bootstrap,L,252,1,C,7
+ring-04-bootstrap,L,253,1,G,7
+ring-04-bootstrap,L,254,2,I M,7
+ring-04-bootstrap,L,255,3,A K H,7
+ring-04-bootstrap,M,252,1,F,8
+ring-04-bootstrap,M,253,1,I,8
+ring-04-bootstrap,M,254,3,L G C,8
+ring-04-bootstrap,M,255,3,A O N,8
+ring-04-bootstrap,N,250,2,E O,10
+ring-04-bootstrap,N,252,2,H D,10
+ring-04-bootstrap,N,254,3,B K A,10
+ring-04-bootstrap,N,255,3,G C M,10
+ring-04-bootstrap,O,247,1,E,10
+ring-04-bootstrap,O,250,1,N,10
+ring-04-bootstrap,O,252,2,H D,10
+ring-04-bootstrap,O,254,3,B K A,10
+ring-04-bootstrap,O,255,3,F C M,10
+star-05-relay,A,249,1,G,8
+star-05-relay,A,253,2,C H,8
+star-05-relay,A,254,2,I L,8
+star-05-relay,A,255,3,E D B,8
+star-05-relay,B,252,3,E O J,11
+star-05-relay,B,253,3,M K N,11
+star-05-relay,B,254,2,D F,11
+star-05-relay,B,255,3,A C G,11
+star-05-relay,C,251,1,H,8
+star-05-relay,C,253,2,A G,8
+star-05-relay,C,254,2,I L,8
+star-05-relay,C,255,3,O D B,8
+star-05-relay,D,253,1,F,7
+star-05-relay,D,254,3,E B K,7
+star-05-relay,D,255,3,A C L,7
+star-05-relay,E,250,1,J,11
+star-05-relay,E,251,1,O,11
+star-05-relay,E,252,1,B,11
+star-05-relay,E,253,3,K N M,11
+star-05-relay,E,254,2,D F,11
+star-05-relay,E,255,3,I A G,11
+star-05-relay,F,253,1,D,7
+star-05-relay,F,254,3,B J E,7
+star-05-relay,F,255,3,C G A,7
+star-05-relay,G,249,1,A,8
+star-05-relay,G,253,2,H C,8
+star-05-relay,G,254,2,I L,8
+star-05-relay,G,255,3,E O B,8
+star-05-relay,H,251,1,C,6
+star-05-relay,H,253,2,G A,6
+star-05-relay,H,255,3,N B K,6
+star-05-relay,I,252,1,L,7
+star-05-relay,I,254,3,A C G,7
+star-05-relay,I,255,3,B E J,7
+star-05-relay,J,250,1,E,10
+star-05-relay,J,251,1,O,10
+star-05-relay,J,252,1,B,10
+star-05-relay,J,253,3,K N M,10
+star-05-relay,J,254,1,F,10
+star-05-relay,J,255,3,A H I,10
+star-05-relay,K,248,1,N,8
+star-05-relay,K,252,1,M,8
+star-05-relay,K,253,3,J B E,8
+star-05-relay,K,254,1,D,8
+star-05-relay,K,255,2,G H,8
+star-05-relay,L,252,1,I,7
+star-05-relay,L,254,3,A C G,7
+star-05-relay,L,255,3,B F D,7
+star-05-relay,M,252,2,N K,8
+star-05-relay,M,253,3,B E J,8
+star-05-relay,M,254,1,D,8
+star-05-relay,M,255,2,H G,8
+star-05-relay,N,248,1,K,9
+star-05-relay,N,252,1,M,9
+star-05-relay,N,253,3,J O B,9
+star-05-relay,N,254,1,D,9
+star-05-relay,N,255,3,A G H,9
+star-05-relay,O,251,2,E J,8
+star-05-relay,O,252,1,B,8
+star-05-relay,O,253,2,K N,8
+star-05-relay,O,255,3,I C A,8
+star-05-holder,A,249,1,G,8
+star-05-holder,A,253,2,H C,8
+star-05-holder,A,254,2,I L,8
+star-05-holder,A,255,3,F D B,8
+star-05-holder,B,252,3,O E J,11
+star-05-holder,B,253,3,M K N,11
+star-05-holder,B,254,2,D F,11
+star-05-holder,B,255,3,G A C,11
+star-05-holder,C,251,1,H,8
+star-05-holder,C,253,2,A G,8
+star-05-holder,C,254,2,L I,8
+star-05-holder,C,255,3,O D B,8
+star-05-holder,D,253,1,F,7
+star-05-holder,D,254,3,E B M,7
+star-05-holder,D,255,3,A L C,7
+star-05-holder,E,250,1,J,11
+star-05-holder,E,251,1,O,11
+star-05-holder,E,252,1,B,11
+star-05-holder,E,253,3,M K N,11
+star-05-holder,E,254,2,D F,11
+star-05-holder,E,255,3,A I G,11
+star-05-holder,F,253,1,D,7
+star-05-holder,F,254,3,B E J,7
+star-05-holder,F,255,3,G H A,7
+star-05-holder,G,249,1,A,8
+star-05-holder,G,253,2,H C,8
+star-05-holder,G,254,2,L I,8
+star-05-holder,G,255,3,E O B,8
+star-05-holder,H,251,1,C,6
+star-05-holder,H,253,2,G A,6
+star-05-holder,H,255,3,M B K,6
+star-05-holder,I,252,1,L,7
+star-05-holder,I,254,3,A C G,7
+star-05-holder,I,255,3,B O E,7
+star-05-holder,J,250,1,E,11
+star-05-holder,J,251,1,O,11
+star-05-holder,J,252,1,B,11
+star-05-holder,J,253,3,K N M,11
+star-05-holder,J,254,2,D F,11
+star-05-holder,J,255,3,H I A,11
+star-05-holder,K,248,1,N,8
+star-05-holder,K,252,1,M,8
+star-05-holder,K,253,3,B J E,8
+star-05-holder,K,254,1,D,8
+star-05-holder,K,255,2,G H,8
+star-05-holder,L,252,1,I,7
+star-05-holder,L,254,3,A C G,7
+star-05-holder,L,255,3,N B D,7
+star-05-holder,M,252,2,N K,8
+star-05-holder,M,253,3,B E J,8
+star-05-holder,M,254,1,D,8
+star-05-holder,M,255,2,G H,8
+star-05-holder,N,248,1,K,9
+star-05-holder,N,252,1,M,9
+star-05-holder,N,253,3,J B O,9
+star-05-holder,N,254,1,D,9
+star-05-holder,N,255,3,A G H,9
+star-05-holder,O,251,2,E J,9
+star-05-holder,O,252,1,B,9
+star-05-holder,O,253,2,K N,9
+star-05-holder,O,254,1,D,9
+star-05-holder,O,255,3,I C A,9
+star-05-candidate,A,249,1,G,8
+star-05-candidate,A,253,2,C H,8
+star-05-candidate,A,254,2,I L,8
+star-05-candidate,A,255,3,F D B,8
+star-05-candidate,B,252,3,E O J,11
+star-05-candidate,B,253,3,M K N,11
+star-05-candidate,B,254,2,D F,11
+star-05-candidate,B,255,3,A H C,11
+star-05-candidate,C,251,1,H,8
+star-05-candidate,C,253,2,A G,8
+star-05-candidate,C,254,2,L I,8
+star-05-candidate,C,255,3,D B O,8
+star-05-candidate,D,253,1,F,7
+star-05-candidate,D,254,3,E B M,7
+star-05-candidate,D,255,3,L C A,7
+star-05-candidate,E,250,1,J,11
+star-05-candidate,E,251,1,O,11
+star-05-candidate,E,252,1,B,11
+star-05-candidate,E,253,3,M K N,11
+star-05-candidate,E,254,2,D F,11
+star-05-candidate,E,255,3,A I H,11
+star-05-candidate,F,253,1,D,7
+star-05-candidate,F,254,3,E B J,7
+star-05-candidate,F,255,3,H G A,7
+star-05-candidate,G,249,1,A,8
+star-05-candidate,G,253,2,H C,8
+star-05-candidate,G,254,2,I L,8
+star-05-candidate,G,255,3,B F O,8
+star-05-candidate,H,251,1,C,8
+star-05-candidate,H,253,2,G A,8
+star-05-candidate,H,254,2,L I,8
+star-05-candidate,H,255,3,N E B,8
+star-05-candidate,I,252,1,L,7
+star-05-candidate,I,254,3,C A H,7
+star-05-candidate,I,255,3,O B J,7
+star-05-candidate,J,250,1,E,11
+star-05-candidate,J,251,1,O,11
+star-05-candidate,J,252,1,B,11
+star-05-candidate,J,253,3,K N M,11
+star-05-candidate,J,254,2,D F,11
+star-05-candidate,J,255,3,I G A,11
+star-05-candidate,K,248,1,N,8
+star-05-candidate,K,252,1,M,8
+star-05-candidate,K,253,3,J E B,8
+star-05-candidate,K,254,1,D,8
+star-05-candidate,K,255,2,H G,8
+star-05-candidate,L,252,1,I,7
+star-05-candidate,L,254,3,H C A,7
+star-05-candidate,L,255,3,N F B,7
+star-05-candidate,M,252,2,N K,8
+star-05-candidate,M,253,3,B E J,8
+star-05-candidate,M,254,1,D,8
+star-05-candidate,M,255,2,H G,8
+star-05-candidate,N,248,1,K,9
+star-05-candidate,N,252,1,M,9
+star-05-candidate,N,253,3,O B J,9
+star-05-candidate,N,254,1,D,9
+star-05-candidate,N,255,3,I H L,9
+star-05-candidate,O,251,2,E J,9
+star-05-candidate,O,252,1,B,9
+star-05-candidate,O,253,2,K N,9
+star-05-candidate,O,254,1,D,9
+star-05-candidate,O,255,3,A I C,9
+star-05-bootstrap,A,249,1,G,8
+star-05-bootstrap,A,253,2,C H,8
+star-05-bootstrap,A,254,2,I L,8
+star-05-bootstrap,A,255,3,E D B,8
+star-05-bootstrap,B,252,3,E O J,11
+star-05-bootstrap,B,253,3,M K N,11
+star-05-bootstrap,B,254,2,D F,11
+star-05-bootstrap,B,255,3,C A G,11
+star-05-bootstrap,C,251,1,H,8
+star-05-bootstrap,C,253,2,A G,8
+star-05-bootstrap,C,254,2,L I,8
+star-05-bootstrap,C,255,3,O D B,8
+star-05-bootstrap,D,253,1,F,7
+star-05-bootstrap,D,254,3,E B K,7
+star-05-bootstrap,D,255,3,C L A,7
+star-05-bootstrap,E,250,1,J,11
+star-05-bootstrap,E,251,1,O,11
+star-05-bootstrap,E,252,1,B,11
+star-05-bootstrap,E,253,3,N K M,11
+star-05-bootstrap,E,254,2,D F,11
+star-05-bootstrap,E,255,3,I A G,11
+star-05-bootstrap,F,253,1,D,7
+star-05-bootstrap,F,254,3,J E B,7
+star-05-bootstrap,F,255,3,G A C,7
+star-05-bootstrap,G,249,1,A,8
+star-05-bootstrap,G,253,2,H C,8
+star-05-bootstrap,G,254,2,I L,8
+star-05-bootstrap,G,255,3,E O B,8
+star-05-bootstrap,H,251,1,C,6
+star-05-bootstrap,H,253,2,G A,6
+star-05-bootstrap,H,255,3,M B N,6
+star-05-bootstrap,I,252,1,L,7
+star-05-bootstrap,I,254,3,C G A,7
+star-05-bootstrap,I,255,3,B O J,7
+star-05-bootstrap,J,250,1,E,10
+star-05-bootstrap,J,251,1,O,10
+star-05-bootstrap,J,252,1,B,10
+star-05-bootstrap,J,253,3,K N M,10
+star-05-bootstrap,J,254,1,F,10
+star-05-bootstrap,J,255,3,H I A,10
+star-05-bootstrap,K,248,1,N,8
+star-05-bootstrap,K,252,1,M,8
+star-05-bootstrap,K,253,3,J E B,8
+star-05-bootstrap,K,254,1,D,8
+star-05-bootstrap,K,255,2,H G,8
+star-05-bootstrap,L,252,1,I,7
+star-05-bootstrap,L,254,3,A C G,7
+star-05-bootstrap,L,255,3,B F D,7
+star-05-bootstrap,M,252,2,N K,8
+star-05-bootstrap,M,253,3,B E J,8
+star-05-bootstrap,M,254,1,D,8
+star-05-bootstrap,M,255,2,G H,8
+star-05-bootstrap,N,248,1,K,9
+star-05-bootstrap,N,252,1,M,9
+star-05-bootstrap,N,253,3,O J B,9
+star-05-bootstrap,N,254,1,D,9
+star-05-bootstrap,N,255,3,I G H,9
+star-05-bootstrap,O,251,2,E J,8
+star-05-bootstrap,O,252,1,B,8
+star-05-bootstrap,O,253,2,K N,8
+star-05-bootstrap,O,255,3,A I G,8
+ring-05-relay,A,249,1,G,8
+ring-05-relay,A,253,2,H C,8
+ring-05-relay,A,254,2,I L,8
+ring-05-relay,A,255,3,O B E,8
+ring-05-relay,B,252,3,O E J,11
+ring-05-relay,B,253,3,M K N,11
+ring-05-relay,B,254,2,D F,11
+ring-05-relay,B,255,3,A H C,11
+ring-05-relay,C,251,1,H,7
+ring-05-relay,C,253,2,G A,7
+ring-05-relay,C,254,1,L,7
+ring-05-relay,C,255,3,E D B,7
+ring-05-relay,D,253,1,F,7
+ring-05-relay,D,254,3,M B E,7
+ring-05-relay,D,255,3,C L A,7
+ring-05-relay,E,250,1,J,11
+ring-05-relay,E,251,1,O,11
+ring-05-relay,E,252,1,B,11
+ring-05-relay,E,253,3,K N M,11
+ring-05-relay,E,254,2,D F,11
+ring-05-relay,E,255,3,G C A,11
+ring-05-relay,F,253,1,D,7
+ring-05-relay,F,254,3,B K E,7
+ring-05-relay,F,255,3,H A G,7
+ring-05-relay,G,249,1,A,8
+ring-05-relay,G,253,2,H C,8
+ring-05-relay,G,254,2,L I,8
+ring-05-relay,G,255,3,O E F,8
+ring-05-relay,H,251,1,C,8
+ring-05-relay,H,253,2,G A,8
+ring-05-relay,H,254,2,I L,8
+ring-05-relay,H,255,3,E F B,8
+ring-05-relay,I,252,1,L,7
+ring-05-relay,I,254,3,A H G,7
+ring-05-relay,I,255,3,N K J,7
+ring-05-relay,J,250,1,E,8
+ring-05-relay,J,251,1,O,8
+ring-05-relay,J,252,1,B,8
+ring-05-relay,J,253,2,K N,8
+ring-05-relay,J,255,3,I L A,8
+ring-05-relay,K,248,1,N,10
+ring-05-relay,K,252,1,M,10
+ring-05-relay,K,253,3,J O B,10
+ring-05-relay,K,254,2,D F,10
+ring-05-relay,K,255,3,A C L,10
+ring-05-relay,L,252,1,I,7
+ring-05-relay,L,254,3,H C A,7
+ring-05-relay,L,255,3,M J K,7
+ring-05-relay,M,252,2,N K,8
+ring-05-relay,M,253,2,B E,8
+ring-05-relay,M,254,1,D,8
+ring-05-relay,M,255,3,C A L,8
+ring-05-relay,N,248,1,K,9
+ring-05-relay,N,252,1,M,9
+ring-05-relay,N,253,3,B E O,9
+ring-05-relay,N,254,1,D,9
+ring-05-relay,N,255,3,C H A,9
+ring-05-relay,O,251,2,E J,8
+ring-05-relay,O,252,1,B,8
+ring-05-relay,O,253,2,K N,8
+ring-05-relay,O,255,3,G C A,8
+ring-05-holder,A,249,1,G,8
+ring-05-holder,A,253,2,H C,8
+ring-05-holder,A,254,2,I L,8
+ring-05-holder,A,255,3,O D B,8
+ring-05-holder,B,252,3,E J O,10
+ring-05-holder,B,253,2,M N,10
+ring-05-holder,B,254,2,D F,10
+ring-05-holder,B,255,3,C A H,10
+ring-05-holder,C,251,1,H,7
+ring-05-holder,C,253,2,G A,7
+ring-05-holder,C,254,1,L,7
+ring-05-holder,C,255,3,E D B,7
+ring-05-holder,D,253,1,F,7
+ring-05-holder,D,254,3,N B E,7
+ring-05-holder,D,255,3,A L C,7
+ring-05-holder,E,250,1,J,11
+ring-05-holder,E,251,1,O,11
+ring-05-holder,E,252,1,B,11
+ring-05-holder,E,253,3,M K N,11
+ring-05-holder,E,254,2,D F,11
+ring-05-holder,E,255,3,A G C,11
+ring-05-holder,F,253,1,D,6
+ring-05-holder,F,254,2,B E,6
+ring-05-holder,F,255,3,A G C,6
+ring-05-holder,G,249,1,A,8
+ring-05-holder,G,253,2,H C,8
+ring-05-holder,G,254,2,I L,8
+ring-05-holder,G,255,3,F E O,8
+ring-05-holder,H,251,1,C,7
+ring-05-holder,H,253,2,G A,7
+ring-05-holder,H,254,1,I,7
+ring-05-holder,H,255,3,E O B,7
+ring-05-holder,I,252,1,L,7
+ring-05-holder,I,254,3,A H G,7
+ring-05-holder,I,255,3,N B J,7
+ring-05-holder,J,250,1,E,8
+ring-05-holder,J,251,1,O,8
+ring-05-holder,J,252,1,B,8
+ring-05-holder,J,253,2,K N,8
+ring-05-holder,J,255,3,A I L,8
+ring-05-holder,K,248,1,N,9
+ring-05-holder,K,252,1,M,9
+ring-05-holder,K,253,3,J O E,9
+ring-05-holder,K,254,1,D,9
+ring-05-holder,K,255,3,A C L,9
+ring-05-holder,L,252,1,I,7
+ring-05-holder,L,254,3,A C G,7
+ring-05-holder,L,255,3,K J M,7
+ring-05-holder,M,252,2,N K,9
+ring-05-holder,M,253,3,B E O,9
+ring-05-holder,M,254,1,D,9
+ring-05-holder,M,255,3,C A L,9
+ring-05-holder,N,248,1,K,9
+ring-05-holder,N,252,1,M,9
+ring-05-holder,N,253,3,E O B,9
+ring-05-holder,N,254,1,D,9
+ring-05-holder,N,255,3,H A C,9
+ring-05-holder,O,251,2,E J,10
+ring-05-holder,O,252,1,B,10
+ring-05-holder,O,253,3,K N M,10
+ring-05-holder,O,254,1,D,10
+ring-05-holder,O,255,3,C A G,10
+ring-05-candidate,A,249,1,G,8
+ring-05-candidate,A,253,2,H C,8
+ring-05-candidate,A,254,2,I L,8
+ring-05-candidate,A,255,3,O D B,8
+ring-05-candidate,B,252,3,E J O,11
+ring-05-candidate,B,253,3,M K N,11
+ring-05-candidate,B,254,2,D F,11
+ring-05-candidate,B,255,3,A L C,11
+ring-05-candidate,C,251,1,H,7
+ring-05-candidate,C,253,2,G A,7
+ring-05-candidate,C,254,1,L,7
+ring-05-candidate,C,255,3,E D B,7
+ring-05-candidate,D,253,1,F,7
+ring-05-candidate,D,254,3,B E M,7
+ring-05-candidate,D,255,3,A L C,7
+ring-05-candidate,E,250,1,J,11
+ring-05-candidate,E,251,1,O,11
+ring-05-candidate,E,252,1,B,11
+ring-05-candidate,E,253,3,M K N,11
+ring-05-candidate,E,254,2,D F,11
+ring-05-candidate,E,255,3,A C G,11
+ring-05-candidate,F,253,1,D,7
+ring-05-candidate,F,254,3,B E K,7
+ring-05-candidate,F,255,3,H A G,7
+ring-05-candidate,G,249,1,A,8
+ring-05-candidate,G,253,2,H C,8
+ring-05-candidate,G,254,2,I L,8
+ring-05-candidate,G,255,3,O F E,8
+ring-05-candidate,H,251,1,C,7
+ring-05-candidate,H,253,2,G A,7
+ring-05-candidate,H,254,1,I,7
+ring-05-candidate,H,255,3,K F M,7
+ring-05-candidate,I,252,1,L,7
+ring-05-candidate,I,254,3,A H G,7
+ring-05-candidate,I,255,3,N K J,7
+ring-05-candidate,J,250,1,E,8
+ring-05-candidate,J,251,1,O,8
+ring-05-candidate,J,252,1,B,8
+ring-05-candidate,J,253,2,K N,8
+ring-05-candidate,J,255,3,L I A,8
+ring-05-candidate,K,248,1,N,10
+ring-05-candidate,K,252,1,M,10
+ring-05-candidate,K,253,3,J O B,10
+ring-05-candidate,K,254,2,D F,10
+ring-05-candidate,K,255,3,A C L,10
+ring-05-candidate,L,252,1,I,7
+ring-05-candidate,L,254,3,A C G,7
+ring-05-candidate,L,255,3,J M K,7
+ring-05-candidate,M,252,2,N K,9
+ring-05-candidate,M,253,3,B E O,9
+ring-05-candidate,M,254,1,D,9
+ring-05-candidate,M,255,3,A L C,9
+ring-05-candidate,N,248,1,K,9
+ring-05-candidate,N,252,1,M,9
+ring-05-candidate,N,253,3,O B E,9
+ring-05-candidate,N,254,1,D,9
+ring-05-candidate,N,255,3,A C L,9
+ring-05-candidate,O,251,2,E J,10
+ring-05-candidate,O,252,1,B,10
+ring-05-candidate,O,253,3,K N M,10
+ring-05-candidate,O,254,1,D,10
+ring-05-candidate,O,255,3,C G A,10
+ring-05-bootstrap,A,249,1,G,8
+ring-05-bootstrap,A,253,2,H C,8
+ring-05-bootstrap,A,254,2,I L,8
+ring-05-bootstrap,A,255,3,O D B,8
+ring-05-bootstrap,B,252,3,E O J,11
+ring-05-bootstrap,B,253,3,K M N,11
+ring-05-bootstrap,B,254,2,F D,11
+ring-05-bootstrap,B,255,3,C A I,11
+ring-05-bootstrap,C,251,1,H,7
+ring-05-bootstrap,C,253,2,A G,7
+ring-05-bootstrap,C,254,1,L,7
+ring-05-bootstrap,C,255,3,E D B,7
+ring-05-bootstrap,D,253,1,F,7
+ring-05-bootstrap,D,254,3,N E B,7
+ring-05-bootstrap,D,255,3,L A C,7
+ring-05-bootstrap,E,250,1,J,11
+ring-05-bootstrap,E,251,1,O,11
+ring-05-bootstrap,E,252,1,B,11
+ring-05-bootstrap,E,253,3,K M N,11
+ring-05-bootstrap,E,254,2,D F,11
+ring-05-bootstrap,E,255,3,A C G,11
+ring-05-bootstrap,F,253,1,D,7
+ring-05-bootstrap,F,254,3,B K E,7
+ring-05-bootstrap,F,255,3,H A G,7
+ring-05-bootstrap,G,249,1,A,8
+ring-05-bootstrap,G,253,2,H C,8
+ring-05-bootstrap,G,254,2,L I,8
+ring-05-bootstrap,G,255,3,O F E,8
+ring-05-bootstrap,H,251,1,C,7
+ring-05-bootstrap,H,253,2,G A,7
+ring-05-bootstrap,H,254,1,I,7
+ring-05-bootstrap,H,255,3,F M K,7
+ring-05-bootstrap,I,252,1,L,7
+ring-05-bootstrap,I,254,3,A H G,7
+ring-05-bootstrap,I,255,3,N J K,7
+ring-05-bootstrap,J,250,1,E,8
+ring-05-bootstrap,J,251,1,O,8
+ring-05-bootstrap,J,252,1,B,8
+ring-05-bootstrap,J,253,2,K N,8
+ring-05-bootstrap,J,255,3,L I A,8
+ring-05-bootstrap,K,248,1,N,10
+ring-05-bootstrap,K,252,1,M,10
+ring-05-bootstrap,K,253,3,J O E,10
+ring-05-bootstrap,K,254,2,D F,10
+ring-05-bootstrap,K,255,3,L C A,10
+ring-05-bootstrap,L,252,1,I,7
+ring-05-bootstrap,L,254,3,A C G,7
+ring-05-bootstrap,L,255,3,K J M,7
+ring-05-bootstrap,M,252,2,N K,9
+ring-05-bootstrap,M,253,3,B E O,9
+ring-05-bootstrap,M,254,1,D,9
+ring-05-bootstrap,M,255,3,A C L,9
+ring-05-bootstrap,N,248,1,K,9
+ring-05-bootstrap,N,252,1,M,9
+ring-05-bootstrap,N,253,3,O B E,9
+ring-05-bootstrap,N,254,1,D,9
+ring-05-bootstrap,N,255,3,C A I,9
+ring-05-bootstrap,O,251,2,E J,10
+ring-05-bootstrap,O,252,1,B,10
+ring-05-bootstrap,O,253,3,K N M,10
+ring-05-bootstrap,O,254,1,D,10
+ring-05-bootstrap,O,255,3,C G A,10

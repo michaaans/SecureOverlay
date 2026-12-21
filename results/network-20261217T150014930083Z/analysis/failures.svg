@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="902" viewBox="0 0 1120 902" role="img">
+<title>Обнаружение отказа и последнее удаление контакта</title><desc>Линия от минимума до максимума, точка на медиане. У каждой пары своя шкала в мс.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="34" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#19304b">Обнаружение отказа и последнее удаление контакта</text>
+<text x="34" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#4a6078">Линия от минимума до максимума, точка на медиане. У каждой пары своя шкала в мс.</text>
+<text x="34" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">Показатель</text>
+<text x="342" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">Схема</text>
+<text x="428" y="119" text-anchor="start" font-size="15" font-weight="700" fill="#496079">0</text>
+<text x="776" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">Предел шкалы</text>
+<text x="855" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">n</text>
+<text x="1082" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#496079">Медиана, мс</text>
+<rect x="18" y="132" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="184" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Ретранслятор · обнаружение</text>
+<text x="776" y="146" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="168" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 162H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M430.04 162H612.44" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="476.34" cy="162" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="168" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">46</text>
+<text x="1082" y="168" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">2693,938</text>
+<text x="342" y="204" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 198H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M469.57 198H618.83" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="488.43" cy="198" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="204" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">49</text>
+<text x="1082" y="204" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">3397,277</text>
+<text x="34" y="278" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Ретранслятор · удаление</text>
+<text x="776" y="240" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="262" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 256H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M512.02 256H648.59" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="627.07" cy="256" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="262" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="262" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">11457,316</text>
+<text x="342" y="298" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 292H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M627.57 292H654.98" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="639.19" cy="292" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="298" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="298" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">12162,431</text>
+<rect x="18" y="320" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="372" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Хранитель · обнаружение</text>
+<text x="776" y="334" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="356" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 350H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M472.87 350H591.21" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="500.29" cy="350" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="356" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">46</text>
+<text x="1082" y="356" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">4086,599</text>
+<text x="342" y="392" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 386H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M464.99 386H610.71" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="499.42" cy="386" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="392" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">39</text>
+<text x="1082" y="392" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">4036,272</text>
+<text x="34" y="466" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Хранитель · удаление</text>
+<text x="776" y="428" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="450" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 444H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M534.85 444H627.37" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="597.15" cy="444" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="450" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="450" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">9717,88</text>
+<text x="342" y="486" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 480H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M550.76 480H646.88" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="560.4" cy="480" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="486" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="486" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">7581,662</text>
+<rect x="18" y="508" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="560" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Кандидат · обнаружение</text>
+<text x="776" y="522" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="544" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 538H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M464.56 538H589.8" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="500.16" cy="538" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="544" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">52</text>
+<text x="1082" y="544" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">4079,0355</text>
+<text x="342" y="580" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 574H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M464.52 574H607.1" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="500.98" cy="574" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="580" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">45</text>
+<text x="1082" y="580" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">4126,572</text>
+<text x="34" y="654" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Кандидат · удаление</text>
+<text x="776" y="616" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="638" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 632H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M545.01 632H625.95" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="606.63" cy="632" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="638" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="638" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">10268,979</text>
+<text x="342" y="674" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 668H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M547.71 668H643.47" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="559.5" cy="668" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="674" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="674" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">7529,179</text>
+<rect x="18" y="696" width="1084" height="94" rx="8" fill="#f2f6fb"/>
+<text x="34" y="748" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Узел B · обнаружение</text>
+<text x="776" y="710" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">10000</text>
+<text x="342" y="732" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 726H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M499.33 726H572.6" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="527.21" cy="726" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="732" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">70</text>
+<text x="1082" y="732" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">2825,998</text>
+<text x="342" y="768" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 762H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M499.29 762H752.75" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="573.3" cy="762" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="768" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">44</text>
+<text x="1082" y="768" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">4165,6</text>
+<text x="34" y="842" text-anchor="start" font-size="17" font-weight="700" fill="#19304b">Узел B · удаление</text>
+<text x="776" y="804" text-anchor="end" font-size="13" font-weight="400" fill="#52677e">20000</text>
+<text x="342" y="826" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<path d="M430 820H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M516.48 820H532.38" stroke="#1653ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="522.98" cy="820" r="7" stroke="white" stroke-width="1.5" fill="#1653ac"/>
+<text x="855" y="826" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="826" text-anchor="end" font-size="19" font-weight="700" fill="#1653ac">5405,918</text>
+<text x="342" y="862" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<path d="M430 856H774" stroke="#cfdae6" stroke-width="2"/>
+<path d="M560.79 856H627.53" stroke="#b44519" stroke-width="5" stroke-linecap="round"/>
+<circle cx="622.92" cy="856" r="7" stroke="white" stroke-width="1.5" fill="#b44519"/>
+<text x="855" y="862" text-anchor="end" font-size="16" font-weight="400" fill="#19304b">5</text>
+<text x="1082" y="862" text-anchor="end" font-size="19" font-weight="700" fill="#b44519">11216,38</text>
+</g></svg>

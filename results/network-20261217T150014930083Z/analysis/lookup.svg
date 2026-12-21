@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="664" viewBox="0 0 1120 664" role="img">
+<title>Число RPC и итераций на один FIND_NODE</title><desc>Только неизвестные цели. Длина полосы равна доле поисков с указанным числом RPC или итераций.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="34" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#19304b">Число RPC и итераций на один FIND_NODE</text>
+<text x="34" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#4a6078">Только неизвестные цели. Длина полосы равна доле поисков с указанным числом RPC или итераций.</text>
+<text x="34" y="120" text-anchor="start" font-size="21" font-weight="700" fill="#19304b">Запросы RPC</text>
+<text x="1080" y="120" text-anchor="end" font-size="16" font-weight="700" fill="#52677e">Число поисков / n</text>
+<text x="42" y="178" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">4</text>
+<text x="114" y="162" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="146" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="146" width="175.76" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="162" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">39 / 150</text>
+<text x="114" y="191" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="175" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="175" width="234.35" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="191" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">52 / 150</text>
+<text x="42" y="253" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">5</text>
+<text x="114" y="237" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="221" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="221" width="310.96" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="237" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">69 / 150</text>
+<text x="114" y="266" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="250" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="250" width="297.44" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="266" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">66 / 150</text>
+<text x="42" y="328" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">6</text>
+<text x="114" y="312" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="296" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="296" width="180.27" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="312" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">40 / 150</text>
+<text x="114" y="341" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="325" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="325" width="144.21" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="341" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">32 / 150</text>
+<text x="42" y="403" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">7</text>
+<text x="114" y="387" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="371" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="371" width="9.01" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="387" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">2 / 150</text>
+<text x="114" y="416" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="400" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="400" width="0.00" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="416" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">0 / 150</text>
+<text x="34" y="472" text-anchor="start" font-size="21" font-weight="700" fill="#19304b">Итерации</text>
+<text x="1080" y="472" text-anchor="end" font-size="16" font-weight="700" fill="#52677e">Число поисков / n</text>
+<text x="42" y="530" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">2</text>
+<text x="114" y="514" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="498" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="498" width="666.99" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="514" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">148 / 150</text>
+<text x="114" y="543" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="527" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="527" width="676.00" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="543" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">150 / 150</text>
+<text x="42" y="605" text-anchor="start" font-size="20" font-weight="700" fill="#19304b">3</text>
+<text x="114" y="589" text-anchor="start" font-size="17" font-weight="700" fill="#1653ac">star</text>
+<rect x="188" y="573" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="573" width="9.01" height="18" rx="3" fill="#1653ac"/>
+<text x="1080" y="589" text-anchor="end" font-size="17" font-weight="700" fill="#1653ac">2 / 150</text>
+<text x="114" y="618" text-anchor="start" font-size="17" font-weight="700" fill="#b44519">ring</text>
+<rect x="188" y="602" width="676" height="18" rx="3" fill="#edf2f7"/>
+<rect x="188" y="602" width="0.00" height="18" rx="3" fill="#b44519"/>
+<text x="1080" y="618" text-anchor="end" font-size="17" font-weight="700" fill="#b44519">0 / 150</text>
+</g></svg>
